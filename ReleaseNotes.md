@@ -1,4 +1,5 @@
 Unreleased:
+- Rank multi-sentence and multi-paragraph translation alternatives by their combined scores, retaining higher-quality mixed candidates.
 - Support `ARGOS_CHUNK_TYPE=NONE` without loading a sentence splitter; preserve paragraph boundaries.
 - Accept package-index base URLs with or without a trailing slash.
 - Repair generated documentation and describe offline sentence-splitter preparation.

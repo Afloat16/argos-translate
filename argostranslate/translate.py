@@ -10,6 +10,7 @@ import ctranslate2
 from ctranslate2 import Translator
 
 from argostranslate import apis, fewshot, package, sbd, settings
+from argostranslate._hypotheses import _best_hypothesis_combinations
 from argostranslate.models import ILanguageModel
 from argostranslate.package import Package
 from argostranslate.sbd import (
@@ -113,6 +114,27 @@ class ITranslation:
 
     def __str__(self):
         return repr(self).replace("->", "→")
+
+
+def _combine_paragraph_hypotheses(
+    paragraphs: list[list[Hypothesis]], num_hypotheses: int
+) -> list[Hypothesis]:
+    combinations = _best_hypothesis_combinations(
+        [[hypothesis.score for hypothesis in paragraph] for paragraph in paragraphs],
+        num_hypotheses,
+    )
+    return [
+        Hypothesis(
+            ITranslation.combine_paragraphs(
+                [
+                    paragraph[index].value
+                    for paragraph, index in zip(paragraphs, indices)
+                ]
+            ),
+            score,
+        )
+        for indices, score in combinations
+    ]
 
 
 class Language:
@@ -229,15 +251,9 @@ class PackageTranslation(ITranslation):
         info("translated_paragraphs:", translated_paragraphs)
 
         # Construct new hypotheses using all paragraphs
-        hypotheses_to_return = [
-            Hypothesis(
-                ITranslation.combine_paragraphs(
-                    [paragraph[i].value for paragraph in translated_paragraphs]
-                ),
-                sum(paragraph[i].score for paragraph in translated_paragraphs),
-            )
-            for i in range(num_hypotheses)
-        ]
+        hypotheses_to_return = _combine_paragraph_hypotheses(
+            translated_paragraphs, num_hypotheses
+        )
         info("hypotheses_to_return:", hypotheses_to_return)
         return hypotheses_to_return
 
@@ -355,15 +371,9 @@ class CachedTranslation(ITranslation):
         self.cache = new_cache
 
         # Construct hypotheses
-        hypotheses_to_return = [
-            Hypothesis(
-                ITranslation.combine_paragraphs(
-                    [paragraph[i].value for paragraph in translated_paragraphs]
-                ),
-                sum(paragraph[i].score for paragraph in translated_paragraphs),
-            )
-            for i in range(num_hypotheses)
-        ]
+        hypotheses_to_return = _combine_paragraph_hypotheses(
+            translated_paragraphs, num_hypotheses
+        )
         return hypotheses_to_return
 
 
@@ -543,10 +553,12 @@ def apply_packaged_translation(
 
     # Build hypotheses
     value_hypotheses = []
-    for i in range(num_hypotheses):
+    combinations = _best_hypothesis_combinations(
+        [list(batch.scores) for batch in translated_batches], num_hypotheses
+    )
+    for indices, cumulative_score in combinations:
         translated_tokens = []
-        cumulative_score = 0
-        for translated_batch in translated_batches:
+        for translated_batch, i in zip(translated_batches, indices):
             sentence_tokens = translated_batch.hypotheses[i]
             if (
                 pkg.target_prefix
@@ -555,7 +567,6 @@ def apply_packaged_translation(
             ):
                 sentence_tokens = sentence_tokens[1:]
             translated_tokens.extend(sentence_tokens)
-            cumulative_score += translated_batch.scores[i]
 
         value = pkg.tokenizer.decode(translated_tokens)
 

@@ -161,11 +161,11 @@ def test_each_sentence_target_prefix_is_removed_before_decoding(prefix, num_hypo
     )
 
     assert [item.value for item in result] == [
-        f"uno {i} dos {i} tres {i}" for i in range(num_hypotheses)
-    ]
-    assert [item.score for item in result] == [
-        -3.0 - 3 * i for i in range(num_hypotheses)
-    ]
+        "uno 0 dos 0 tres 0",
+        "uno 0 dos 0 tres 1",
+        "uno 0 dos 1 tres 0",
+    ][:num_hypotheses]
+    assert [item.score for item in result] == [-3.0, -4.0, -4.0][:num_hypotheses]
     assert outputs == original
     expected_prefix = [[prefix]] * 3 if prefix else None
     assert model.translate_batch.call_args.kwargs["target_prefix"] == expected_prefix
@@ -274,9 +274,7 @@ class TestCachedTranslation:
             ("", num_hypotheses),
         ]
         assert [item.value for item in results] == [text.upper()] * num_hypotheses
-        assert [item.score for item in results] == [
-            -14 - 6 * i for i in range(num_hypotheses)
-        ]
+        assert [item.score for item in results] == [-14, -15, -15][:num_hypotheses]
 
         # Retain the previous-request cache while also caching new paragraphs.
         cached.hypotheses("red\ngreen\ngreen", num_hypotheses)
@@ -361,7 +359,80 @@ def test_paragraph_assembly_preserves_newlines_and_scores(text, cached, monkeypa
     for _ in range(2):
         hypotheses = translator.hypotheses(text, 2)
         assert [h.value for h in hypotheses] == [text, text]
-        assert [h.score for h in hypotheses] == [0, -len(text.split("\n"))]
+        assert [h.score for h in hypotheses] == [0, -1]
+
+
+@pytest.mark.parametrize("mode", ["sentences", "paragraphs", "cached"])
+def test_hypotheses_keep_higher_scoring_mixed_alternatives(mode):
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    outputs = {
+        "Hello.": SimpleNamespace(
+            hypotheses=[["Hola."], ["Saludos."]], scores=[-0.1, -0.9]
+        ),
+        "Goodbye.": SimpleNamespace(
+            hypotheses=[["Adiós."], ["Hasta", "luego."]], scores=[-0.2, -0.25]
+        ),
+    }
+    model = Mock()
+    model.translate_batch.side_effect = lambda batches, **kwargs: [
+        outputs[tokens[0]] for tokens in batches
+    ]
+    pkg = SimpleNamespace(
+        tokenizer=SimpleNamespace(
+            encode=lambda text: [text], decode=lambda tokens: " ".join(tokens)
+        ),
+        target_prefix="",
+    )
+    sentencizer = SimpleNamespace(split_sentences=lambda text: text.split("|"))
+    if mode == "sentences":
+        result = translate.apply_packaged_translation(
+            pkg, "Hello.|Goodbye.", model, sentencizer, 2
+        )
+        separator = " "
+    else:
+        lang = translate.Language("en", "English")
+        translation = translate.PackageTranslation.__new__(translate.PackageTranslation)
+        translation.from_lang = translation.to_lang = lang
+        translation.pkg = pkg
+        translation.translator = model
+        translation.sentencizer = sentencizer
+        if mode == "cached":
+            translation = translate.CachedTranslation(translation)
+        result = translation.hypotheses("Hello.\nGoodbye.", 2)
+        separator = "\n"
+    assert [hypothesis.value for hypothesis in result] == [
+        f"Hola.{separator}Adiós.",
+        f"Hola.{separator}Hasta luego.",
+    ]
+    assert [hypothesis.score for hypothesis in result] == pytest.approx([-0.3, -0.35])
+
+
+@pytest.mark.parametrize(
+    "scores, count",
+    [
+        ([[-1, -2], [-3, -9]], 2),
+        ([[-2, -1], [-3, -9]], 3),
+        ([[-1, -1], [-1, -1], [-1, -2]], 4),
+        ([[-1, -3, -8], [-2, -5], [-4, -6]], 5),
+        ([[-1], [-2]], 4),
+        ([[-1, -2]], 0),
+    ],
+)
+def test_combined_hypotheses_match_exhaustive_best_scores(scores, count):
+    from itertools import product
+
+    exhaustive = [
+        (indices, sum(group[index] for group, index in zip(scores, indices)))
+        for indices in product(*(range(len(group)) for group in scores))
+    ]
+    exhaustive.sort(key=lambda item: item[1], reverse=True)
+    actual = translate._best_hypothesis_combinations(scores, count)
+    assert [score for _, score in actual] == [score for _, score in exhaustive[:count]]
+    assert len({tuple(indices) for indices, _ in actual}) == len(actual)
+    for indices, score in actual:
+        assert (tuple(indices), score) in exhaustive
 
 
 @pytest.mark.parametrize("boundary_response", [None, "no boundary marker"])
