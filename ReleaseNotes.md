@@ -1,4 +1,5 @@
 Unreleased:
+- Ignore non-package directories such as macOS archive metadata during installed model discovery, so they cannot block the language graph.
 - Support `ARGOS_CHUNK_TYPE=NONE` without loading a sentence splitter; preserve paragraph boundaries.
 - Accept package-index base URLs with or without a trailing slash.
 - Repair generated documentation and describe offline sentence-splitter preparation.

@@ -171,6 +171,62 @@ def test_get_installed_packages_uses_configured_directories(tmp_path, monkeypatc
     assert package.get_installed_packages(tmp_path) == []
 
 
+@pytest.mark.parametrize("extra_directory", ["__MACOSX", "notes"])
+def test_archive_non_package_directories_do_not_block_language_discovery(
+    tmp_path, monkeypatch, extra_directory
+):
+    import json
+    import zipfile
+
+    from argostranslate import settings, translate
+
+    install_path = tmp_path / "packages"
+    install_path.mkdir()
+    monkeypatch.setattr(settings, "package_data_dir", install_path)
+    monkeypatch.setattr(settings, "package_dirs", [install_path])
+    monkeypatch.setattr(settings, "chunk_type", settings.ChunkType.NONE)
+    monkeypatch.setattr(settings, "model_provider", settings.ModelProvider.OPENNMT)
+    metadata = {
+        "package_version": "1.0",
+        "argos_version": "1.0",
+        "from_code": "en",
+        "from_name": "English",
+        "to_code": "es",
+        "to_name": "Spanish",
+    }
+    archive_path = tmp_path / "model.argosmodel"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        archive.writestr("translate-en_es/metadata.json", json.dumps(metadata))
+        archive.writestr(f"{extra_directory}/._metadata.json", b"archive metadata")
+    try:
+        package.install_from_path(archive_path)
+        for path in (None, install_path, str(install_path)):
+            installed = package.get_installed_packages(path)
+            assert [pkg.package_path.name for pkg in installed] == ["translate-en_es"]
+        languages = translate.get_installed_languages()
+        assert {lang.code for lang in languages} == {"en", "es"}
+        translation = translate.get_translation_from_codes("en", "es")
+        assert isinstance(translation, translate.CachedTranslation)
+        assert translation.underlying.pkg.package_path == install_path / "translate-en_es"
+        assert (install_path / extra_directory / "._metadata.json").is_file()
+    finally:
+        translate.get_installed_languages.cache_clear()
+
+
+def test_installed_package_metadata_errors_are_not_ignored(tmp_path, monkeypatch):
+    import json
+
+    from argostranslate import settings
+
+    model_path = tmp_path / "translate-en_es"
+    model_path.mkdir()
+    (model_path / "metadata.json").write_text("{invalid", encoding="utf-8")
+    monkeypatch.setattr(settings, "package_dirs", [tmp_path])
+    for path in (None, tmp_path):
+        with pytest.raises(json.JSONDecodeError):
+            package.get_installed_packages(path)
+
+
 def test_metadata_keeps_source_and_target_languages_separate():
     pkg = package.IPackage()
     pkg.load_metadata_from_json({
