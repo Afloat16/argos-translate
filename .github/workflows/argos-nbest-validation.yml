@@ -1,0 +1,64 @@
+name: Validate mixed translation hypotheses
+on:
+  push:
+    branches: ['validation/translation-mixed-hypotheses-20261130']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ARGOS_DEVICE_TYPE: cpu
+      ARGOS_CHUNK_TYPE: NONE
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 3886d9fd560debf5d7ce4246934c7cfc56be21a9
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Isolate runtime directories
+        run: |
+          echo "XDG_DATA_HOME=$RUNNER_TEMP/argos-mixed/data" >> "$GITHUB_ENV"
+          echo "XDG_CONFIG_HOME=$RUNNER_TEMP/argos-mixed/config" >> "$GITHUB_ENV"
+          echo "XDG_CACHE_HOME=$RUNNER_TEMP/argos-mixed/cache" >> "$GITHUB_ENV"
+      - name: Install real runtime and test dependencies
+        run: python -m pip install -e . pytest pytest-socket
+      - name: Record native runtime versions
+        run: |
+          python - <<'PY'
+          import importlib.metadata
+          import ctranslate2, sentencepiece, minisbd
+          for package in ("argostranslate", "ctranslate2", "sentencepiece", "minisbd", "pytest"):
+              print(package, importlib.metadata.version(package))
+          PY
+      - name: Require all three regressions on the unchanged base
+        shell: bash
+        run: |
+          cp argostranslate/translate.py "$RUNNER_TEMP/translate-patched.py"
+          trap 'cp "$RUNNER_TEMP/translate-patched.py" argostranslate/translate.py' EXIT
+          git show 5d65831325b9a7971431e532d2e8c98e0c577090:argostranslate/translate.py > argostranslate/translate.py
+          set +e
+          python -m pytest --disable-socket -q tests/test_translate.py -k hypotheses_keep_higher_scoring_mixed_alternatives --junitxml="$RUNNER_TEMP/argos-baseline.xml"
+          status=$?
+          set -e
+          test "$status" -eq 1
+          python - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          tree = ET.parse(os.path.join(os.environ["RUNNER_TEMP"], "argos-baseline.xml"))
+          cases = list(tree.iter("testcase"))
+          assert len(cases) == 3, f"expected three regression cases, got {len(cases)}"
+          assert len(list(tree.iter("error"))) == 0, "collection or test setup failed"
+          assert all(case.find("failure") is not None for case in cases), "each baseline case must fail"
+          print("Verified: all three behavioral regressions fail on the unchanged baseline.")
+          PY
+      - name: Run the full model-free native test suite
+        run: |
+          python -m pytest --disable-socket -q tests/test_package.py tests/test_tokenizer.py tests/test_translate.py tests/test_cache_concurrency.py --junitxml="$RUNNER_TEMP/argos-fixed.xml"
