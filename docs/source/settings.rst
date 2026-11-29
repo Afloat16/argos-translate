@@ -52,6 +52,10 @@ containing MiniSBD data take precedence over packaged Stanza data.
 Choose one of the following options; these are alternatives, not sequential steps.
 See :doc:`troubleshooting` for offline preparation.
 
+``SPACY`` uses the package's ``spacy/`` model even when MiniSBD or Stanza data
+is also present. Only packages without a SpaCy model use the shared multilingual
+cache; preparing that fallback can download a model.
+
 .. code-block:: sh
 
   pip install "argostranslate[stanza]" # Stanza/PyTorch is an optional dependency
@@ -147,3 +151,4 @@ Print the active paths before copying models or deleting cached files:
 ``LIBRETRANSLATE_API_KEY`` or ``OPENAI_API_KEY``. They are not needed for offline use.
 
 In PowerShell use ``$env:ARGOS_CHUNK_TYPE = "NONE"`` instead of ``export``.
+

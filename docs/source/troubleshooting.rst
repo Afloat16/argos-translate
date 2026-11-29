@@ -30,9 +30,12 @@ or package downloads from the setup example.
   ``minisbd/`` under the Argos data directory (normally
   ``~/.local/share/argos-translate/minisbd``). Existing files are reused without a
   download. Some language codes map to a related language or fall back to English.
-* **SpaCy:** selecting ``SPACY`` checks/prepares its multilingual model cache at
-  import time. This is normally ``~/.local/cache/argos-translate/spacy``. A missing
-  cache may trigger a download even before a translation is requested.
+* **SpaCy:** selecting ``SPACY`` uses a model in the package's ``spacy/`` directory
+  when present, including packages that also contain MiniSBD or Stanza data.
+  Importing Argos does not prepare the multilingual fallback. When a package
+  without SpaCy data needs a splitter, Argos checks/prepares the shared cache,
+  normally ``~/.local/cache/argos-translate/spacy``. A missing fallback cache can
+  trigger a download, so prepare it while connected if your packages require it.
 * **Stanza:** the current integration leaves Stanza's download policy at its
   default. Stanza 1.10.1 can check/download resource metadata when creating a new
   pipeline even after an earlier warm-up. Do not assume cached models alone make
@@ -76,3 +79,4 @@ or `issue tracker <https://github.com/argosopentech/argos-translate/issues>`_. I
 versions, language directions, settings, and a short reproducible example.
 ``ARGOS_DEBUG=1`` enables more logging; review logs before sharing because they may
 contain the text being translated.
+

@@ -26,6 +26,46 @@ class ObservedLock:
         return self.lock.__exit__(*args)
 
 
+def test_concurrent_spacy_fallback_preparation_is_shared(tmp_path, monkeypatch):
+    import spacy
+
+    cache_path = tmp_path / "cache"
+    spacy.blank("en").to_disk(cache_path)
+    pkg = SimpleNamespace(package_path=tmp_path / "package", from_code="en")
+    started, release = Event(), Event()
+
+    def prepare():
+        started.set()
+        assert release.wait(5)
+        return cache_path
+
+    preparation = Mock(side_effect=prepare)
+    monkeypatch.setattr(sbd, "cache_spacy", preparation)
+    monkeypatch.setattr(sbd, "_cached_spacy_path", None)
+    lock = ObservedLock(sbd._spacy_cache_lock)
+    monkeypatch.setattr(sbd, "_spacy_cache_lock", lock)
+
+    def split():
+        return sbd.SpacySentencizerSmall(pkg).split_sentences("First. Second.")
+
+    with ThreadPoolExecutor(2) as pool:
+        first = pool.submit(split)
+        try:
+            assert started.wait(5)
+            lock.attempts.get(timeout=5)
+            second = pool.submit(split)
+            lock.attempts.get(timeout=5)
+            assert not second.done()
+        finally:
+            release.set()
+        assert first.result(timeout=5) == ["First.", "Second."]
+        assert second.result(timeout=5) == ["First.", "Second."]
+    preparation.assert_called_once()
+    assert split() == ["First.", "Second."]
+    preparation.assert_called_once()
+    assert lock.attempts.empty()
+
+
 @pytest.mark.parametrize(
     "kind", ["translator", "sentencepiece", "minisbd", "stanza", "bpe"]
 )

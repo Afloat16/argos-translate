@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from difflib import SequenceMatcher
+from pathlib import Path
 from threading import Lock
 from typing import List
 
@@ -34,10 +35,9 @@ def get_stanza_processors(lang_code: str, resources: dict) -> str:
         return "tokenize"
 
 
-# Cache SpaCy model once at module level (if enabled)
-_cached_spacy_path = None
-if settings.chunk_type == settings.ChunkType.SPACY and spacy is not None:
-    _cached_spacy_path = cache_spacy()
+# Share the fallback cache, preparing it only when a package needs it.
+_cached_spacy_path: Path | None = None
+_spacy_cache_lock = Lock()
 
 
 class ISentenceBoundaryDetectionModel:
@@ -69,16 +69,23 @@ class SpacySentencizerSmall(ISentenceBoundaryDetectionModel):
         Packaging specific spacy when "xx_sent_ud_sm" doesn't cover the language improves performances over stanza.
         Please use small models ".._core/web_sm" for consistency.
         """
+        global _cached_spacy_path
+
         self.pkg = pkg
         if spacy is None:
             raise RuntimeError(
                 "SpaCy is not installed. Install spacy or change ChunkType settings"
             )
 
-        if pkg.packaged_sbd_path is not None and "spacy" in str(pkg.packaged_sbd_path):
-            self.nlp = spacy.load(pkg.packaged_sbd_path, exclude=["parser"])
+        spacy_package = pkg.package_path / "spacy"
+        if spacy_package.is_dir():
+            self.nlp = spacy.load(spacy_package, exclude=["parser"])
         # Case sbd is not packaged, use cached Spacy multilingual (xx_ud_sent_sm)
         else:
+            if _cached_spacy_path is None:
+                with _spacy_cache_lock:
+                    if _cached_spacy_path is None:
+                        _cached_spacy_path = cache_spacy()
             if _cached_spacy_path is None:
                 raise RuntimeError("SpaCy cache not initialized")
             self.nlp = spacy.load(_cached_spacy_path, exclude=["parser"])

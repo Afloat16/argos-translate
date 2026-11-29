@@ -1,4 +1,5 @@
 Unreleased:
+- Use packaged SpaCy splitters without preparing the multilingual fallback; initialize the shared fallback only for packages that need it.
 - Support `ARGOS_CHUNK_TYPE=NONE` without loading a sentence splitter; preserve paragraph boundaries.
 - Accept package-index base URLs with or without a trailing slash.
 - Repair generated documentation and describe offline sentence-splitter preparation.

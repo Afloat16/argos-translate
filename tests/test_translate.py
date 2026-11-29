@@ -2,6 +2,50 @@ import pytest
 from argostranslate import translate
 
 
+def test_importing_spacy_mode_does_not_prepare_fallback(monkeypatch):
+    import runpy
+    from unittest.mock import Mock
+
+    from argostranslate import networking, sbd, settings
+
+    prepare = Mock(side_effect=AssertionError("fallback must not load during import"))
+    monkeypatch.setattr(settings, "chunk_type", settings.ChunkType.SPACY)
+    monkeypatch.setattr(networking, "cache_spacy", prepare)
+    imported = runpy.run_path(sbd.__file__)
+    assert "SpacySentencizerSmall" in imported
+    prepare.assert_not_called()
+
+
+@pytest.mark.parametrize("other_format", ["minisbd", "stanza"])
+def test_packaged_splitter_overrides_other_formats(tmp_path, monkeypatch, other_format):
+    import json
+    from unittest.mock import Mock
+
+    import spacy
+
+    from argostranslate import package, sbd, settings
+
+    package_path = tmp_path / "translation-model"
+    package_path.mkdir()
+    (package_path / "metadata.json").write_text(
+        json.dumps({"from_code": "en", "to_code": "es"}), encoding="utf-8"
+    )
+    (package_path / other_format).mkdir()
+    spacy.blank("en").to_disk(package_path / "spacy")
+    pkg = package.Package(package_path)
+    assert pkg.packaged_sbd_path == package_path / other_format
+    prepare = Mock(side_effect=AssertionError("packaged splitter needs no fallback"))
+    monkeypatch.setattr(sbd, "cache_spacy", prepare)
+    monkeypatch.setattr(sbd, "_cached_spacy_path", None)
+    monkeypatch.setattr(settings, "chunk_type", settings.ChunkType.SPACY)
+    translator = translate.PackageTranslation(
+        translate.Language("en", "English"), translate.Language("es", "Spanish"), pkg
+    )
+    sentences = translator.sentencizer.split_sentences("First sentence. Second sentence.")
+    assert sentences == ["First sentence.", "Second sentence."]
+    prepare.assert_not_called()
+
+
 class TestHypothesis:
     def test_less_than(self):
         test_cases = [
