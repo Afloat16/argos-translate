@@ -1,0 +1,19 @@
+{
+  "checkout": "/workspace/scratch/bca8d20cf45d/numeric_new/argos",
+  "source_sha256": "7580503b0ed1d676e6820e671f140ec016d536c351b7bc0dac5301d26714ff4e",
+  "model_sha256": "d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4",
+  "model_bytes": 87503191,
+  "index_sha256": "670682444a86863930d97c38287cd3a6a472b01e77dc66e48917c1735b21d0cb",
+  "control_translation": "\u00a1Hola mundo!",
+  "input": "This application translates text into Spanish.",
+  "observation_seconds": 2,
+  "completed_while_downloading": false,
+  "index_was_still_downloading_before_release": true,
+  "index_progress_chunks_before_release": 99,
+  "index_requests": 1,
+  "index_packages": 100,
+  "foreground_output_matches": true,
+  "translation": "Esta aplicaci\u00f3n traduce texto en espa\u00f1ol.",
+  "seconds": 2.052053410001463,
+  "scope": "Actual CTranslate2 CPU inference through the public translate() API, concurrently with a real progressively delivered loopback HTTP package index. No mocked network, model, package, or translation implementation."
+}
