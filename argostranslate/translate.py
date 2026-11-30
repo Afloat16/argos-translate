@@ -292,8 +292,14 @@ class CompositeTranslation(ITranslation):
         # Combine hypotheses
         # O(n^2)
         to_return = []
+        # Distinct beam hypotheses can decode to the same pivot text. Reuse
+        # its second-stage inference while retaining every first-stage score.
+        pivot_hypotheses: dict[str, list[Hypothesis]] = {}
         for t1_hypothesis in t1_hypotheses:
-            t2_hypotheses = self.t2.hypotheses(t1_hypothesis.value, num_hypotheses)
+            t2_hypotheses = pivot_hypotheses.get(t1_hypothesis.value)
+            if t2_hypotheses is None:
+                t2_hypotheses = self.t2.hypotheses(t1_hypothesis.value, num_hypotheses)
+                pivot_hypotheses[t1_hypothesis.value] = t2_hypotheses
             for t2_hypothesis in t2_hypotheses:
                 to_return.append(
                     Hypothesis(
