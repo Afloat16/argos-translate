@@ -1,0 +1,15 @@
+{"network_isolation": "libseccomp", "scope": "this process/all its threads and descendants", "denied_syscalls": ["socket", "connect", "sendto", "sendmsg", "sendmmsg", "recvfrom", "recvmsg", "recvmmsg", "io_uring_setup", "io_uring_enter", "io_uring_register"], "ipv4_tcp_denied": true, "ipv4_udp_denied": true, "ipv6_tcp_denied": true, "privileges_requested": false}
+[1796013105.138461] [4571051d6e2c:5    :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+{"phase": "initialized", "mode": "baseline", "processors": ["tokenize", "mwt"]}
+{"phase": "initialized", "mode": "fixed", "processors": ["tokenize"]}
+{"phase": "sentence_split", "mode": "baseline", "seconds": 0.26880517399877135}
+{"phase": "sentence_split", "mode": "fixed", "seconds": 0.09782963900033792}
+{"phase": "sentence_split", "mode": "fixed", "seconds": 0.1027207039987843}
+{"phase": "sentence_split", "mode": "baseline", "seconds": 0.21447525700023107}
+{"phase": "sentence_split", "mode": "baseline", "seconds": 0.18220930899951782}
+{"phase": "sentence_split", "mode": "fixed", "seconds": 0.10071422300097765}
+{"phase": "sentence_split", "mode": "fixed", "seconds": 0.09428944600040268}
+{"phase": "sentence_split", "mode": "baseline", "seconds": 0.18284493700048188}
+{"phase": "translation", "mode": "baseline", "documents": 32}
+{"phase": "translation", "mode": "fixed", "documents": 32}
+{"documents": 32, "characters": 3912, "processors": {"baseline": ["tokenize", "mwt"], "fixed": ["tokenize"]}, "split_median_seconds": {"baseline": 0.19866009700035647, "fixed": 0.09927193100065779}, "split_time_reduction_fraction": 0.5002925474234534, "translation_text_and_scores_identical": true, "four_hypotheses_for_first_four_documents_identical": true}

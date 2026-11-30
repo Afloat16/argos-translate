@@ -1,0 +1,18 @@
+[
+  {
+    "check": "mypy",
+    "same_diagnostics_as_verified_clean_base": true,
+    "normalization": "checkout path prefix only",
+    "baseline_sha": "5d65831325b9a7971431e532d2e8c98e0c577090",
+    "baseline_log": "argos-spacy-baseline-type.log",
+    "fixed_log": "argos-stanza-mwt-mypy.log"
+  },
+  {
+    "check": "isort",
+    "same_diagnostics_as_verified_clean_base": true,
+    "normalization": "checkout path prefix only",
+    "baseline_sha": "5d65831325b9a7971431e532d2e8c98e0c577090",
+    "baseline_log": "argos-spacy-baseline-imports.log",
+    "fixed_log": "argos-stanza-mwt-isort.log"
+  }
+]

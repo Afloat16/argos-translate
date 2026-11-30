@@ -1,0 +1,219 @@
+{"network_isolation": "libseccomp", "scope": "this process/all its threads and descendants", "denied_syscalls": ["socket", "connect", "sendto", "sendmsg", "sendmmsg", "recvfrom", "recvmsg", "recvmmsg", "io_uring_setup", "io_uring_enter", "io_uring_register"], "ipv4_tcp_denied": true, "ipv4_udp_denied": true, "ipv6_tcp_denied": true, "privileges_requested": false}
+[1796013217.114503] [4571051d6e2c:5    :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+Verified source: /workspace/scratch/bca8d20cf45d/numeric_new/argos/argostranslate/package.py
+....FFFF                                                                 [100%]
+=================================== FAILURES ===================================
+______ test_stanza_sentence_pipeline_loads_only_tokenization[True-en-en] _______
+
+from_code = 'en', expected_lang = 'en', has_mwt = True
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-stanza-mwt/pytest-of-agent/pytest-0/test_stanza_sentence_pipeline_4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed5fd2bb90>
+
+    @pytest.mark.parametrize(
+        "from_code, expected_lang",
+        [("en", "en"), ("fr", "fr"), ("pb", "pt"), ("zt", "zh-hant")],
+    )
+    @pytest.mark.parametrize("has_mwt", [False, True])
+    def test_stanza_sentence_pipeline_loads_only_tokenization(
+        from_code, expected_lang, has_mwt, tmp_path, monkeypatch
+    ):
+        resources = pytest.importorskip("stanza.resources.common")
+        defaults = {"tokenize": "example"}
+        language = {"packages": {"default": defaults}, "tokenize": {"example": {}}}
+        if has_mwt:
+            defaults["mwt"] = "example"
+            language["mwt"] = {"example": {}}
+        plan = []
+    
+        def construct(**kwargs):
+            lang, directory, pkg, processors = resources.process_pipeline_parameters(
+                kwargs["lang"],
+                kwargs["dir"],
+                kwargs.get("package", "default"),
+                kwargs["processors"],
+            )
+            assert lang == expected_lang
+            assert directory == str(tmp_path / "stanza")
+            plan.extend(
+                resources.maintain_processor_list({lang: language}, lang, pkg, processors)
+            )
+            return object()
+    
+        monkeypatch.setattr(sbd, "stanza", SimpleNamespace(Pipeline=construct))
+        splitter = sbd.StanzaSentencizer(
+            SimpleNamespace(package_path=tmp_path, from_code=from_code)
+        )
+        assert splitter.lazy_pipeline() is splitter.lazy_pipeline()
+>       assert [name for name, _ in plan] == ["tokenize"]
+E       AssertionError: assert ['tokenize', 'mwt'] == ['tokenize']
+E         
+E         Left contains one more item: 'mwt'
+E         Use -v to get more diff
+
+tests/test_cache_concurrency.py:257: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-29 20:33:40 WARNING: Language en package default expects mwt, which has been added
+------------------------------ Captured log call -------------------------------
+WARNING  stanza:common.py:194 Language en package default expects mwt, which has been added
+______ test_stanza_sentence_pipeline_loads_only_tokenization[True-fr-fr] _______
+
+from_code = 'fr', expected_lang = 'fr', has_mwt = True
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-stanza-mwt/pytest-of-agent/pytest-0/test_stanza_sentence_pipeline_5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed5fd4a7b0>
+
+    @pytest.mark.parametrize(
+        "from_code, expected_lang",
+        [("en", "en"), ("fr", "fr"), ("pb", "pt"), ("zt", "zh-hant")],
+    )
+    @pytest.mark.parametrize("has_mwt", [False, True])
+    def test_stanza_sentence_pipeline_loads_only_tokenization(
+        from_code, expected_lang, has_mwt, tmp_path, monkeypatch
+    ):
+        resources = pytest.importorskip("stanza.resources.common")
+        defaults = {"tokenize": "example"}
+        language = {"packages": {"default": defaults}, "tokenize": {"example": {}}}
+        if has_mwt:
+            defaults["mwt"] = "example"
+            language["mwt"] = {"example": {}}
+        plan = []
+    
+        def construct(**kwargs):
+            lang, directory, pkg, processors = resources.process_pipeline_parameters(
+                kwargs["lang"],
+                kwargs["dir"],
+                kwargs.get("package", "default"),
+                kwargs["processors"],
+            )
+            assert lang == expected_lang
+            assert directory == str(tmp_path / "stanza")
+            plan.extend(
+                resources.maintain_processor_list({lang: language}, lang, pkg, processors)
+            )
+            return object()
+    
+        monkeypatch.setattr(sbd, "stanza", SimpleNamespace(Pipeline=construct))
+        splitter = sbd.StanzaSentencizer(
+            SimpleNamespace(package_path=tmp_path, from_code=from_code)
+        )
+        assert splitter.lazy_pipeline() is splitter.lazy_pipeline()
+>       assert [name for name, _ in plan] == ["tokenize"]
+E       AssertionError: assert ['tokenize', 'mwt'] == ['tokenize']
+E         
+E         Left contains one more item: 'mwt'
+E         Use -v to get more diff
+
+tests/test_cache_concurrency.py:257: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-29 20:33:40 WARNING: Language fr package default expects mwt, which has been added
+------------------------------ Captured log call -------------------------------
+WARNING  stanza:common.py:194 Language fr package default expects mwt, which has been added
+______ test_stanza_sentence_pipeline_loads_only_tokenization[True-pb-pt] _______
+
+from_code = 'pb', expected_lang = 'pt', has_mwt = True
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-stanza-mwt/pytest-of-agent/pytest-0/test_stanza_sentence_pipeline_6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed5fd49ee0>
+
+    @pytest.mark.parametrize(
+        "from_code, expected_lang",
+        [("en", "en"), ("fr", "fr"), ("pb", "pt"), ("zt", "zh-hant")],
+    )
+    @pytest.mark.parametrize("has_mwt", [False, True])
+    def test_stanza_sentence_pipeline_loads_only_tokenization(
+        from_code, expected_lang, has_mwt, tmp_path, monkeypatch
+    ):
+        resources = pytest.importorskip("stanza.resources.common")
+        defaults = {"tokenize": "example"}
+        language = {"packages": {"default": defaults}, "tokenize": {"example": {}}}
+        if has_mwt:
+            defaults["mwt"] = "example"
+            language["mwt"] = {"example": {}}
+        plan = []
+    
+        def construct(**kwargs):
+            lang, directory, pkg, processors = resources.process_pipeline_parameters(
+                kwargs["lang"],
+                kwargs["dir"],
+                kwargs.get("package", "default"),
+                kwargs["processors"],
+            )
+            assert lang == expected_lang
+            assert directory == str(tmp_path / "stanza")
+            plan.extend(
+                resources.maintain_processor_list({lang: language}, lang, pkg, processors)
+            )
+            return object()
+    
+        monkeypatch.setattr(sbd, "stanza", SimpleNamespace(Pipeline=construct))
+        splitter = sbd.StanzaSentencizer(
+            SimpleNamespace(package_path=tmp_path, from_code=from_code)
+        )
+        assert splitter.lazy_pipeline() is splitter.lazy_pipeline()
+>       assert [name for name, _ in plan] == ["tokenize"]
+E       AssertionError: assert ['tokenize', 'mwt'] == ['tokenize']
+E         
+E         Left contains one more item: 'mwt'
+E         Use -v to get more diff
+
+tests/test_cache_concurrency.py:257: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-29 20:33:40 WARNING: Language pt package default expects mwt, which has been added
+------------------------------ Captured log call -------------------------------
+WARNING  stanza:common.py:194 Language pt package default expects mwt, which has been added
+____ test_stanza_sentence_pipeline_loads_only_tokenization[True-zt-zh-hant] ____
+
+from_code = 'zt', expected_lang = 'zh-hant', has_mwt = True
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-stanza-mwt/pytest-of-agent/pytest-0/test_stanza_sentence_pipeline_7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed5fd48350>
+
+    @pytest.mark.parametrize(
+        "from_code, expected_lang",
+        [("en", "en"), ("fr", "fr"), ("pb", "pt"), ("zt", "zh-hant")],
+    )
+    @pytest.mark.parametrize("has_mwt", [False, True])
+    def test_stanza_sentence_pipeline_loads_only_tokenization(
+        from_code, expected_lang, has_mwt, tmp_path, monkeypatch
+    ):
+        resources = pytest.importorskip("stanza.resources.common")
+        defaults = {"tokenize": "example"}
+        language = {"packages": {"default": defaults}, "tokenize": {"example": {}}}
+        if has_mwt:
+            defaults["mwt"] = "example"
+            language["mwt"] = {"example": {}}
+        plan = []
+    
+        def construct(**kwargs):
+            lang, directory, pkg, processors = resources.process_pipeline_parameters(
+                kwargs["lang"],
+                kwargs["dir"],
+                kwargs.get("package", "default"),
+                kwargs["processors"],
+            )
+            assert lang == expected_lang
+            assert directory == str(tmp_path / "stanza")
+            plan.extend(
+                resources.maintain_processor_list({lang: language}, lang, pkg, processors)
+            )
+            return object()
+    
+        monkeypatch.setattr(sbd, "stanza", SimpleNamespace(Pipeline=construct))
+        splitter = sbd.StanzaSentencizer(
+            SimpleNamespace(package_path=tmp_path, from_code=from_code)
+        )
+        assert splitter.lazy_pipeline() is splitter.lazy_pipeline()
+>       assert [name for name, _ in plan] == ["tokenize"]
+E       AssertionError: assert ['tokenize', 'mwt'] == ['tokenize']
+E         
+E         Left contains one more item: 'mwt'
+E         Use -v to get more diff
+
+tests/test_cache_concurrency.py:257: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-29 20:33:40 WARNING: Language zh-hant package default expects mwt, which has been added
+------------------------------ Captured log call -------------------------------
+WARNING  stanza:common.py:194 Language zh-hant package default expects mwt, which has been added
+=========================== short test summary info ============================
+FAILED tests/test_cache_concurrency.py::test_stanza_sentence_pipeline_loads_only_tokenization[True-en-en]
+FAILED tests/test_cache_concurrency.py::test_stanza_sentence_pipeline_loads_only_tokenization[True-fr-fr]
+FAILED tests/test_cache_concurrency.py::test_stanza_sentence_pipeline_loads_only_tokenization[True-pb-pt]
+FAILED tests/test_cache_concurrency.py::test_stanza_sentence_pipeline_loads_only_tokenization[True-zt-zh-hant]
+4 failed, 4 passed, 10 deselected in 0.24s

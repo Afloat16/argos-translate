@@ -1,0 +1,1 @@
+{"network_isolation": "libseccomp", "scope": "this process/all its threads and descendants", "denied_syscalls": ["socket", "connect", "sendto", "sendmsg", "sendmmsg", "recvfrom", "recvmsg", "recvmmsg", "io_uring_setup", "io_uring_enter", "io_uring_register"], "ipv4_tcp_denied": true, "ipv4_udp_denied": true, "ipv6_tcp_denied": true, "privileges_requested": false}

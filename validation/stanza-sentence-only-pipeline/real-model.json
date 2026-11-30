@@ -1,0 +1,405 @@
+{
+  "baseline_checkout": "/workspace/scratch/bca8d20cf45d/numeric_new/argos",
+  "fixed_checkout": "/workspace/scratch/bca8d20cf45d/systems_new/argos-stanza-mwt",
+  "baseline_source_sha256": "9c73663f4e7c5df576562efaf28dff626b50889a0acdfd64740e9a6b97d1b3e2",
+  "fixed_source_sha256": "047eb41c25f92968e70ea4cdd73e523096b487d7e954654405cacdf3e79346d0",
+  "versions": {
+    "stanza": "1.10.1",
+    "ctranslate2": "4.9.1",
+    "torch": "2.6.0+cpu"
+  },
+  "telemetry": "ONNX Runtime telemetry disabled via its official API; HF_HUB_DISABLE_TELEMETRY=1 and DO_NOT_TRACK=1 set before library imports.",
+  "network_isolation": {
+    "network_isolation": "libseccomp",
+    "scope": "this process/all its threads and descendants",
+    "denied_syscalls": [
+      "socket",
+      "connect",
+      "sendto",
+      "sendmsg",
+      "sendmmsg",
+      "recvfrom",
+      "recvmsg",
+      "recvmmsg",
+      "io_uring_setup",
+      "io_uring_enter",
+      "io_uring_register"
+    ],
+    "ipv4_tcp_denied": true,
+    "ipv4_udp_denied": true,
+    "ipv6_tcp_denied": true,
+    "privileges_requested": false
+  },
+  "cpu_affinity": [
+    2
+  ],
+  "model_hashes": {
+    "model/model.bin": "12f4dd41956b8975067b710675ce0668073b4d682892a9b1c496287cecbd0802",
+    "model/shared_vocabulary.json": "528a527b3504bda364600f8bd7a2db1b0d7f82ef97a33ba0e80c289c4ae63c24",
+    "model/config.json": "b28e3136fc7a103e29585c10c8124849fb01d649531f58e00cbe240111560cd7"
+  },
+  "tokenizer_sha256": "78d0e717c77053f1c4b856d8661d9cb87c64f083a35418c087b9146300e4f585",
+  "stanza_hashes": {
+    "resources.json": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0",
+    "fr/mwt/combined.pt": "b371696d3b9f5d6a33cf9984b0109cefa6eb62eeea0eb9a31611fc77e12cd0b3",
+    "fr/tokenize/combined.pt": "a176ca2901b2d541826d17fd436258c326fd2c640ef7d2df7eaf639e5d4aa34b"
+  },
+  "corpus": {
+    "source": "https://raw.githubusercontent.com/UniversalDependencies/UD_French-GSD/7110d4660ba088b630eb5928a6a1d35523898e05/fr_gsd-ud-dev.conllu",
+    "source_sha256": "09ee12adf242a1555fd9034c1002aefeefdf2fc36772d82f1100ec9130c14861",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Universal Dependencies UD_French-GSD contributors",
+    "selection": "First 32 # text entries in the development split; unchanged text."
+  },
+  "documents": 32,
+  "characters": 3912,
+  "sentence_outputs": [
+    [
+      "Aviator, un film sur la vie de Hughes."
+    ],
+    [
+      "Les études durent six ans mais leur contenu diffère donc selon les Facultés."
+    ],
+    [
+      "Mais comment faire dans un contexte structurellement raciste ?"
+    ],
+    [
+      "L'« oasis de vie », dans un milieu où règne l'obscurité totale et une pression hydrostatique importante, est riche et varié : les chercheurs y découvrent de nouvelles espèces de bivalves, de poissons, de crustacés, de poulpes dans des zones pensées jusqu'alors désertiques."
+    ],
+    [
+      "Travail de très grande qualité exécuté par un imprimeur artisan passionné."
+    ],
+    [
+      "Rajesh Bhagwan (secrétaire général responsable de l'organisation) et Steve Obeegadoo (secrétaire général responsable des projets politiques, du renouveau intellectuel, de la formation et des relations internationales)."
+    ],
+    [
+      "Elle lutte pour échapper aux tueurs à ses trousses."
+    ],
+    [
+      "Les compagnies aériennes à bas coût ne connaissent pas la crise."
+    ],
+    [
+      "C'est véritablement pour le futur baptisé un changement de cap."
+    ],
+    [
+      "Le gouvernement français a fait encore une fois l'objet de sévères reproches quant à son soutien inconditionnel au Maroc dans le dossier du Sahara occidental qui oppose ce dernier au Front Polisario depuis 35 ans."
+    ],
+    [
+      "Mais, le SMIC n'est pas un outil de référence."
+    ],
+    [
+      "L'Abime de l'abime de Vladimir Holan à la Maison d'Arrêt d'Avignon (2001)."
+    ],
+    [
+      "On retrouve ici une touche très melvillienne et qui au lieu de souligner la thématique du livre y ajoute du sens."
+    ],
+    [
+      "Louis Bastien (né le 26 octobre 1881 à Paris et mort le 13 août 1963 à Châteauroux) est un coureur cycliste et escrimeur français du début du XXe siècle, dont la spécialité était le cyclisme sur piste."
+    ],
+    [
+      "C'est sur sa liste qu'il sera réélu en 2005 et en 2009, bénéficiant également du soutien du Hezbollah."
+    ],
+    [
+      "En 1872, quand les Georgiens ont repris les commandes du gouvernement, Barnett (qui avait été réélu par ce point) a rapporté le sceau."
+    ],
+    [
+      "Comprenant six sommets dont un point culminant à 2 001 mètres et une arrivée en altitude, c'est une étape typique de montagne."
+    ],
+    [
+      "Johnson s'appuyait sur une unique forme de rhétorique, et sa « réfutation » de l'immatérialisme de George Berkeley est restée célèbre : Berkeley affirmait que la matière n'existait pas mais semblait seulement exister ;"
+    ],
+    [
+      "Le poème en prose est né au XIXe siècle avec le recueil de poèmes Gaspard de la nuit d'Aloysius Bertrand."
+    ],
+    [
+      "Son dernier film, avec Ewan McGregor et Pierce Brosnan, narre l'histoire d'un nègre engagé pour terminer les mémoires d'un ancien Premier ministre britannique mais dont la mission se révèle périlleuse."
+    ],
+    [
+      "La jeune Marian (contraction de Mary Anne), se révèle d'un caractère obstiné et ombrageux."
+    ],
+    [
+      "Il a fait partie de groupes musicaux comme Los Abuelos de la Nada et Los Rodríguez."
+    ],
+    [
+      "Les conventions signées entre l'UFE et les universités françaises partenaires garantissent que l'université est qualifiée selon les critères de l'Union européenne."
+    ],
+    [
+      "Adam est le berceau de la tribu Al Bu Said, dont est issu l'actuel sultan Qabus ibn Said."
+    ],
+    [
+      "L'album de photos de police exposé au musée d'Histoire politique de la Russie de Saint-Pétersbourg révèle le visage de Raspoutine défoncé par des coups et son corps avec quatre points d'impacts de balles qui ont traversé le cœur, le cou et le cerveau."
+    ],
+    [
+      "Les moments les plus appréciés sont l'apparition des premières fleurs que guettent les photographes et la période de pic de floraison."
+    ],
+    [
+      "Il est fêté le 22 mai."
+    ],
+    [
+      "Une série placée sur une orbite du matin (Morning Orbit ou M) dédiée à l'étude de la météorologie, de l'atmosphère, de l'océan et des glaces."
+    ],
+    [
+      "Il a eu alors comme élèves : les israéliens Galit Chait/Sergei Sakhnovski, les britanniques Sinead Kerr/John Kerr..."
+    ],
+    [
+      "Alain Souchon, né Alain Kienast le 27 mai 1944 à Casablanca, au Maroc, est un auteur-compositeur-interprète et acteur français (avec une double nationalité suisse)."
+    ],
+    [
+      "Dans l'étape de jeudi (Tourmalet), qui est très dure, il faut s'attendre à de très gros écarts, supérieurs à ceux du contre-la-montre."
+    ],
+    [
+      "Les cuisinières apparaissent début XIXe siècle avec les gaz manufacturés."
+    ]
+  ],
+  "sentence_text_and_boundaries_identical": true,
+  "original_token_offsets_identical": true,
+  "expanded_tokens": {
+    "baseline": 22,
+    "fixed": 0
+  },
+  "processors": {
+    "baseline": [
+      "tokenize",
+      "mwt"
+    ],
+    "fixed": [
+      "tokenize"
+    ]
+  },
+  "split_timings": [
+    {
+      "mode": "baseline",
+      "seconds": 0.26880517399877135
+    },
+    {
+      "mode": "fixed",
+      "seconds": 0.09782963900033792
+    },
+    {
+      "mode": "fixed",
+      "seconds": 0.1027207039987843
+    },
+    {
+      "mode": "baseline",
+      "seconds": 0.21447525700023107
+    },
+    {
+      "mode": "baseline",
+      "seconds": 0.18220930899951782
+    },
+    {
+      "mode": "fixed",
+      "seconds": 0.10071422300097765
+    },
+    {
+      "mode": "fixed",
+      "seconds": 0.09428944600040268
+    },
+    {
+      "mode": "baseline",
+      "seconds": 0.18284493700048188
+    }
+  ],
+  "split_median_seconds": {
+    "baseline": 0.19866009700035647,
+    "fixed": 0.09927193100065779
+  },
+  "split_time_reduction_fraction": 0.5002925474234534,
+  "translations": [
+    [
+      {
+        "value": "Aviator, a film about Hughes' life.",
+        "score": -1.8937139511108398
+      }
+    ],
+    [
+      {
+        "value": "Studies last six years, but their content differs according to the Faculty.",
+        "score": -5.364448070526123
+      }
+    ],
+    [
+      {
+        "value": "But what can we do in a structurally racist context?",
+        "score": -3.270439624786377
+      }
+    ],
+    [
+      {
+        "value": "The \"oasis of life\", in an environment of total darkness and significant hydrostatic pressure, is rich and varied: researchers discover new species of bivalve, fish, crustaceans, octopus in previously thought desert areas.",
+        "score": -8.11402416229248
+      }
+    ],
+    [
+      {
+        "value": "Very high quality work performed by a passionate artisan printer.",
+        "score": -3.2790019512176514
+      }
+    ],
+    [
+      {
+        "value": "Rajesh Bhagwan (Secretary General responsible for the organisation) and Steve Obeegadoo (Secretary General responsible for political projects, intellectual renewal, training and international relations).",
+        "score": -4.052444934844971
+      }
+    ],
+    [
+      {
+        "value": "She struggles to escape the killers after her.",
+        "score": -3.5030570030212402
+      }
+    ],
+    [
+      {
+        "value": "Low-cost airlines are not experiencing the crisis.",
+        "score": -2.0533111095428467
+      }
+    ],
+    [
+      {
+        "value": "It is truly for the future called a change of course.",
+        "score": -3.9186956882476807
+      }
+    ],
+    [
+      {
+        "value": "The French Government has once again been severely criticized for its unconditional support for Morocco in the Western Sahara case, which has been opposed to the Polisario Front for 35 years.",
+        "score": -7.964091777801514
+      }
+    ],
+    [
+      {
+        "value": "However, SMIC is not a reference tool.",
+        "score": -2.5841615200042725
+      }
+    ],
+    [
+      {
+        "value": "L'Abime de l'abime de Vladimir Holan à la Maison d'Arrêt d'Avignon (2001).",
+        "score": -3.425431728363037
+      }
+    ],
+    [
+      {
+        "value": "Here we find a very Melvillian touch which instead of highlighting the theme of the book adds meaning.",
+        "score": -5.4993510246276855
+      }
+    ],
+    [
+      {
+        "value": "Louis Bastien (born 26 October 1881 in Paris and died 13 August 1963 in Châteauroux) is a French cyclist and scribe from the beginning of the 20th century.",
+        "score": -6.72326135635376
+      }
+    ],
+    [
+      {
+        "value": "It is on his list that he will be re-elected in 2005 and 2009, also supported by Hezbollah.",
+        "score": -3.8682849407196045
+      }
+    ],
+    [
+      {
+        "value": "In 1872, when the Georgians took over the government, Barnett (who had been re-elected by this point) returned the seal.",
+        "score": -5.458207607269287
+      }
+    ],
+    [
+      {
+        "value": "Including six peaks including a peak at 2,001 meters and an altitude finish, it is a typical mountain stage.",
+        "score": -5.9887800216674805
+      }
+    ],
+    [
+      {
+        "value": "Johnson relied on a single form of rhetoric, and his \"rebuttal\" of George Berkeley's immaterialism remained famous: Berkeley claimed that matter did not exist but only seemed to exist;",
+        "score": -5.905344009399414
+      }
+    ],
+    [
+      {
+        "value": "The poem in prose was born in the 19th century with the collection of Gaspard poems from Aloysius Bertrand's night.",
+        "score": -4.086756229400635
+      }
+    ],
+    [
+      {
+        "value": "His latest film, with Ewan McGregor and Pierce Brosnan, narrates the story of a Negro committed to complete the memories of a former British Prime Minister but whose mission proved to be perilous.",
+        "score": -7.130819797515869
+      }
+    ],
+    [
+      {
+        "value": "The young Marian (mary Anne's contract) is obstinate and shady.",
+        "score": -4.9096574783325195
+      }
+    ],
+    [
+      {
+        "value": "He was a member of musical groups such as Los Abuelos de la Nada and Los Rodríguez.",
+        "score": -3.739595413208008
+      }
+    ],
+    [
+      {
+        "value": "The agreements signed between UFE and the French partner universities ensure that the university is qualified according to the European Union criteria.",
+        "score": -4.407393455505371
+      }
+    ],
+    [
+      {
+        "value": "Adam is the birthplace of the Al Bu Said tribe, from which the current Sultan Qabus ibn Said came.",
+        "score": -4.379615306854248
+      }
+    ],
+    [
+      {
+        "value": "The police photo album exhibited at the Russian Political History Museum in St. Petersburg reveals Rasputine's face pounded with blows and his body with four bullet impact points that crossed the heart, neck and brain.",
+        "score": -9.282360076904297
+      }
+    ],
+    [
+      {
+        "value": "The most popular moments are the appearance of the first flowers that photographers are looking for and the peak period of flowering.",
+        "score": -5.803435802459717
+      }
+    ],
+    [
+      {
+        "value": "It was celebrated on May 22.",
+        "score": -2.8744254112243652
+      }
+    ],
+    [
+      {
+        "value": "A series placed in a morning orbit (Morning Orbit or M) dedicated to the study of meteorology, atmosphere, ocean and ice.",
+        "score": -4.2242112159729
+      }
+    ],
+    [
+      {
+        "value": "He then had as students: the Israelis Galit Chait/Sergei Sakhnovski, the British Sinead Kerr/John Kerr...",
+        "score": -4.128750324249268
+      }
+    ],
+    [
+      {
+        "value": "Alain Souchon, born Alain Kienast on 27 May 1944 in Casablanca, Morocco, is a French singer-songwriter and actor.",
+        "score": -4.256801128387451
+      }
+    ],
+    [
+      {
+        "value": "In Thursday's stage (Tourmalet), which is very hard, you have to expect very large deviations, greater than those of the time trial.",
+        "score": -6.948326587677002
+      }
+    ],
+    [
+      {
+        "value": "The stoves appeared in the early 19th century with manufactured gases.",
+        "score": -3.2304954528808594
+      }
+    ]
+  ],
+  "translation_text_and_scores_identical": true,
+  "four_hypotheses_for_first_four_documents_identical": true,
+  "scope": "Real Stanza pipelines and real CTranslate2 CPU inference through PackageTranslation; unmodified original Argos fr-en weights/tokenizer with official Stanza 1.10 assets. Timings cover sentence splitting only, not total translation throughput. A process-local kernel filter denies all networking; Stanza download_method=None uses prepared local assets. Online resource refresh was not validated."
+}
