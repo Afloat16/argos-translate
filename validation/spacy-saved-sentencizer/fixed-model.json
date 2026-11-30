@@ -1,0 +1,63 @@
+{
+  "checkout": "/workspace/scratch/bca8d20cf45d/systems_new/argos",
+  "source_sha256": "6fe299e1388b5d87fa0a1f6915a46fefeccf8ca7d817b41db84d73bbbe7c8a61",
+  "archive_sha256": "d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4",
+  "archive_bytes": 87503191,
+  "spacy": "3.8.18",
+  "ctranslate2": "4.9.1",
+  "cases": [
+    {
+      "component_state": "absent",
+      "input": "Hello. How are you! I am fine.",
+      "passed": true,
+      "sentences": [
+        "Hello.",
+        "How are you!",
+        "I am fine."
+      ],
+      "output": "Hola. ¡Cómo estás! Estoy bien.",
+      "score": -2.0282191336154938,
+      "engine": "Translator",
+      "device": "cpu",
+      "active_components": [
+        "sentencizer"
+      ],
+      "elapsed_seconds": 0.354341
+    },
+    {
+      "component_state": "enabled",
+      "input": "Hello. How are you! I am fine.",
+      "passed": true,
+      "sentences": [
+        "Hello. How are you!",
+        "I am fine."
+      ],
+      "output": "Hola. ¿Cómo estás? Estoy bien.",
+      "score": -1.8521685004234314,
+      "engine": "Translator",
+      "device": "cpu",
+      "active_components": [
+        "sentencizer"
+      ],
+      "elapsed_seconds": 0.287417
+    },
+    {
+      "component_state": "disabled",
+      "input": "Hello. How are you! I am fine.",
+      "passed": true,
+      "sentences": [
+        "Hello. How are you!",
+        "I am fine."
+      ],
+      "output": "Hola. ¿Cómo estás? Estoy bien.",
+      "score": -1.8521685004234314,
+      "engine": "Translator",
+      "device": "cpu",
+      "active_components": [
+        "sentencizer"
+      ],
+      "elapsed_seconds": 0.359
+    }
+  ],
+  "limitations": "The official en-es weights and tokenizer are reused unchanged with a locally serialized spaCy splitter. This is not a claim that the official package ships this spaCy pipeline."
+}

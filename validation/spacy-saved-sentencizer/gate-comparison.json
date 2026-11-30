@@ -1,0 +1,14 @@
+[
+  {
+    "check": "type",
+    "baseline_exit_code": 1,
+    "exact_same_output_as_fixed": true,
+    "output": "argostranslate/apis.py:23: error: Incompatible default for parameter \"url\" (default has type \"None\", parameter has type \"str\")  [assignment]\nargostranslate/apis.py:23: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True\nargostranslate/apis.py:23: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase\nargostranslate/apis.py:23: error: Incompatible default for parameter \"api_key\" (default has type \"None\", parameter has type \"str\")  [assignment]\nargostranslate/package.py:349: error: Incompatible default for parameter \"path\" (default has type \"None\", parameter has type \"Path\")  [assignment]\nargostranslate/package.py:349: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True\nargostranslate/package.py:349: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase\nargostranslate/sbd.py:11: error: Incompatible types in assignment (expression has type \"None\", variable has type Module)  [assignment]\nargostranslate/translate.py:337: error: Need type annotation for \"new_cache\" (hint: \"new_cache: dict[<type>, <type>] = ...\")  [var-annotated]\nFound 5 errors in 4 files (checked 15 source files)\n"
+  },
+  {
+    "check": "imports",
+    "baseline_exit_code": 1,
+    "exact_same_output_as_fixed": true,
+    "output": "ERROR: /workspace/scratch/bca8d20cf45d/numeric_new/argos/argostranslate/package.py Imports are incorrectly sorted and/or formatted.\nERROR: /workspace/scratch/bca8d20cf45d/numeric_new/argos/argostranslate/tokenizer.py Imports are incorrectly sorted and/or formatted.\nERROR: /workspace/scratch/bca8d20cf45d/numeric_new/argos/argostranslate/translate.py Imports are incorrectly sorted and/or formatted.\n"
+  }
+]

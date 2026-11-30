@@ -1,0 +1,416 @@
+..FFFF                                                                   [100%]
+=================================== FAILURES ===================================
+__________ test_spacy_saved_sentencizer_configuration[enabled-False] ___________
+
+packaged = False, component_state = 'enabled'
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-state/pytest-baseline/test_spacy_saved_sentencizer_c2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7527fbfa10>
+
+    @pytest.mark.parametrize("packaged", [False, True])
+    @pytest.mark.parametrize("component_state", ["absent", "enabled", "disabled"])
+    def test_spacy_saved_sentencizer_configuration(
+        packaged, component_state, tmp_path, monkeypatch
+    ):
+        import json
+    
+        import spacy
+    
+        from argostranslate import package, sbd, settings
+    
+        package_path = tmp_path / "en_es"
+        package_path.mkdir()
+        (package_path / "metadata.json").write_text(
+            json.dumps({"from_code": "en", "to_code": "es"})
+        )
+        model_path = package_path / "spacy" if packaged else tmp_path / "cached_spacy"
+        nlp = spacy.blank("en")
+        if component_state != "absent":
+            nlp.add_pipe("sentencizer", config={"punct_chars": ["!"], "overwrite": True})
+            if component_state == "disabled":
+                nlp.disable_pipe("sentencizer")
+        nlp.to_disk(model_path)
+        monkeypatch.setattr(sbd, "_cached_spacy_path", model_path)
+        monkeypatch.setattr(settings, "chunk_type", settings.ChunkType.SPACY)
+    
+>       translation = translate.PackageTranslation(
+            translate.Language("en", "English"),
+            translate.Language("es", "Spanish"),
+            package.Package(package_path),
+        )
+
+tests/test_translate.py:438: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+argostranslate/translate.py:197: in __init__
+    self.sentencizer = Sentencizer(pkg)
+                       ^^^^^^^^^^^^^^^^
+argostranslate/sbd.py:85: in __init__
+    self.nlp.add_pipe("sentencizer")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <spacy.lang.en.English object at 0x7f7527fb77a0>
+factory_name = 'sentencizer', name = 'sentencizer', before = None, after = None
+first = None, last = None, source = None, config = {}, raw_config = None
+validate = True
+
+    def add_pipe(
+        self,
+        factory_name: str,
+        name: Optional[str] = None,
+        *,
+        before: Optional[Union[str, int]] = None,
+        after: Optional[Union[str, int]] = None,
+        first: Optional[bool] = None,
+        last: Optional[bool] = None,
+        source: Optional["Language"] = None,
+        config: Dict[str, Any] = SimpleFrozenDict(),
+        raw_config: Optional[Config] = None,
+        validate: bool = True,
+    ) -> PipeCallable:
+        """Add a component to the processing pipeline. Valid components are
+        callables that take a `Doc` object, modify it and return it. Only one
+        of before/after/first/last can be set. Default behaviour is "last".
+    
+        factory_name (str): Name of the component factory.
+        name (str): Name of pipeline component. Overwrites existing
+            component.name attribute if available. If no name is set and
+            the component exposes no name attribute, component.__name__ is
+            used. An error is raised if a name already exists in the pipeline.
+        before (Union[str, int]): Name or index of the component to insert new
+            component directly before.
+        after (Union[str, int]): Name or index of the component to insert new
+            component directly after.
+        first (bool): If True, insert component first in the pipeline.
+        last (bool): If True, insert component last in the pipeline.
+        source (Language): Optional loaded nlp object to copy the pipeline
+            component from.
+        config (Dict[str, Any]): Config parameters to use for this component.
+            Will be merged with default config, if available.
+        raw_config (Optional[Config]): Internals: the non-interpolated config.
+        validate (bool): Whether to validate the component config against the
+            arguments and types expected by the factory.
+        RETURNS (Callable[[Doc], Doc]): The pipeline component.
+    
+        DOCS: https://spacy.io/api/language#add_pipe
+        """
+        if not isinstance(factory_name, str):
+            bad_val = repr(factory_name)
+            err = Errors.E966.format(component=bad_val, name=name)
+            raise ValueError(err)
+        name = name if name is not None else factory_name
+        if name in self.component_names:
+>           raise ValueError(Errors.E007.format(name=name, opts=self.component_names))
+E           ValueError: [E007] 'sentencizer' already exists in pipeline. Existing names: ['sentencizer']
+
+../argos-py/lib/python3.12/site-packages/spacy/language.py:814: ValueError
+___________ test_spacy_saved_sentencizer_configuration[enabled-True] ___________
+
+packaged = True, component_state = 'enabled'
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-state/pytest-baseline/test_spacy_saved_sentencizer_c3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f752850bf20>
+
+    @pytest.mark.parametrize("packaged", [False, True])
+    @pytest.mark.parametrize("component_state", ["absent", "enabled", "disabled"])
+    def test_spacy_saved_sentencizer_configuration(
+        packaged, component_state, tmp_path, monkeypatch
+    ):
+        import json
+    
+        import spacy
+    
+        from argostranslate import package, sbd, settings
+    
+        package_path = tmp_path / "en_es"
+        package_path.mkdir()
+        (package_path / "metadata.json").write_text(
+            json.dumps({"from_code": "en", "to_code": "es"})
+        )
+        model_path = package_path / "spacy" if packaged else tmp_path / "cached_spacy"
+        nlp = spacy.blank("en")
+        if component_state != "absent":
+            nlp.add_pipe("sentencizer", config={"punct_chars": ["!"], "overwrite": True})
+            if component_state == "disabled":
+                nlp.disable_pipe("sentencizer")
+        nlp.to_disk(model_path)
+        monkeypatch.setattr(sbd, "_cached_spacy_path", model_path)
+        monkeypatch.setattr(settings, "chunk_type", settings.ChunkType.SPACY)
+    
+>       translation = translate.PackageTranslation(
+            translate.Language("en", "English"),
+            translate.Language("es", "Spanish"),
+            package.Package(package_path),
+        )
+
+tests/test_translate.py:438: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+argostranslate/translate.py:197: in __init__
+    self.sentencizer = Sentencizer(pkg)
+                       ^^^^^^^^^^^^^^^^
+argostranslate/sbd.py:85: in __init__
+    self.nlp.add_pipe("sentencizer")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <spacy.lang.en.English object at 0x7f7527e805c0>
+factory_name = 'sentencizer', name = 'sentencizer', before = None, after = None
+first = None, last = None, source = None, config = {}, raw_config = None
+validate = True
+
+    def add_pipe(
+        self,
+        factory_name: str,
+        name: Optional[str] = None,
+        *,
+        before: Optional[Union[str, int]] = None,
+        after: Optional[Union[str, int]] = None,
+        first: Optional[bool] = None,
+        last: Optional[bool] = None,
+        source: Optional["Language"] = None,
+        config: Dict[str, Any] = SimpleFrozenDict(),
+        raw_config: Optional[Config] = None,
+        validate: bool = True,
+    ) -> PipeCallable:
+        """Add a component to the processing pipeline. Valid components are
+        callables that take a `Doc` object, modify it and return it. Only one
+        of before/after/first/last can be set. Default behaviour is "last".
+    
+        factory_name (str): Name of the component factory.
+        name (str): Name of pipeline component. Overwrites existing
+            component.name attribute if available. If no name is set and
+            the component exposes no name attribute, component.__name__ is
+            used. An error is raised if a name already exists in the pipeline.
+        before (Union[str, int]): Name or index of the component to insert new
+            component directly before.
+        after (Union[str, int]): Name or index of the component to insert new
+            component directly after.
+        first (bool): If True, insert component first in the pipeline.
+        last (bool): If True, insert component last in the pipeline.
+        source (Language): Optional loaded nlp object to copy the pipeline
+            component from.
+        config (Dict[str, Any]): Config parameters to use for this component.
+            Will be merged with default config, if available.
+        raw_config (Optional[Config]): Internals: the non-interpolated config.
+        validate (bool): Whether to validate the component config against the
+            arguments and types expected by the factory.
+        RETURNS (Callable[[Doc], Doc]): The pipeline component.
+    
+        DOCS: https://spacy.io/api/language#add_pipe
+        """
+        if not isinstance(factory_name, str):
+            bad_val = repr(factory_name)
+            err = Errors.E966.format(component=bad_val, name=name)
+            raise ValueError(err)
+        name = name if name is not None else factory_name
+        if name in self.component_names:
+>           raise ValueError(Errors.E007.format(name=name, opts=self.component_names))
+E           ValueError: [E007] 'sentencizer' already exists in pipeline. Existing names: ['sentencizer']
+
+../argos-py/lib/python3.12/site-packages/spacy/language.py:814: ValueError
+__________ test_spacy_saved_sentencizer_configuration[disabled-False] __________
+
+packaged = False, component_state = 'disabled'
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-state/pytest-baseline/test_spacy_saved_sentencizer_c4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7527f8da60>
+
+    @pytest.mark.parametrize("packaged", [False, True])
+    @pytest.mark.parametrize("component_state", ["absent", "enabled", "disabled"])
+    def test_spacy_saved_sentencizer_configuration(
+        packaged, component_state, tmp_path, monkeypatch
+    ):
+        import json
+    
+        import spacy
+    
+        from argostranslate import package, sbd, settings
+    
+        package_path = tmp_path / "en_es"
+        package_path.mkdir()
+        (package_path / "metadata.json").write_text(
+            json.dumps({"from_code": "en", "to_code": "es"})
+        )
+        model_path = package_path / "spacy" if packaged else tmp_path / "cached_spacy"
+        nlp = spacy.blank("en")
+        if component_state != "absent":
+            nlp.add_pipe("sentencizer", config={"punct_chars": ["!"], "overwrite": True})
+            if component_state == "disabled":
+                nlp.disable_pipe("sentencizer")
+        nlp.to_disk(model_path)
+        monkeypatch.setattr(sbd, "_cached_spacy_path", model_path)
+        monkeypatch.setattr(settings, "chunk_type", settings.ChunkType.SPACY)
+    
+>       translation = translate.PackageTranslation(
+            translate.Language("en", "English"),
+            translate.Language("es", "Spanish"),
+            package.Package(package_path),
+        )
+
+tests/test_translate.py:438: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+argostranslate/translate.py:197: in __init__
+    self.sentencizer = Sentencizer(pkg)
+                       ^^^^^^^^^^^^^^^^
+argostranslate/sbd.py:85: in __init__
+    self.nlp.add_pipe("sentencizer")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <spacy.lang.en.English object at 0x7f75284ace60>
+factory_name = 'sentencizer', name = 'sentencizer', before = None, after = None
+first = None, last = None, source = None, config = {}, raw_config = None
+validate = True
+
+    def add_pipe(
+        self,
+        factory_name: str,
+        name: Optional[str] = None,
+        *,
+        before: Optional[Union[str, int]] = None,
+        after: Optional[Union[str, int]] = None,
+        first: Optional[bool] = None,
+        last: Optional[bool] = None,
+        source: Optional["Language"] = None,
+        config: Dict[str, Any] = SimpleFrozenDict(),
+        raw_config: Optional[Config] = None,
+        validate: bool = True,
+    ) -> PipeCallable:
+        """Add a component to the processing pipeline. Valid components are
+        callables that take a `Doc` object, modify it and return it. Only one
+        of before/after/first/last can be set. Default behaviour is "last".
+    
+        factory_name (str): Name of the component factory.
+        name (str): Name of pipeline component. Overwrites existing
+            component.name attribute if available. If no name is set and
+            the component exposes no name attribute, component.__name__ is
+            used. An error is raised if a name already exists in the pipeline.
+        before (Union[str, int]): Name or index of the component to insert new
+            component directly before.
+        after (Union[str, int]): Name or index of the component to insert new
+            component directly after.
+        first (bool): If True, insert component first in the pipeline.
+        last (bool): If True, insert component last in the pipeline.
+        source (Language): Optional loaded nlp object to copy the pipeline
+            component from.
+        config (Dict[str, Any]): Config parameters to use for this component.
+            Will be merged with default config, if available.
+        raw_config (Optional[Config]): Internals: the non-interpolated config.
+        validate (bool): Whether to validate the component config against the
+            arguments and types expected by the factory.
+        RETURNS (Callable[[Doc], Doc]): The pipeline component.
+    
+        DOCS: https://spacy.io/api/language#add_pipe
+        """
+        if not isinstance(factory_name, str):
+            bad_val = repr(factory_name)
+            err = Errors.E966.format(component=bad_val, name=name)
+            raise ValueError(err)
+        name = name if name is not None else factory_name
+        if name in self.component_names:
+>           raise ValueError(Errors.E007.format(name=name, opts=self.component_names))
+E           ValueError: [E007] 'sentencizer' already exists in pipeline. Existing names: ['sentencizer']
+
+../argos-py/lib/python3.12/site-packages/spacy/language.py:814: ValueError
+__________ test_spacy_saved_sentencizer_configuration[disabled-True] ___________
+
+packaged = True, component_state = 'disabled'
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-state/pytest-baseline/test_spacy_saved_sentencizer_c5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f75284cf860>
+
+    @pytest.mark.parametrize("packaged", [False, True])
+    @pytest.mark.parametrize("component_state", ["absent", "enabled", "disabled"])
+    def test_spacy_saved_sentencizer_configuration(
+        packaged, component_state, tmp_path, monkeypatch
+    ):
+        import json
+    
+        import spacy
+    
+        from argostranslate import package, sbd, settings
+    
+        package_path = tmp_path / "en_es"
+        package_path.mkdir()
+        (package_path / "metadata.json").write_text(
+            json.dumps({"from_code": "en", "to_code": "es"})
+        )
+        model_path = package_path / "spacy" if packaged else tmp_path / "cached_spacy"
+        nlp = spacy.blank("en")
+        if component_state != "absent":
+            nlp.add_pipe("sentencizer", config={"punct_chars": ["!"], "overwrite": True})
+            if component_state == "disabled":
+                nlp.disable_pipe("sentencizer")
+        nlp.to_disk(model_path)
+        monkeypatch.setattr(sbd, "_cached_spacy_path", model_path)
+        monkeypatch.setattr(settings, "chunk_type", settings.ChunkType.SPACY)
+    
+>       translation = translate.PackageTranslation(
+            translate.Language("en", "English"),
+            translate.Language("es", "Spanish"),
+            package.Package(package_path),
+        )
+
+tests/test_translate.py:438: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+argostranslate/translate.py:197: in __init__
+    self.sentencizer = Sentencizer(pkg)
+                       ^^^^^^^^^^^^^^^^
+argostranslate/sbd.py:85: in __init__
+    self.nlp.add_pipe("sentencizer")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <spacy.lang.en.English object at 0x7f7527dac7d0>
+factory_name = 'sentencizer', name = 'sentencizer', before = None, after = None
+first = None, last = None, source = None, config = {}, raw_config = None
+validate = True
+
+    def add_pipe(
+        self,
+        factory_name: str,
+        name: Optional[str] = None,
+        *,
+        before: Optional[Union[str, int]] = None,
+        after: Optional[Union[str, int]] = None,
+        first: Optional[bool] = None,
+        last: Optional[bool] = None,
+        source: Optional["Language"] = None,
+        config: Dict[str, Any] = SimpleFrozenDict(),
+        raw_config: Optional[Config] = None,
+        validate: bool = True,
+    ) -> PipeCallable:
+        """Add a component to the processing pipeline. Valid components are
+        callables that take a `Doc` object, modify it and return it. Only one
+        of before/after/first/last can be set. Default behaviour is "last".
+    
+        factory_name (str): Name of the component factory.
+        name (str): Name of pipeline component. Overwrites existing
+            component.name attribute if available. If no name is set and
+            the component exposes no name attribute, component.__name__ is
+            used. An error is raised if a name already exists in the pipeline.
+        before (Union[str, int]): Name or index of the component to insert new
+            component directly before.
+        after (Union[str, int]): Name or index of the component to insert new
+            component directly after.
+        first (bool): If True, insert component first in the pipeline.
+        last (bool): If True, insert component last in the pipeline.
+        source (Language): Optional loaded nlp object to copy the pipeline
+            component from.
+        config (Dict[str, Any]): Config parameters to use for this component.
+            Will be merged with default config, if available.
+        raw_config (Optional[Config]): Internals: the non-interpolated config.
+        validate (bool): Whether to validate the component config against the
+            arguments and types expected by the factory.
+        RETURNS (Callable[[Doc], Doc]): The pipeline component.
+    
+        DOCS: https://spacy.io/api/language#add_pipe
+        """
+        if not isinstance(factory_name, str):
+            bad_val = repr(factory_name)
+            err = Errors.E966.format(component=bad_val, name=name)
+            raise ValueError(err)
+        name = name if name is not None else factory_name
+        if name in self.component_names:
+>           raise ValueError(Errors.E007.format(name=name, opts=self.component_names))
+E           ValueError: [E007] 'sentencizer' already exists in pipeline. Existing names: ['sentencizer']
+
+../argos-py/lib/python3.12/site-packages/spacy/language.py:814: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_translate.py::test_spacy_saved_sentencizer_configuration[enabled-False]
+FAILED tests/test_translate.py::test_spacy_saved_sentencizer_configuration[enabled-True]
+FAILED tests/test_translate.py::test_spacy_saved_sentencizer_configuration[disabled-False]
+FAILED tests/test_translate.py::test_spacy_saved_sentencizer_configuration[disabled-True]
+4 failed, 2 passed, 43 deselected in 5.09s
