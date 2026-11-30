@@ -1,0 +1,10 @@
+argostranslate/apis.py:23: error: Incompatible default for parameter "url" (default has type "None", parameter has type "str")  [assignment]
+argostranslate/apis.py:23: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+argostranslate/apis.py:23: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+argostranslate/apis.py:23: error: Incompatible default for parameter "api_key" (default has type "None", parameter has type "str")  [assignment]
+argostranslate/package.py:368: error: Incompatible default for parameter "path" (default has type "None", parameter has type "Path")  [assignment]
+argostranslate/package.py:368: note: PEP 484 prohibits implicit Optional. Accordingly, mypy has changed its default to no_implicit_optional=True
+argostranslate/package.py:368: note: Use https://github.com/hauntsaninja/no_implicit_optional to automatically upgrade your codebase
+argostranslate/sbd.py:11: error: Incompatible types in assignment (expression has type "None", variable has type Module)  [assignment]
+argostranslate/translate.py:337: error: Need type annotation for "new_cache" (hint: "new_cache: dict[<type>, <type>] = ...")  [var-annotated]
+Found 5 errors in 4 files (checked 15 source files)

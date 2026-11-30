@@ -1,0 +1,132 @@
+{
+  "source": "/workspace/scratch/bca8d20cf45d/numeric_new/argos",
+  "source_package_sha256": "7580503b0ed1d676e6820e671f140ec016d536c351b7bc0dac5301d26714ff4e",
+  "installed_integrity": {
+    "files_verified": 8,
+    "bytes_verified": 82556925,
+    "all_crc_and_sizes_match_original": true
+  },
+  "real_translation": {
+    "input": "Cette application traduit du texte en anglais.",
+    "output": "This application translates the text into English.",
+    "sbd": "NONE",
+    "real_ctranslate2": true
+  },
+  "lock_lifetime_diagnostic": null,
+  "archive": "/workspace/scratch/bca8d20cf45d/systems_new/argos-models/translate-fr_en-1_9.argosmodel",
+  "archive_sha256": "3b3052fee6bb1e8e8e632a26a723eb2a2c7710dfe73ba61ffd9b83e85d4f14c1",
+  "network_isolation": {
+    "network_isolation": "libseccomp",
+    "scope": "this process/all its threads and descendants",
+    "denied_syscalls": [
+      "socket",
+      "connect",
+      "sendto",
+      "sendmsg",
+      "sendmmsg",
+      "recvfrom",
+      "recvmsg",
+      "recvmmsg",
+      "io_uring_setup",
+      "io_uring_enter",
+      "io_uring_register"
+    ],
+    "ipv4_tcp_denied": true,
+    "ipv4_udp_denied": true,
+    "ipv6_tcp_denied": true,
+    "privileges_requested": false
+  },
+  "substitutions": [
+    "networking.get_from returns original model archive bytes"
+  ],
+  "results": [
+    {
+      "iteration": 0,
+      "outcomes": [
+        {
+          "completed": true,
+          "elapsed": 3.833473448999939
+        },
+        {
+          "completed": false,
+          "elapsed": 4.7368238260005455,
+          "exception": "FileNotFoundError",
+          "message": "[Errno 2] No such file or directory: '/workspace/scratch/bca8d20cf45d/systems_new/evidence/argos-install-lifecycle-baseline-final/runtime/CACHE/argos-translate/downloads/translate-fr_en-e5f741294199b9459518e457582df82ac3c2b45584b520c283fb9fc5b2657f44.argosmodel'"
+        }
+      ],
+      "installed": [
+        {
+          "from": "fr",
+          "to": "en",
+          "version": "1.9"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "outcomes": [
+        {
+          "completed": true,
+          "elapsed": 0.6567709070004639
+        },
+        {
+          "completed": false,
+          "elapsed": 1.490478179001002,
+          "exception": "FileNotFoundError",
+          "message": "[Errno 2] No such file or directory: '/workspace/scratch/bca8d20cf45d/systems_new/evidence/argos-install-lifecycle-baseline-final/runtime/CACHE/argos-translate/downloads/translate-fr_en-e5f741294199b9459518e457582df82ac3c2b45584b520c283fb9fc5b2657f44.argosmodel'"
+        }
+      ],
+      "installed": [
+        {
+          "from": "fr",
+          "to": "en",
+          "version": "1.9"
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "outcomes": [
+        {
+          "completed": true,
+          "elapsed": 0.63127441999859
+        },
+        {
+          "completed": false,
+          "elapsed": 1.2793400990012742,
+          "exception": "FileNotFoundError",
+          "message": "[Errno 2] No such file or directory: '/workspace/scratch/bca8d20cf45d/systems_new/evidence/argos-install-lifecycle-baseline-final/runtime/CACHE/argos-translate/downloads/translate-fr_en-e5f741294199b9459518e457582df82ac3c2b45584b520c283fb9fc5b2657f44.argosmodel'"
+        }
+      ],
+      "installed": [
+        {
+          "from": "fr",
+          "to": "en",
+          "version": "1.9"
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "outcomes": [
+        {
+          "completed": false,
+          "elapsed": 1.1810273230003077,
+          "exception": "FileNotFoundError",
+          "message": "[Errno 2] No such file or directory: '/workspace/scratch/bca8d20cf45d/systems_new/evidence/argos-install-lifecycle-baseline-final/runtime/CACHE/argos-translate/downloads/translate-fr_en-e5f741294199b9459518e457582df82ac3c2b45584b520c283fb9fc5b2657f44.argosmodel'"
+        },
+        {
+          "completed": true,
+          "elapsed": 0.6353235540009337
+        }
+      ],
+      "installed": [
+        {
+          "from": "fr",
+          "to": "en",
+          "version": "1.9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{"network_isolation": "libseccomp", "scope": "this process/all its threads and descendants", "denied_syscalls": ["socket", "connect", "sendto", "sendmsg", "sendmmsg", "recvfrom", "recvmsg", "recvmmsg", "io_uring_setup", "io_uring_enter", "io_uring_register"], "ipv4_tcp_denied": true, "ipv4_udp_denied": true, "ipv6_tcp_denied": true, "privileges_requested": false}
+[1796014083.491898] [4571051d6e2c:5    :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+Verified source: /workspace/scratch/bca8d20cf45d/numeric_new/argos/argostranslate/package.py
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+___________ test_concurrent_installers_keep_download_until_consumed ____________
+
+install_case = ({'package_version': '1.0', 'argos_version': '1.9', 'from_code': 'en', 'to_code': 'es', ...}, PosixPath('/workspace/sc...nstallers_kee0/installed'), <Mock id='139835510663760'>, <function install_case.<locals>.model_data at 0x7f2dfb5d8cc0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2dfb56a7e0>
+
+    def test_concurrent_installers_keep_download_until_consumed(install_case, monkeypatch):
+        metadata, downloads, installed, _, _ = install_case
+        package.AvailablePackage(metadata).download()
+        first_started, second_started, first_finished = Event(), Event(), Event()
+        second_downloaded = Event()
+        original_download = package.AvailablePackage.download
+        original_install = package.install_from_path
+        first_thread = None
+    
+        def observe_download(self):
+            path = original_download(self)
+            if current_thread() is not first_thread:
+                second_downloaded.set()
+            return path
+    
+        def schedule_install(path):
+            if current_thread() is first_thread:
+                first_started.set()
+                assert second_started.wait(5)
+                # Reproduce a second caller waiting to open the shared archive.
+                # A serialized installer instead waits before downloading it.
+                second_downloaded.wait(0.2)
+            else:
+                assert first_finished.wait(5)
+            original_install(path)
+    
+        def install_first():
+            nonlocal first_thread
+            first_thread = current_thread()
+            try:
+                package.AvailablePackage(metadata).install()
+            finally:
+                first_finished.set()
+    
+        def install_second():
+            second_started.set()
+            package.AvailablePackage(dict(metadata)).install()
+    
+        monkeypatch.setattr(package.AvailablePackage, "download", observe_download)
+        monkeypatch.setattr(package, "install_from_path", schedule_install)
+        with ThreadPoolExecutor(2) as pool:
+            first = pool.submit(install_first)
+            assert first_started.wait(5)
+            second = pool.submit(install_second)
+            first.result(timeout=5)
+>           second.result(timeout=5)
+
+tests/test_cache_concurrency.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cache_concurrency.py:292: in install_second
+    package.AvailablePackage(dict(metadata)).install()
+../../numeric_new/argos/argostranslate/package.py:326: in install
+    install_from_path(download_path)
+tests/test_cache_concurrency.py:280: in schedule_install
+    original_install(path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-install-lifecycle/pytest-of-agent/pytest-0/test_concurrent_installers_kee0/downloads/translate-en_es-3a996aede84492e3389955b8aa0e54fe0dcc8b436d0623c251c853251011e625.argosmodel')
+
+    def install_from_path(path: Path):
+        """Install a package file (zip archive ending in .argosmodel).
+    
+        Args:
+            path: The path to the .argosmodel file to install.
+    
+        """
+        with package_lock:
+            if not zipfile.is_zipfile(path):
+>               raise Exception("Not a valid Argos Model (must be a zip archive)")
+E               Exception: Not a valid Argos Model (must be a zip archive)
+
+../../numeric_new/argos/argostranslate/package.py:273: Exception
+=========================== short test summary info ============================
+FAILED tests/test_cache_concurrency.py::test_concurrent_installers_keep_download_until_consumed
+1 failed, 4 passed, 10 deselected in 0.23s

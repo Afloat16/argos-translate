@@ -1,0 +1,9 @@
+{
+  "mypy_baseline_errors": 5,
+  "mypy_fixed_errors": 5,
+  "mypy_diagnostics_identical_after_source_line_shift": true,
+  "mypy_only_shift": "get_installed_packages path default: package.py 349 -> 368",
+  "isort_diagnostics_identical_after_checkout_normalization": true,
+  "black": "16 files unchanged",
+  "diff_check": "passed"
+}

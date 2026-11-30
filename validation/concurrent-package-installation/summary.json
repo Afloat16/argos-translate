@@ -1,0 +1,32 @@
+{
+  "repository": "argosopentech/argos-translate",
+  "base_sha": "5d65831325b9a7971431e532d2e8c98e0c577090",
+  "source_sha": "a715f64f202a464abdc31e07945ce75d9aeb7c0a",
+  "source_tree": "6a8f2735c47b96856cbdecff55e1bbfb38e55e94",
+  "source_package_sha256": "c77c66529d725e7dfa2aa7c81bf345cb95dfebbef16af8946021c9636a5ed38d",
+  "baseline_package_sha256": "7580503b0ed1d676e6820e671f140ec016d536c351b7bc0dac5301d26714ff4e",
+  "model": {
+    "url": "https://data.argosopentech.com/argospm/v1/translate-fr_en-1_9.argosmodel",
+    "bytes": 66585033,
+    "sha256": "3b3052fee6bb1e8e8e632a26a723eb2a2c7710dfe73ba61ffd9b83e85d4f14c1"
+  },
+  "real_installation": {
+    "baseline": "4 of 8 calls fail; one failure per concurrent pair",
+    "fixed": "8 of 8 calls complete",
+    "scheduling": "Only a simultaneous-start barrier; native download-cache writes, installer locks, ZIP extraction and unlink are unmodified.",
+    "network": "Network response bytes are replayed from the original archive, with process-local seccomp disabling network syscalls. No live fetch occurs.",
+    "integrity": "All 8 installed files, 82,556,925 bytes, match original ZIP CRCs and file sizes.",
+    "inference": "Real French-to-English CTranslate2 inference with NONE sentence splitting; exact same output on baseline and fixed."
+  },
+  "tests": {
+    "fixed_ci": "90 passed",
+    "baseline_new_subset": "1 failed, 4 passed; failure is a missing shared archive, reported as an invalid model ZIP.",
+    "scope": "Same-model shared cache, other model/version progress, local package listing during downloads, download/install failures, cache retention and retry from another thread."
+  },
+  "limitations": [
+    "Within-process AvailablePackage.install synchronization only; independent processes and manual download()/install_from_path() lifetimes are outside this change.",
+    "Successful cleanup still removes the archive. A serialized second installer downloads again after the first removes it.",
+    "Python 3.12 on Linux; Python 3.11 CI and other operating systems were not executed locally.",
+    "Default mypy and isort are not fully green; exact baseline comparisons are retained. No translation-throughput improvement is claimed."
+  ]
+}

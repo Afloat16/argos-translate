@@ -1,0 +1,129 @@
+{
+  "source": "/workspace/scratch/bca8d20cf45d/systems_new/argos-install-lifecycle",
+  "source_package_sha256": "c77c66529d725e7dfa2aa7c81bf345cb95dfebbef16af8946021c9636a5ed38d",
+  "installed_integrity": {
+    "files_verified": 8,
+    "bytes_verified": 82556925,
+    "all_crc_and_sizes_match_original": true
+  },
+  "real_translation": {
+    "input": "Cette application traduit du texte en anglais.",
+    "output": "This application translates the text into English.",
+    "sbd": "NONE",
+    "real_ctranslate2": true
+  },
+  "lock_lifetime_diagnostic": {
+    "shared_for_same_path": true,
+    "retained_while_in_context": true,
+    "collected_after_context": true,
+    "remaining_registry_entries": 0
+  },
+  "archive": "/workspace/scratch/bca8d20cf45d/systems_new/argos-models/translate-fr_en-1_9.argosmodel",
+  "archive_sha256": "3b3052fee6bb1e8e8e632a26a723eb2a2c7710dfe73ba61ffd9b83e85d4f14c1",
+  "network_isolation": {
+    "network_isolation": "libseccomp",
+    "scope": "this process/all its threads and descendants",
+    "denied_syscalls": [
+      "socket",
+      "connect",
+      "sendto",
+      "sendmsg",
+      "sendmmsg",
+      "recvfrom",
+      "recvmsg",
+      "recvmmsg",
+      "io_uring_setup",
+      "io_uring_enter",
+      "io_uring_register"
+    ],
+    "ipv4_tcp_denied": true,
+    "ipv4_udp_denied": true,
+    "ipv6_tcp_denied": true,
+    "privileges_requested": false
+  },
+  "substitutions": [
+    "networking.get_from returns original model archive bytes"
+  ],
+  "results": [
+    {
+      "iteration": 0,
+      "outcomes": [
+        {
+          "completed": true,
+          "elapsed": 4.194545164998999
+        },
+        {
+          "completed": true,
+          "elapsed": 5.231335210999532
+        }
+      ],
+      "installed": [
+        {
+          "from": "fr",
+          "to": "en",
+          "version": "1.9"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "outcomes": [
+        {
+          "completed": true,
+          "elapsed": 0.5414507950008556
+        },
+        {
+          "completed": true,
+          "elapsed": 1.1932096580003417
+        }
+      ],
+      "installed": [
+        {
+          "from": "fr",
+          "to": "en",
+          "version": "1.9"
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "outcomes": [
+        {
+          "completed": true,
+          "elapsed": 0.5798941169996397
+        },
+        {
+          "completed": true,
+          "elapsed": 1.3528891480000311
+        }
+      ],
+      "installed": [
+        {
+          "from": "fr",
+          "to": "en",
+          "version": "1.9"
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "outcomes": [
+        {
+          "completed": true,
+          "elapsed": 0.5610214629996335
+        },
+        {
+          "completed": true,
+          "elapsed": 1.1784462220002752
+        }
+      ],
+      "installed": [
+        {
+          "from": "fr",
+          "to": "en",
+          "version": "1.9"
+        }
+      ]
+    }
+  ]
+}
