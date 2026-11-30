@@ -1,0 +1,45 @@
+{
+  "checkout": "/workspace/scratch/bca8d20cf45d/systems_new/argos-download-timeout",
+  "source_sha256": {
+    "argostranslate/networking.py": "7630b4bf3220a7a66dbe40bf4520e281f30637c7ce7f569a0f7fd8137097b372",
+    "argostranslate/package.py": "7580503b0ed1d676e6820e671f140ec016d536c351b7bc0dac5301d26714ff4e",
+    "argostranslate/settings.py": "de07659681fa9b17bc1a411a4a1289439b6e5891b5143154ee3b52975ac7fe85"
+  },
+  "model_sha256": "d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4",
+  "model_bytes": 87503191,
+  "index_sha256": "670682444a86863930d97c38287cd3a6a472b01e77dc66e48917c1735b21d0cb",
+  "configured_socket_inactivity_seconds": 0.25,
+  "controller_watchdog_seconds": 5,
+  "cases": [
+    {
+      "passed": false,
+      "watchdog_terminated_after_seconds": 5,
+      "mode": "mirror",
+      "wall_seconds": 5.0104431659983675,
+      "requests": [
+        "/stalled-model"
+      ]
+    },
+    {
+      "downloaded_sha256": "d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4",
+      "bytes": 87503191,
+      "passed": true,
+      "elapsed_seconds": 1.7195953139998892,
+      "mode": "progress",
+      "wall_seconds": 1.8842489359994943,
+      "requests": [
+        "/progress-model"
+      ]
+    },
+    {
+      "passed": false,
+      "watchdog_terminated_after_seconds": 5,
+      "mode": "index",
+      "wall_seconds": 5.003766133000681,
+      "requests": [
+        "/index/index.json"
+      ]
+    }
+  ],
+  "scope": "Real loopback HTTP server, real urllib I/O, original public model bytes and official package index. No public site's historical network failure is claimed reproduced."
+}

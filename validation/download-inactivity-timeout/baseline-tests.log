@@ -1,0 +1,509 @@
+FFFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_model_download_inactivity_timeout[None] _________________
+
+global_timeout = None
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a50bce0>
+
+    @pytest.mark.parametrize("global_timeout", [None, 0.05, 1.0])
+    def test_model_download_inactivity_timeout(global_timeout, monkeypatch):
+        from io import BytesIO
+        from unittest.mock import Mock
+    
+        from argostranslate import networking, settings
+    
+        monkeypatch.setattr(settings, "download_timeout", 0.25, raising=False)
+        monkeypatch.setattr("socket.getdefaulttimeout", lambda: global_timeout)
+        response = BytesIO(b"complete model")
+        download = Mock(return_value=response)
+        monkeypatch.setattr(networking.urllib.request, "urlopen", download)
+    
+        assert networking.get("https://example.com/model", retry_count=0) == b"complete model"
+        expected = 0.25 if global_timeout is None else min(global_timeout, 0.25)
+>       assert download.call_args.kwargs.get("timeout") == expected
+E       AssertionError: assert None == 0.25
+E        +  where None = <built-in method get of dict object at 0x7f0c3a529140>('timeout')
+E        +    where <built-in method get of dict object at 0x7f0c3a529140> = {}.get
+E        +      where {} = call(<urllib.request.Request object at 0x7f0c3a50bd40>).kwargs
+E        +        where call(<urllib.request.Request object at 0x7f0c3a50bd40>) = <Mock id='139690494704816'>.call_args
+
+tests/test_package.py:353: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('Get https://example.com/model',)
+INFO     argostranslate.utils:utils.py:25 ('Got https://example.com/model',)
+_________________ test_model_download_inactivity_timeout[0.05] _________________
+
+global_timeout = 0.05
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a512e70>
+
+    @pytest.mark.parametrize("global_timeout", [None, 0.05, 1.0])
+    def test_model_download_inactivity_timeout(global_timeout, monkeypatch):
+        from io import BytesIO
+        from unittest.mock import Mock
+    
+        from argostranslate import networking, settings
+    
+        monkeypatch.setattr(settings, "download_timeout", 0.25, raising=False)
+        monkeypatch.setattr("socket.getdefaulttimeout", lambda: global_timeout)
+        response = BytesIO(b"complete model")
+        download = Mock(return_value=response)
+        monkeypatch.setattr(networking.urllib.request, "urlopen", download)
+    
+        assert networking.get("https://example.com/model", retry_count=0) == b"complete model"
+        expected = 0.25 if global_timeout is None else min(global_timeout, 0.25)
+>       assert download.call_args.kwargs.get("timeout") == expected
+E       AssertionError: assert None == 0.05
+E        +  where None = <built-in method get of dict object at 0x7f0c3a3643c0>('timeout')
+E        +    where <built-in method get of dict object at 0x7f0c3a3643c0> = {}.get
+E        +      where {} = call(<urllib.request.Request object at 0x7f0c3a510ec0>).kwargs
+E        +        where call(<urllib.request.Request object at 0x7f0c3a510ec0>) = <Mock id='139690494729328'>.call_args
+
+tests/test_package.py:353: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('Get https://example.com/model',)
+INFO     argostranslate.utils:utils.py:25 ('Got https://example.com/model',)
+_________________ test_model_download_inactivity_timeout[1.0] __________________
+
+global_timeout = 1.0
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a5118b0>
+
+    @pytest.mark.parametrize("global_timeout", [None, 0.05, 1.0])
+    def test_model_download_inactivity_timeout(global_timeout, monkeypatch):
+        from io import BytesIO
+        from unittest.mock import Mock
+    
+        from argostranslate import networking, settings
+    
+        monkeypatch.setattr(settings, "download_timeout", 0.25, raising=False)
+        monkeypatch.setattr("socket.getdefaulttimeout", lambda: global_timeout)
+        response = BytesIO(b"complete model")
+        download = Mock(return_value=response)
+        monkeypatch.setattr(networking.urllib.request, "urlopen", download)
+    
+        assert networking.get("https://example.com/model", retry_count=0) == b"complete model"
+        expected = 0.25 if global_timeout is None else min(global_timeout, 0.25)
+>       assert download.call_args.kwargs.get("timeout") == expected
+E       AssertionError: assert None == 0.25
+E        +  where None = <built-in method get of dict object at 0x7f0c3a5e8780>('timeout')
+E        +    where <built-in method get of dict object at 0x7f0c3a5e8780> = {}.get
+E        +      where {} = call(<urllib.request.Request object at 0x7f0c3a511b80>).kwargs
+E        +        where call(<urllib.request.Request object at 0x7f0c3a511b80>) = <Mock id='139690494728272'>.call_args
+
+tests/test_package.py:353: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('Get https://example.com/model',)
+INFO     argostranslate.utils:utils.py:25 ('Got https://example.com/model',)
+_______ test_model_read_timeout_exhausts_retries_then_tries_next_mirror ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a512240>
+
+    def test_model_read_timeout_exhausts_retries_then_tries_next_mirror(monkeypatch):
+        from io import BytesIO
+        from unittest.mock import MagicMock, Mock
+    
+        from argostranslate import networking, settings
+    
+        monkeypatch.setattr(settings, "download_timeout", 0.25, raising=False)
+        monkeypatch.setattr("socket.getdefaulttimeout", lambda: None)
+        monkeypatch.setattr(networking.random, "sample", lambda urls, count: list(urls))
+        failed_responses = [MagicMock() for _ in range(4)]
+        for response in failed_responses:
+            response.__enter__.return_value = response
+            response.read.side_effect = TimeoutError("model response stopped")
+        complete = BytesIO(b"complete model")
+        download = Mock(side_effect=[*failed_responses, complete])
+        monkeypatch.setattr(networking.urllib.request, "urlopen", download)
+    
+        urls = ["https://example.com/stalled", "https://example.com/working"]
+        assert networking.get_from(urls) == b"complete model"
+        assert [call.args[0].full_url for call in download.call_args_list] == [urls[0]] * 4 + [urls[1]]
+>       assert [call.kwargs.get("timeout") for call in download.call_args_list] == [0.25] * 5
+E       assert [None, None, None, None, None] == [0.25, 0.25, 0.25, 0.25, 0.25]
+E         
+E         At index 0 diff: None != 0.25
+E         Use -v to get more diff
+
+tests/test_package.py:377: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('Get https://example.com/stalled',)
+ERROR    argostranslate.utils:utils.py:35 (TimeoutError('model response stopped'),)
+ERROR    argostranslate.utils:utils.py:35 (TimeoutError('model response stopped'),)
+ERROR    argostranslate.utils:utils.py:35 (TimeoutError('model response stopped'),)
+ERROR    argostranslate.utils:utils.py:35 (TimeoutError('model response stopped'),)
+INFO     argostranslate.utils:utils.py:25 ('Get https://example.com/working',)
+INFO     argostranslate.utils:utils.py:25 ('Got https://example.com/working',)
+_________________ test_index_download_inactivity_timeout[None] _________________
+
+global_timeout = None
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_index_download_inactivity0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a512090>
+
+    @pytest.mark.parametrize("global_timeout", [None, 0.05, 1.0])
+    def test_index_download_inactivity_timeout(global_timeout, tmp_path, monkeypatch):
+        from io import BytesIO
+        from unittest.mock import Mock
+    
+        from argostranslate import settings
+    
+        monkeypatch.setattr(settings, "download_timeout", 0.25, raising=False)
+        monkeypatch.setattr("socket.getdefaulttimeout", lambda: global_timeout)
+        monkeypatch.setattr(settings, "local_package_index", tmp_path / "index.json")
+        response = BytesIO(b"[]")
+        download = Mock(return_value=response)
+        monkeypatch.setattr(package.urllib.request, "urlopen", download)
+    
+        package.update_package_index()
+    
+        expected = 0.25 if global_timeout is None else min(global_timeout, 0.25)
+>       assert download.call_args.kwargs.get("timeout") == expected
+E       AssertionError: assert None == 0.25
+E        +  where None = <built-in method get of dict object at 0x7f0c3a6baec0>('timeout')
+E        +    where <built-in method get of dict object at 0x7f0c3a6baec0> = {}.get
+E        +      where {} = call('https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json').kwargs
+E        +        where call('https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json') = <Mock id='139690494730144'>.call_args
+
+tests/test_package.py:400: AssertionError
+_________________ test_index_download_inactivity_timeout[0.05] _________________
+
+global_timeout = 0.05
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_index_download_inactivity1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a510a40>
+
+    @pytest.mark.parametrize("global_timeout", [None, 0.05, 1.0])
+    def test_index_download_inactivity_timeout(global_timeout, tmp_path, monkeypatch):
+        from io import BytesIO
+        from unittest.mock import Mock
+    
+        from argostranslate import settings
+    
+        monkeypatch.setattr(settings, "download_timeout", 0.25, raising=False)
+        monkeypatch.setattr("socket.getdefaulttimeout", lambda: global_timeout)
+        monkeypatch.setattr(settings, "local_package_index", tmp_path / "index.json")
+        response = BytesIO(b"[]")
+        download = Mock(return_value=response)
+        monkeypatch.setattr(package.urllib.request, "urlopen", download)
+    
+        package.update_package_index()
+    
+        expected = 0.25 if global_timeout is None else min(global_timeout, 0.25)
+>       assert download.call_args.kwargs.get("timeout") == expected
+E       AssertionError: assert None == 0.05
+E        +  where None = <built-in method get of dict object at 0x7f0c3a26ebc0>('timeout')
+E        +    where <built-in method get of dict object at 0x7f0c3a26ebc0> = {}.get
+E        +      where {} = call('https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json').kwargs
+E        +        where call('https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json') = <Mock id='139690494724288'>.call_args
+
+tests/test_package.py:400: AssertionError
+_________________ test_index_download_inactivity_timeout[1.0] __________________
+
+global_timeout = 1.0
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_index_download_inactivity2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a51e210>
+
+    @pytest.mark.parametrize("global_timeout", [None, 0.05, 1.0])
+    def test_index_download_inactivity_timeout(global_timeout, tmp_path, monkeypatch):
+        from io import BytesIO
+        from unittest.mock import Mock
+    
+        from argostranslate import settings
+    
+        monkeypatch.setattr(settings, "download_timeout", 0.25, raising=False)
+        monkeypatch.setattr("socket.getdefaulttimeout", lambda: global_timeout)
+        monkeypatch.setattr(settings, "local_package_index", tmp_path / "index.json")
+        response = BytesIO(b"[]")
+        download = Mock(return_value=response)
+        monkeypatch.setattr(package.urllib.request, "urlopen", download)
+    
+        package.update_package_index()
+    
+        expected = 0.25 if global_timeout is None else min(global_timeout, 0.25)
+>       assert download.call_args.kwargs.get("timeout") == expected
+E       AssertionError: assert None == 0.25
+E        +  where None = <built-in method get of dict object at 0x7f0c3a5c4740>('timeout')
+E        +    where <built-in method get of dict object at 0x7f0c3a5c4740> = {}.get
+E        +      where {} = call('https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json').kwargs
+E        +        where call('https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json') = <Mock id='139690494779296'>.call_args
+
+tests/test_package.py:400: AssertionError
+__________________ test_index_read_timeout_recovers_on_retry ___________________
+
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_index_read_timeout_recove0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a51e2d0>
+
+    def test_index_read_timeout_recovers_on_retry(tmp_path, monkeypatch):
+        from io import BytesIO
+        from unittest.mock import MagicMock, Mock
+    
+        from argostranslate import settings
+    
+        monkeypatch.setattr(settings, "download_timeout", 0.25, raising=False)
+        monkeypatch.setattr("socket.getdefaulttimeout", lambda: None)
+        monkeypatch.setattr(settings, "local_package_index", tmp_path / "index.json")
+        failed_response = MagicMock()
+        failed_response.__enter__.return_value = failed_response
+        failed_response.read.side_effect = TimeoutError("index response stopped")
+        download = Mock(side_effect=[failed_response, BytesIO(b"[]")])
+        monkeypatch.setattr(package.urllib.request, "urlopen", download)
+    
+        assert package.get_available_packages() == []
+>       assert [call.kwargs.get("timeout") for call in download.call_args_list] == [0.25, 0.25]
+E       assert [None, None] == [0.25, 0.25]
+E         
+E         At index 0 diff: None != 0.25
+E         Use -v to get more diff
+
+tests/test_package.py:421: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    argostranslate.utils:utils.py:35 (TimeoutError('index response stopped'),)
+___________ test_download_timeout_setting_precedence[None-None-60.0] ___________
+
+configured = None, environment = None, expected = 60.0
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_download_timeout_setting_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a5a2450>
+
+    @pytest.mark.parametrize(
+        "configured,environment,expected",
+        [(None, None, 60.0), (7.5, None, 7.5), (7.5, "2.5", 2.5), (None, "3.5", 3.5)],
+    )
+    def test_download_timeout_setting_precedence(configured, environment, expected, tmp_path, monkeypatch):
+        import json
+        import runpy
+    
+        from argostranslate import settings
+    
+        for directory in ("DATA", "CONFIG", "CACHE"):
+            monkeypatch.setenv(f"XDG_{directory}_HOME", str(tmp_path / directory))
+        monkeypatch.delenv("ARGOS_DOWNLOAD_TIMEOUT", raising=False)
+        config_dir = tmp_path / "CONFIG" / "argos-translate"
+        config_dir.mkdir(parents=True)
+        (config_dir / "settings.json").write_text(json.dumps({"ARGOS_DOWNLOAD_TIMEOUT": configured}))
+        if environment is not None:
+            monkeypatch.setenv("ARGOS_DOWNLOAD_TIMEOUT", environment)
+    
+        loaded = runpy.run_path(settings.__file__)
+    
+>       assert loaded["download_timeout"] == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'download_timeout'
+
+tests/test_package.py:446: KeyError
+____________ test_download_timeout_setting_precedence[7.5-None-7.5] ____________
+
+configured = 7.5, environment = None, expected = 7.5
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_download_timeout_setting_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a5a3da0>
+
+    @pytest.mark.parametrize(
+        "configured,environment,expected",
+        [(None, None, 60.0), (7.5, None, 7.5), (7.5, "2.5", 2.5), (None, "3.5", 3.5)],
+    )
+    def test_download_timeout_setting_precedence(configured, environment, expected, tmp_path, monkeypatch):
+        import json
+        import runpy
+    
+        from argostranslate import settings
+    
+        for directory in ("DATA", "CONFIG", "CACHE"):
+            monkeypatch.setenv(f"XDG_{directory}_HOME", str(tmp_path / directory))
+        monkeypatch.delenv("ARGOS_DOWNLOAD_TIMEOUT", raising=False)
+        config_dir = tmp_path / "CONFIG" / "argos-translate"
+        config_dir.mkdir(parents=True)
+        (config_dir / "settings.json").write_text(json.dumps({"ARGOS_DOWNLOAD_TIMEOUT": configured}))
+        if environment is not None:
+            monkeypatch.setenv("ARGOS_DOWNLOAD_TIMEOUT", environment)
+    
+        loaded = runpy.run_path(settings.__file__)
+    
+>       assert loaded["download_timeout"] == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'download_timeout'
+
+tests/test_package.py:446: KeyError
+____________ test_download_timeout_setting_precedence[7.5-2.5-2.5] _____________
+
+configured = 7.5, environment = '2.5', expected = 2.5
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_download_timeout_setting_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a5a5910>
+
+    @pytest.mark.parametrize(
+        "configured,environment,expected",
+        [(None, None, 60.0), (7.5, None, 7.5), (7.5, "2.5", 2.5), (None, "3.5", 3.5)],
+    )
+    def test_download_timeout_setting_precedence(configured, environment, expected, tmp_path, monkeypatch):
+        import json
+        import runpy
+    
+        from argostranslate import settings
+    
+        for directory in ("DATA", "CONFIG", "CACHE"):
+            monkeypatch.setenv(f"XDG_{directory}_HOME", str(tmp_path / directory))
+        monkeypatch.delenv("ARGOS_DOWNLOAD_TIMEOUT", raising=False)
+        config_dir = tmp_path / "CONFIG" / "argos-translate"
+        config_dir.mkdir(parents=True)
+        (config_dir / "settings.json").write_text(json.dumps({"ARGOS_DOWNLOAD_TIMEOUT": configured}))
+        if environment is not None:
+            monkeypatch.setenv("ARGOS_DOWNLOAD_TIMEOUT", environment)
+    
+        loaded = runpy.run_path(settings.__file__)
+    
+>       assert loaded["download_timeout"] == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'download_timeout'
+
+tests/test_package.py:446: KeyError
+____________ test_download_timeout_setting_precedence[None-3.5-3.5] ____________
+
+configured = None, environment = '3.5', expected = 3.5
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_download_timeout_setting_3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a5a7920>
+
+    @pytest.mark.parametrize(
+        "configured,environment,expected",
+        [(None, None, 60.0), (7.5, None, 7.5), (7.5, "2.5", 2.5), (None, "3.5", 3.5)],
+    )
+    def test_download_timeout_setting_precedence(configured, environment, expected, tmp_path, monkeypatch):
+        import json
+        import runpy
+    
+        from argostranslate import settings
+    
+        for directory in ("DATA", "CONFIG", "CACHE"):
+            monkeypatch.setenv(f"XDG_{directory}_HOME", str(tmp_path / directory))
+        monkeypatch.delenv("ARGOS_DOWNLOAD_TIMEOUT", raising=False)
+        config_dir = tmp_path / "CONFIG" / "argos-translate"
+        config_dir.mkdir(parents=True)
+        (config_dir / "settings.json").write_text(json.dumps({"ARGOS_DOWNLOAD_TIMEOUT": configured}))
+        if environment is not None:
+            monkeypatch.setenv("ARGOS_DOWNLOAD_TIMEOUT", environment)
+    
+        loaded = runpy.run_path(settings.__file__)
+    
+>       assert loaded["download_timeout"] == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'download_timeout'
+
+tests/test_package.py:446: KeyError
+___________ test_download_timeout_setting_rejects_invalid_values[0] ____________
+
+value = '0'
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_download_timeout_setting_4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a5a4410>
+
+    @pytest.mark.parametrize("value", ["0", "-1", "nan", "inf", "not-a-number"])
+    def test_download_timeout_setting_rejects_invalid_values(value, tmp_path, monkeypatch):
+        import runpy
+    
+        from argostranslate import settings
+    
+        for directory in ("DATA", "CONFIG", "CACHE"):
+            monkeypatch.setenv(f"XDG_{directory}_HOME", str(tmp_path / directory))
+        monkeypatch.setenv("ARGOS_DOWNLOAD_TIMEOUT", value)
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_package.py:459: Failed
+___________ test_download_timeout_setting_rejects_invalid_values[-1] ___________
+
+value = '-1'
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_download_timeout_setting_5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a532480>
+
+    @pytest.mark.parametrize("value", ["0", "-1", "nan", "inf", "not-a-number"])
+    def test_download_timeout_setting_rejects_invalid_values(value, tmp_path, monkeypatch):
+        import runpy
+    
+        from argostranslate import settings
+    
+        for directory in ("DATA", "CONFIG", "CACHE"):
+            monkeypatch.setenv(f"XDG_{directory}_HOME", str(tmp_path / directory))
+        monkeypatch.setenv("ARGOS_DOWNLOAD_TIMEOUT", value)
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_package.py:459: Failed
+__________ test_download_timeout_setting_rejects_invalid_values[nan] ___________
+
+value = 'nan'
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_download_timeout_setting_6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a532180>
+
+    @pytest.mark.parametrize("value", ["0", "-1", "nan", "inf", "not-a-number"])
+    def test_download_timeout_setting_rejects_invalid_values(value, tmp_path, monkeypatch):
+        import runpy
+    
+        from argostranslate import settings
+    
+        for directory in ("DATA", "CONFIG", "CACHE"):
+            monkeypatch.setenv(f"XDG_{directory}_HOME", str(tmp_path / directory))
+        monkeypatch.setenv("ARGOS_DOWNLOAD_TIMEOUT", value)
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_package.py:459: Failed
+__________ test_download_timeout_setting_rejects_invalid_values[inf] ___________
+
+value = 'inf'
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_download_timeout_setting_7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a532de0>
+
+    @pytest.mark.parametrize("value", ["0", "-1", "nan", "inf", "not-a-number"])
+    def test_download_timeout_setting_rejects_invalid_values(value, tmp_path, monkeypatch):
+        import runpy
+    
+        from argostranslate import settings
+    
+        for directory in ("DATA", "CONFIG", "CACHE"):
+            monkeypatch.setenv(f"XDG_{directory}_HOME", str(tmp_path / directory))
+        monkeypatch.setenv("ARGOS_DOWNLOAD_TIMEOUT", value)
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_package.py:459: Failed
+______ test_download_timeout_setting_rejects_invalid_values[not-a-number] ______
+
+value = 'not-a-number'
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/systems_new/argos-timeout-state/pytest-baseline/test_download_timeout_setting_8')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c3a5a4cb0>
+
+    @pytest.mark.parametrize("value", ["0", "-1", "nan", "inf", "not-a-number"])
+    def test_download_timeout_setting_rejects_invalid_values(value, tmp_path, monkeypatch):
+        import runpy
+    
+        from argostranslate import settings
+    
+        for directory in ("DATA", "CONFIG", "CACHE"):
+            monkeypatch.setenv(f"XDG_{directory}_HOME", str(tmp_path / directory))
+        monkeypatch.setenv("ARGOS_DOWNLOAD_TIMEOUT", value)
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_package.py:459: Failed
+=========================== short test summary info ============================
+FAILED tests/test_package.py::test_model_download_inactivity_timeout[None] - ...
+FAILED tests/test_package.py::test_model_download_inactivity_timeout[0.05] - ...
+FAILED tests/test_package.py::test_model_download_inactivity_timeout[1.0] - A...
+FAILED tests/test_package.py::test_model_read_timeout_exhausts_retries_then_tries_next_mirror
+FAILED tests/test_package.py::test_index_download_inactivity_timeout[None] - ...
+FAILED tests/test_package.py::test_index_download_inactivity_timeout[0.05] - ...
+FAILED tests/test_package.py::test_index_download_inactivity_timeout[1.0] - A...
+FAILED tests/test_package.py::test_index_read_timeout_recovers_on_retry - ass...
+FAILED tests/test_package.py::test_download_timeout_setting_precedence[None-None-60.0]
+FAILED tests/test_package.py::test_download_timeout_setting_precedence[7.5-None-7.5]
+FAILED tests/test_package.py::test_download_timeout_setting_precedence[7.5-2.5-2.5]
+FAILED tests/test_package.py::test_download_timeout_setting_precedence[None-3.5-3.5]
+FAILED tests/test_package.py::test_download_timeout_setting_rejects_invalid_values[0]
+FAILED tests/test_package.py::test_download_timeout_setting_rejects_invalid_values[-1]
+FAILED tests/test_package.py::test_download_timeout_setting_rejects_invalid_values[nan]
+FAILED tests/test_package.py::test_download_timeout_setting_rejects_invalid_values[inf]
+FAILED tests/test_package.py::test_download_timeout_setting_rejects_invalid_values[not-a-number]
+17 failed, 28 deselected in 0.30s

@@ -1,0 +1,54 @@
+{
+  "checkout": "/workspace/scratch/bca8d20cf45d/systems_new/argos-download-timeout",
+  "source_sha256": {
+    "argostranslate/networking.py": "820f7a67f12b61cbafd669cca353fc542a578661d80a424b530a7e18b0d79416",
+    "argostranslate/package.py": "b692c07f077089415e7906717cdfb37ff6d8ad5f9e293b7185a31a3a49772eaf",
+    "argostranslate/settings.py": "f9a79159c2bf03026d38b186ba971a281dab097baed582514cb6ebf252125ebb"
+  },
+  "model_sha256": "d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4",
+  "model_bytes": 87503191,
+  "index_sha256": "670682444a86863930d97c38287cd3a6a472b01e77dc66e48917c1735b21d0cb",
+  "configured_socket_inactivity_seconds": 0.25,
+  "controller_watchdog_seconds": 5,
+  "cases": [
+    {
+      "downloaded_sha256": "d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4",
+      "bytes": 87503191,
+      "passed": true,
+      "elapsed_seconds": 1.4550426530004188,
+      "mode": "mirror",
+      "wall_seconds": 1.6700810769998498,
+      "requests": [
+        "/stalled-model",
+        "/stalled-model",
+        "/stalled-model",
+        "/stalled-model",
+        "/model"
+      ]
+    },
+    {
+      "downloaded_sha256": "d698d0ef87ad70d5d184b7fa6965905bf4368f09a2bb9ffb165a79bac96af0c4",
+      "bytes": 87503191,
+      "passed": true,
+      "elapsed_seconds": 1.564704456999607,
+      "mode": "progress",
+      "wall_seconds": 1.6804150030002347,
+      "requests": [
+        "/progress-model"
+      ]
+    },
+    {
+      "index_sha256": "670682444a86863930d97c38287cd3a6a472b01e77dc66e48917c1735b21d0cb",
+      "packages": 100,
+      "passed": true,
+      "elapsed_seconds": 0.25784305699926335,
+      "mode": "index",
+      "wall_seconds": 0.36319358800028567,
+      "requests": [
+        "/index/index.json",
+        "/index/index.json"
+      ]
+    }
+  ],
+  "scope": "Real loopback HTTP server, real urllib I/O, original public model bytes and official package index. No public site's historical network failure is claimed reproduced."
+}

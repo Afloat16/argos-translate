@@ -1,0 +1,46 @@
+Running Sphinx v8.2.3
+loading translations [en]... done
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [html]: targets for 8 source files that are out of date
+updating environment: [new config] 8 added, 0 changed, 0 removed
+reading sources... [ 12%] index
+reading sources... [ 25%] source/argostranslate
+[1796010353.253079] [4571051d6e2c:6    :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+reading sources... [ 38%] source/cli
+reading sources... [ 50%] source/examples
+reading sources... [ 62%] source/gui
+reading sources... [ 75%] source/modules
+reading sources... [ 88%] source/settings
+reading sources... [100%] source/troubleshooting
+
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+copying assets... 
+copying static files... 
+Writing evaluated template result to /workspace/scratch/bca8d20cf45d/systems_new/argos-download-timeout/docs/_build/html/_static/basic.css
+Writing evaluated template result to /workspace/scratch/bca8d20cf45d/systems_new/argos-download-timeout/docs/_build/html/_static/documentation_options.js
+Writing evaluated template result to /workspace/scratch/bca8d20cf45d/systems_new/argos-download-timeout/docs/_build/html/_static/language_data.js
+Writing evaluated template result to /workspace/scratch/bca8d20cf45d/systems_new/argos-download-timeout/docs/_build/html/_static/js/versions.js
+copying static files: done
+copying extra files... 
+copying extra files: done
+copying assets: done
+writing output... [ 12%] index
+writing output... [ 25%] source/argostranslate
+writing output... [ 38%] source/cli
+writing output... [ 50%] source/examples
+writing output... [ 62%] source/gui
+writing output... [ 75%] source/modules
+writing output... [ 88%] source/settings
+writing output... [100%] source/troubleshooting
+
+generating indices... genindex py-modindex done
+writing additional pages... search done
+dumping search index in English (code: en)... done
+dumping object inventory... done
+build succeeded.
+
+The HTML pages are in docs/_build/html.
