@@ -40,10 +40,43 @@ import os
 import re
 import sys
 import warnings
+from collections import OrderedDict
+from threading import Lock
+
+
+class _TokenCache(OrderedDict):
+    """Bound retained word segmentations in long-running translation servers."""
+
+    def __init__(self, max_size):
+        super().__init__()
+        self.max_size = max_size
+        self.lock = Lock()
+
+    def get(self, key, default=None):
+        with self.lock:
+            value = super().get(key, default)
+            if key in self:
+                self.move_to_end(key)
+            return value
+
+    def __setitem__(self, key, value):
+        with self.lock:
+            super().__setitem__(key, value)
+            self.move_to_end(key)
+            if len(self) > self.max_size:
+                self.popitem(last=False)
 
 
 class BPE(object):
-    def __init__(self, codes, merges=-1, separator="@@", vocab=None, glossaries=None):
+    def __init__(
+        self,
+        codes,
+        merges=-1,
+        separator="@@",
+        vocab=None,
+        glossaries=None,
+        cache_size=50000,
+    ):
 
         codes.seek(0)
         offset = 1
@@ -95,7 +128,9 @@ class BPE(object):
 
         self.glossaries = glossaries if glossaries else []
 
-        self.cache = {}
+        if cache_size < 0:
+            raise ValueError("cache_size must be nonnegative")
+        self.cache = _TokenCache(cache_size)
 
     def process_line(self, line):
         """segment line, dealing with leading and trailing whitespace"""
@@ -266,8 +301,11 @@ def encode(
 ):
     """Encode word based on list of BPE merge operations, which are applied consecutively"""
 
-    if orig in cache:
-        return cache[orig]
+    # A single lookup is needed because another translation can evict this
+    # word between a membership check and a separate indexing operation.
+    cached = cache.get(orig)
+    if cached is not None:
+        return cached
 
     if re.match("^({})$".format("|".join(glossaries)), orig):
         cache[orig] = (orig,)
