@@ -1,0 +1,105 @@
+{
+  "ctranslate2": "4.9.1",
+  "package_version": "1.0",
+  "chunk_type": "NONE",
+  "batch_size": 32,
+  "beam_size": 4,
+  "inter_threads": 1,
+  "intra_threads": 1,
+  "results": {
+    "1": {
+      "seconds": [
+        0.8259873500001049,
+        0.6439708249999967,
+        0.7082169360000989
+      ],
+      "median_seconds": 0.7082169360000989,
+      "source_sha256": "efd75a2d8a9f2fc65e7c42fa55072276c6ee76c71e021eeb0fdf8ab5bb2fb4de",
+      "output": [
+        "\nAlice está leyendo un libro en el jardín.\nAlice entró al mercado esta mañana.\nAlice visitará el museo mañana.\nAlice abrió la puerta azul.\nAlice cocinaba la cena para la familia.\nAlice trabaja en una pequeña oficina cerca del río.\nBob está leyendo un libro en el jardín.\nBob entró al mercado esta mañana.\nBob visitará el museo mañana.\nBob abrió la puerta azul.\nBob cocinaba la cena para la familia.\nBob trabaja en una pequeña oficina cerca del río.\nCarol está leyendo un libro en el jardín.\nCarol entró al mercado esta mañana.\nCarol visitará el museo mañana.\nCarol abrió la puerta azul.\nCarol cocinaba la cena para la familia.\nCarol trabaja en una pequeña oficina cerca del río.\nDavid está leyendo un libro en el jardín.\nDavid caminaba al mercado esta mañana.\nDavid visitará el museo mañana.\nDavid abrió la puerta azul.\nDavid cocinaba la cena para la familia.\nDavid trabaja en una pequeña oficina cerca del río.\n\nAlice está leyendo un libro en el jardín.\n"
+      ],
+      "scores": [
+        -29.903969407081604
+      ],
+      "backend_calls": [
+        {
+          "sentences": 5,
+          "tokens": 30
+        },
+        {
+          "sentences": 3,
+          "tokens": 27
+        },
+        {
+          "sentences": 4,
+          "tokens": 29
+        },
+        {
+          "sentences": 3,
+          "tokens": 27
+        },
+        {
+          "sentences": 4,
+          "tokens": 31
+        },
+        {
+          "sentences": 4,
+          "tokens": 30
+        },
+        {
+          "sentences": 2,
+          "tokens": 18
+        }
+      ]
+    },
+    "3": {
+      "seconds": [
+        0.6390187560000413,
+        0.678454666000107,
+        0.6878293720001238
+      ],
+      "median_seconds": 0.678454666000107,
+      "source_sha256": "088c645e1ebd568a3efb4953440728b3ac0dfe1d8eeea5b74a4a301a9bd08ed1",
+      "output": [
+        "Alice está leyendo un libro en el jardín.\nAlice entró al mercado esta mañana.\nAlice visitará el museo mañana.\nAlice abrió la puerta azul.\nAlice cocinaba la cena para la familia.\nAlice trabaja en una pequeña oficina cerca del río.\nBob está leyendo un libro en el jardín.\nBob entró al mercado esta mañana.\nBob visitará el museo mañana.\nBob abrió la puerta azul.\nBob cocinaba la cena para la familia.\nBob trabaja en una pequeña oficina cerca del río.\nCarol está leyendo un libro en el jardín.\nCarol entró al mercado esta mañana.\nCarol visitará el museo mañana.\nCarol abrió la puerta azul.\nCarol cocinaba la cena para la familia.\nCarol trabaja en una pequeña oficina cerca del río.\nDavid está leyendo un libro en el jardín.\nDavid caminaba al mercado esta mañana.\nDavid visitará el museo mañana.\nDavid abrió la puerta azul.\nDavid cocinaba la cena para la familia.\nDavid trabaja en una pequeña oficina cerca del río.",
+        "Alice lee un libro en el jardín.\nAlice vino al mercado esta mañana.\nAlicia visitará el museo mañana.\nAlicia abrió la puerta azul.\nAlice preparó la cena para la familia.\nAlicia trabaja en una pequeña oficina cerca del río.\nBob lee un libro en el jardín.\nBob va al mercado esta mañana.\nBob va a visitar el museo mañana.\nBob abría la puerta azul.\nBob preparó la cena para la familia.\nBob trabaja en una oficina pequeña cerca del río.\nCarol lee un libro en el jardín.\nCarol vino al mercado esta mañana.\nCarol va a visitar el museo mañana.\nCarol abre la puerta azul.\nCarol preparó la cena para la familia.\nCarol trabaja en una oficina pequeña cerca del río.\nDavid lee un libro en el jardín.\nDavid entró al mercado esta mañana.\nDavid visitará el Museo mañana.\nDavid ha abierto la puerta azul.\nDavid preparó la cena para la familia.\nDavid trabaja en un pequeño despacho cerca del río.",
+        "Alicia está leyendo un libro en el jardín.\nAlice fue al mercado esta mañana.\nAlice visitará el Museo mañana.\nAlice ha abierto la puerta azul.\nAlice hizo la cena para la familia.\nAlice trabaja en una oficina pequeña cerca del río.\nBob está leyendo un libro en el huerto.\nBob caminaba al mercado esta mañana.\nBob visitará el Museo mañana.\nBob ha abierto la puerta azul.\nBob hizo la cena para la familia.\nBob trabaja en un pequeño despacho cerca del río.\nCarol esta leyendo un libro en el jardín.\nCarol va al mercado esta mañana.\nCarol irá al museo mañana.\nCarol ha abierto la puerta azul.\nCarol hizo la cena para la familia.\nCarol trabaja en un pequeño despacho cerca del río.\nDavid está leyendo un libro en el huerto.\nDavid va al mercado esta mañana.\nDavid va a visitar el museo mañana.\nDavid abrió la puerta.\nDavid hizo la cena para la familia.\nDavid trabaja en una oficina pequeña cerca del río."
+      ],
+      "scores": [
+        -29.132192134857178,
+        -56.101890563964844,
+        -64.09028220176697
+      ],
+      "backend_calls": [
+        {
+          "sentences": 4,
+          "tokens": 30
+        },
+        {
+          "sentences": 3,
+          "tokens": 27
+        },
+        {
+          "sentences": 4,
+          "tokens": 29
+        },
+        {
+          "sentences": 3,
+          "tokens": 27
+        },
+        {
+          "sentences": 4,
+          "tokens": 31
+        },
+        {
+          "sentences": 4,
+          "tokens": 30
+        },
+        {
+          "sentences": 2,
+          "tokens": 18
+        }
+      ]
+    }
+  }
+}

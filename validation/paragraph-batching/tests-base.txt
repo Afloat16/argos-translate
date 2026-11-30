@@ -1,0 +1,525 @@
+FFFFF...F...                                                             [100%]
+=================================== FAILURES ===================================
+_________ test_batched_texts_keep_paragraphs_hypotheses_and_scores[1] __________
+
+packaged = (English -> English, ['a b', 'c', 'red', 'blue', 'green'], [([['a', 'b'], ['c']], {'target_prefix': [['<es>'], ['<es>'...een']], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_type': 'tokens', ...}, 5)])
+count = 1
+
+    @pytest.mark.parametrize("count", [1, 3])
+    def test_batched_texts_keep_paragraphs_hypotheses_and_scores(packaged, count):
+        translation, encoded, calls = packaged
+        text = "a b|c\n\nred\n\nblue\n\ngreen"
+        expected = translation.hypotheses(text, count)
+        separate_calls = len(calls)
+        calls.clear()
+        encoded.clear()
+    
+        actual = translate.CachedTranslation(translation).hypotheses(text, count)
+    
+        assert separate_calls == 7
+>       assert len(calls) == 1
+E       AssertionError: assert 5 == 1
+E        +  where 5 = len([([['a', 'b'], ['c']], {'target_prefix': [['<es>'], ['<es>']], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_t...reen']], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_type': 'tokens', ...}, 5)])
+
+../argos-batch/tests/test_batch_translation.py:61: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['a b|c', '', 'red', '', 'blue', '', 'green'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'a b|c')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['a b', 'c'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['a', 'b'], ['c']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'a:0', 'b:0']], scores=[-2]), namespace(hypotheses=[['<es>', 'c:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('a:0 b:0 c:0', -3)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'red')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['red'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['red']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'red:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('red:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'blue')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['blue'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['blue']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'blue:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('blue:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'green')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['green'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['green']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'green:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('green:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('a:0 b:0 c:0', -3)], [('', 0)], [('red:0', -1)], [('', 0)], [('blue:0', -1)], [('', 0)], [('green:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('a:0 b:0 c:0\n\nred:0\n\nblue:0\n\ngreen:0', -6)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['a b|c'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'a b|c')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['a b', 'c'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['a', 'b'], ['c']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'a:0', 'b:0']], scores=[-2]), namespace(hypotheses=[['<es>', 'c:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('a:0 b:0 c:0', -3)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('a:0 b:0 c:0', -3)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('a:0 b:0 c:0', -3)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['red'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'red')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['red'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['red']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'red:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('red:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('red:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('red:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['blue'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'blue')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['blue'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['blue']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'blue:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('blue:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('blue:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('blue:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['green'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'green')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['green'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['green']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'green:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('green:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('green:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('green:0', -1)])
+_________ test_batched_texts_keep_paragraphs_hypotheses_and_scores[3] __________
+
+packaged = (English -> English, ['a b', 'c', 'red', 'blue', 'green'], [([['a', 'b'], ['c']], {'target_prefix': [['<es>'], ['<es>'...een']], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_type': 'tokens', ...}, 5)])
+count = 3
+
+    @pytest.mark.parametrize("count", [1, 3])
+    def test_batched_texts_keep_paragraphs_hypotheses_and_scores(packaged, count):
+        translation, encoded, calls = packaged
+        text = "a b|c\n\nred\n\nblue\n\ngreen"
+        expected = translation.hypotheses(text, count)
+        separate_calls = len(calls)
+        calls.clear()
+        encoded.clear()
+    
+        actual = translate.CachedTranslation(translation).hypotheses(text, count)
+    
+        assert separate_calls == 7
+>       assert len(calls) == 1
+E       AssertionError: assert 5 == 1
+E        +  where 5 = len([([['a', 'b'], ['c']], {'target_prefix': [['<es>'], ['<es>']], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_t...reen']], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_type': 'tokens', ...}, 5)])
+
+../argos-batch/tests/test_batch_translation.py:61: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['a b|c', '', 'red', '', 'blue', '', 'green'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'a b|c')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['a b', 'c'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['a', 'b'], ['c']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'a:0', 'b:0'], ['<es>', 'a:1', 'b:1'], ['<es>', 'a:2', 'b:2']], scores=[-2, -3, -4]), namespace(hypotheses=[['<es>', 'c:0'], ['<es>', 'c:1'], ['<es>', 'c:2']], scores=[-1, -2, -3])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('a:0 b:0 c:0', -3), ('a:1 b:1 c:1', -5), ('a:2 b:2 c:2', -7)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0), ('', 0), ('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'red')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['red'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['red']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'red:0'], ['<es>', 'red:1'], ['<es>', 'red:2']], scores=[-1, -2, -3])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('red:0', -1), ('red:1', -2), ('red:2', -3)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0), ('', 0), ('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'blue')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['blue'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['blue']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'blue:0'], ['<es>', 'blue:1'], ['<es>', 'blue:2']], scores=[-1, -2, -3])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('blue:0', -1), ('blue:1', -2), ('blue:2', -3)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0), ('', 0), ('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'green')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['green'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['green']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'green:0'], ['<es>', 'green:1'], ['<es>', 'green:2']], scores=[-1, -2, -3])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('green:0', -1), ('green:1', -2), ('green:2', -3)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('a:0 b:0 c:0', -3), ('a:1 b:1 c:1', -5), ('a:2 b:2 c:2', -7)], [('', 0), ('', 0), ('', 0)], [('red:0', -1), ('red:1', -2), ('red:2', -3)], [('', 0), ('', 0), ('', 0)], [('blue:0', -1), ('blue:1', -2), ('blue:2', -3)], [('', 0), ('', 0), ('', 0)], [('green:0', -1), ('green:1', -2), ('green:2', -3)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('a:0 b:0 c:0\n\nred:0\n\nblue:0\n\ngreen:0', -6), ('a:1 b:1 c:1\n\nred:1\n\nblue:1\n\ngreen:1', -11), ('a:2 b:2 c:2\n\nred:2\n\nblue:2\n\ngreen:2', -16)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['a b|c'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'a b|c')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['a b', 'c'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['a', 'b'], ['c']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'a:0', 'b:0'], ['<es>', 'a:1', 'b:1'], ['<es>', 'a:2', 'b:2']], scores=[-2, -3, -4]), namespace(hypotheses=[['<es>', 'c:0'], ['<es>', 'c:1'], ['<es>', 'c:2']], scores=[-1, -2, -3])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('a:0 b:0 c:0', -3), ('a:1 b:1 c:1', -5), ('a:2 b:2 c:2', -7)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('a:0 b:0 c:0', -3), ('a:1 b:1 c:1', -5), ('a:2 b:2 c:2', -7)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('a:0 b:0 c:0', -3), ('a:1 b:1 c:1', -5), ('a:2 b:2 c:2', -7)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0), ('', 0), ('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0), ('', 0), ('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0), ('', 0), ('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['red'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'red')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['red'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['red']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'red:0'], ['<es>', 'red:1'], ['<es>', 'red:2']], scores=[-1, -2, -3])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('red:0', -1), ('red:1', -2), ('red:2', -3)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('red:0', -1), ('red:1', -2), ('red:2', -3)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('red:0', -1), ('red:1', -2), ('red:2', -3)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['blue'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'blue')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['blue'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['blue']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'blue:0'], ['<es>', 'blue:1'], ['<es>', 'blue:2']], scores=[-1, -2, -3])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('blue:0', -1), ('blue:1', -2), ('blue:2', -3)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('blue:0', -1), ('blue:1', -2), ('blue:2', -3)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('blue:0', -1), ('blue:1', -2), ('blue:2', -3)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['green'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'green')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['green'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['green']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'green:0'], ['<es>', 'green:1'], ['<es>', 'green:2']], scores=[-1, -2, -3])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('green:0', -1), ('green:1', -2), ('green:2', -3)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('green:0', -1), ('green:1', -2), ('green:2', -3)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('green:0', -1), ('green:1', -2), ('green:2', -3)])
+______ test_cached_batch_reuses_unique_paragraphs_and_invalidates_counts _______
+
+packaged = (English -> English, ['red', 'blue'], [([['red']], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_... ...}, 2), ([], {'target_prefix': [], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_type': 'tokens', ...}, 2)])
+
+    def test_cached_batch_reuses_unique_paragraphs_and_invalidates_counts(packaged):
+        translation, encoded, calls = packaged
+        cached = translate.CachedTranslation(translation)
+        text = "red\nblue\nred\n\nblue\n"
+    
+        results = cached.hypotheses(text, 2)
+        assert encoded == ["red", "blue"]
+>       assert len(calls) == 1
+E       AssertionError: assert 3 == 1
+E        +  where 3 = len([([['red']], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_type': 'tokens', ...}..., ...}, 2), ([], {'target_prefix': [], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_type': 'tokens', ...}, 2)])
+
+../argos-batch/tests/test_batch_translation.py:80: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['red'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'red')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['red'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['red']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'red:0'], ['<es>', 'red:1']], scores=[-1, -2])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('red:0', -1), ('red:1', -2)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('red:0', -1), ('red:1', -2)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('red:0', -1), ('red:1', -2)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['blue'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'blue')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['blue'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['blue']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'blue:0'], ['<es>', 'blue:1']], scores=[-1, -2])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('blue:0', -1), ('blue:1', -2)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('blue:0', -1), ('blue:1', -2)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('blue:0', -1), ('blue:1', -2)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0), ('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0), ('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0), ('', 0)])
+_____ test_tokenization_runs_incrementally_within_the_batch_budget[False] ______
+
+packaged = (English -> English, ['word0', 'word1', 'word2', 'word3', 'word4', 'word5', ...], [([['word0']], {'target_prefix': [['...], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_size': 3, 'batch_type': 'tokens', ...}, 6), ...])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6377f96ba0>
+whitespace = False
+
+    @pytest.mark.parametrize("whitespace", [False, True])
+    def test_tokenization_runs_incrementally_within_the_batch_budget(
+        packaged, monkeypatch, whitespace
+    ):
+        translation, encoded, calls = packaged
+        monkeypatch.setattr(settings, "batch_size", 3)
+        inputs = [" " * (i + 1) if whitespace else f"word{i}" for i in range(12)]
+    
+        results = translate.CachedTranslation(translation).hypotheses("\n".join(inputs), 1)
+    
+>       assert [call[2] for call in calls] == ([0] * 4 if whitespace else [3, 6, 9, 12])
+E       assert [1, 2, 3, 4, 5, 6, ...] == [3, 6, 9, 12]
+E         
+E         At index 0 diff: 1 != 3
+E         Left contains 8 more items, first extra item: 5
+E         Use -v to get more diff
+
+../argos-batch/tests/test_batch_translation.py:107: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word0'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word0')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word0'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word0']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word0:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word0:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word0:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word0:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word1'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word1')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word1'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word1']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word1:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word1:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word1:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word1:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word2'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word2')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word2'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word2']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word2:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word2:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word2:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word2:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word3'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word3')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word3'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word3']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word3:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word3:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word3:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word3:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word4'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word4')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word4'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word4']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word4:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word4:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word4:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word4:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word5'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word5')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word5'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word5']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word5:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word5:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word5:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word5:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word6'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word6')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word6'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word6']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word6:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word6:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word6:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word6:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word7'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word7')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word7'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word7']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word7:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word7:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word7:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word7:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word8'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word8')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word8'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word8']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word8:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word8:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word8:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word8:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word9'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word9')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word9'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word9']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word9:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word9:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word9:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word9:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word10'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word10')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word10'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word10']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word10:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word10:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word10:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word10:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['word11'])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', 'word11')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['word11'])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [['word11']])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>', 'word11:0']], scores=[-1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('word11:0', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('word11:0', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('word11:0', -1)])
+______ test_tokenization_runs_incrementally_within_the_batch_budget[True] ______
+
+packaged = (English -> English, [], [([], {'target_prefix': [], 'replace_unknowns': True, 'max_batch_size': 3, 'batch_type': 'tok..., 0), ([], {'target_prefix': [], 'replace_unknowns': True, 'max_batch_size': 3, 'batch_type': 'tokens', ...}, 0), ...])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f63753306b0>
+whitespace = True
+
+    @pytest.mark.parametrize("whitespace", [False, True])
+    def test_tokenization_runs_incrementally_within_the_batch_budget(
+        packaged, monkeypatch, whitespace
+    ):
+        translation, encoded, calls = packaged
+        monkeypatch.setattr(settings, "batch_size", 3)
+        inputs = [" " * (i + 1) if whitespace else f"word{i}" for i in range(12)]
+    
+        results = translate.CachedTranslation(translation).hypotheses("\n".join(inputs), 1)
+    
+>       assert [call[2] for call in calls] == ([0] * 4 if whitespace else [3, 6, 9, 12])
+E       assert [0, 0, 0, 0, 0, 0, ...] == [0, 0, 0, 0]
+E         
+E         Left contains 8 more items, first extra item: 0
+E         Use -v to get more diff
+
+../argos-batch/tests/test_batch_translation.py:107: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [' '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', ' ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['  '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '  ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['   '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '   ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['    '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '    ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['     '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '     ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['      '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '      ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['       '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '       ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['        '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '        ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['         '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '         ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['          '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '          ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['           '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '           ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', ['            '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '            ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0)])
+__________ test_zero_token_sentences_keep_empty_paragraph_boundaries ___________
+
+packaged = (English -> English, ['', ' \t '], [([[]], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_size': 8... ([[]], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_type': 'tokens', ...}, 2)])
+
+    def test_zero_token_sentences_keep_empty_paragraph_boundaries(packaged):
+        translation, encoded, calls = packaged
+        translation.sentencizer.split_sentences = lambda text: [text]
+        results = translate.CachedTranslation(translation).hypotheses("\n \t \n\n", 2)
+        assert encoded == ["", " \t "]
+>       assert len(calls) == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len([([[]], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_type': 'tokens', ...}, 1), ([[]], {'target_prefix': [['<es>']], 'replace_unknowns': True, 'max_batch_size': 8, 'batch_type': 'tokens', ...}, 2)])
+
+../argos-batch/tests/test_batch_translation.py:180: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [''])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[]])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>'], ['<es>']], scores=[0, -1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0), ('', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0), ('', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0), ('', -1)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [' \t '])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', ' \t ')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [' \t '])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[]])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[['<es>'], ['<es>']], scores=[0, -1])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0), ('', -1)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0), ('', -1)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0), ('', -1)])
+=========================== short test summary info ============================
+FAILED ../argos-batch/tests/test_batch_translation.py::test_batched_texts_keep_paragraphs_hypotheses_and_scores[1]
+FAILED ../argos-batch/tests/test_batch_translation.py::test_batched_texts_keep_paragraphs_hypotheses_and_scores[3]
+FAILED ../argos-batch/tests/test_batch_translation.py::test_cached_batch_reuses_unique_paragraphs_and_invalidates_counts
+FAILED ../argos-batch/tests/test_batch_translation.py::test_tokenization_runs_incrementally_within_the_batch_budget[False]
+FAILED ../argos-batch/tests/test_batch_translation.py::test_tokenization_runs_incrementally_within_the_batch_budget[True]
+FAILED ../argos-batch/tests/test_batch_translation.py::test_zero_token_sentences_keep_empty_paragraph_boundaries
+6 failed, 6 passed in 1.31s
