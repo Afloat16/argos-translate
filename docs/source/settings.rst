@@ -127,6 +127,15 @@ There is no universally fastest or most accurate setting.
      - ``4``
      - Beam size; requesting more hypotheses may increase it.
 
+Direct local-model translations group uncached paragraphs into inference batches
+using the token budget above. Paragraph boundaries and empty lines are retained, and repeated
+paragraphs still reuse cached results. Tokenization proceeds incrementally;
+it does not prepare every paragraph's tokens before starting inference.
+
+Other translation providers keep translating each paragraph separately.
+CTranslate2 batching can introduce small floating-point differences
+in hypothesis scores, as it can when changing ``ARGOS_BATCH_SIZE``.
+
 Directories and other settings
 --------------------------------
 

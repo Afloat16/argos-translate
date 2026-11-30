@@ -356,6 +356,13 @@ def test_paragraph_assembly_preserves_newlines_and_scores(text, cached, monkeypa
         return [translate.Hypothesis(paragraph, -i) for i in range(count)]
 
     monkeypatch.setattr(translate, "apply_packaged_translation", apply)
+    monkeypatch.setattr(
+        translate,
+        "_apply_packaged_translation_batch",
+        lambda pkg, paragraphs, model, sentencizer, count: [
+            apply(pkg, paragraph, model, sentencizer, count) for paragraph in paragraphs
+        ],
+    )
     if cached:
         translator = translate.CachedTranslation(translator)
     for _ in range(2):

@@ -82,6 +82,16 @@ class ITranslation:
         """
         raise NotImplementedError()
 
+    def _hypotheses_batch(
+        self, paragraphs: list[str], num_hypotheses: int
+    ) -> list[list[Hypothesis]]:
+        """Translate independent cache misses in their original order.
+
+        Translations can override this to batch inference. The default keeps
+        the behavior of calling ``hypotheses`` separately for each paragraph.
+        """
+        return [self.hypotheses(text, num_hypotheses) for text in paragraphs]
+
     @staticmethod
     def split_into_paragraphs(input_text: str) -> list[str]:
         """Splits input_text into paragraphs and returns a list of paragraphs.
@@ -199,7 +209,7 @@ class PackageTranslation(ITranslation):
             # Any other SBD dependency should be defined as a class in the SBD module.
             raise NotImplementedError()
 
-    def hypotheses(self, input_text: str, num_hypotheses: int = 4) -> list[Hypothesis]:
+    def _get_translator(self) -> Translator:
         if self.translator is None:
             with self._init_lock:
                 if self.translator is None:
@@ -213,6 +223,10 @@ class PackageTranslation(ITranslation):
                     if settings.compute_type != "auto":
                         params["compute_type"] = settings.compute_type
                     self.translator = ctranslate2.Translator(**params)
+        return self.translator
+
+    def hypotheses(self, input_text: str, num_hypotheses: int = 4) -> list[Hypothesis]:
+        translator = self._get_translator()
         paragraphs = ITranslation.split_into_paragraphs(input_text)
         info("paragraphs:", paragraphs)
         translated_paragraphs = []
@@ -221,7 +235,7 @@ class PackageTranslation(ITranslation):
                 apply_packaged_translation(
                     self.pkg,
                     paragraph,
-                    self.translator,
+                    translator,
                     self.sentencizer,
                     num_hypotheses,
                 )
@@ -240,6 +254,24 @@ class PackageTranslation(ITranslation):
         ]
         info("hypotheses_to_return:", hypotheses_to_return)
         return hypotheses_to_return
+
+    def _hypotheses_batch(
+        self, paragraphs: list[str], num_hypotheses: int
+    ) -> list[list[Hypothesis]]:
+        if (
+            getattr(self.hypotheses, "__func__", None)
+            is not PackageTranslation.hypotheses
+        ):
+            return super()._hypotheses_batch(paragraphs, num_hypotheses)
+        if not paragraphs:
+            return []
+        return _apply_packaged_translation_batch(
+            self.pkg,
+            paragraphs,
+            self._get_translator(),
+            self.sentencizer,
+            num_hypotheses,
+        )
 
 
 class IdentityTranslation(ITranslation):
@@ -308,7 +340,8 @@ class CachedTranslation(ITranslation):
     """Caches a translation to improve performance.
 
     This is done by splitting up the text passed for translation
-    into paragraphs and translating each paragraph individually.
+    into paragraphs and translating each paragraph independently. Uncached
+    paragraphs share inference batches when the underlying translation supports it.
     A hash of the paragraphs and their corresponding translations
     are saved from the previous translation and used to improve
     performance on the next one. This is especially useful if you
@@ -336,24 +369,31 @@ class CachedTranslation(ITranslation):
     def hypotheses(self, input_text: str, num_hypotheses: int = 4) -> list[Hypothesis]:
         new_cache = dict()  # 'text': ['t1'...('tN')]
         paragraphs = ITranslation.split_into_paragraphs(input_text)
-        translated_paragraphs = []
+        missing: dict[str, None] = {}
         for paragraph in paragraphs:
-            translated_paragraph = new_cache.get(paragraph)
-            if translated_paragraph is None:
-                translated_paragraph = self.cache.get(paragraph)
+            if paragraph in new_cache or paragraph in missing:
+                continue
+            translated_paragraph = self.cache.get(paragraph)
             # If len() of our cached items are different from `num_hypotheses` it means that
             # the search parameter is changed by caller, so we can't re-use cache, and should update it.
             if (
                 translated_paragraph is None
                 or len(translated_paragraph) != num_hypotheses
             ):
-                translated_paragraph = self.underlying.hypotheses(
-                    paragraph, num_hypotheses
-                )
-            new_cache[paragraph] = translated_paragraph
-            translated_paragraphs.append(translated_paragraph)
-        self.cache = new_cache
-
+                missing[paragraph] = None
+            else:
+                new_cache[paragraph] = translated_paragraph
+        if missing:
+            batch_translate = getattr(self.underlying, "_hypotheses_batch", None)
+            if batch_translate is None:
+                fresh = [
+                    self.underlying.hypotheses(paragraph, num_hypotheses)
+                    for paragraph in missing
+                ]
+            else:
+                fresh = batch_translate(list(missing), num_hypotheses)
+            new_cache.update(zip(missing, fresh))
+        translated_paragraphs = [new_cache[paragraph] for paragraph in paragraphs]
         # Construct hypotheses
         hypotheses_to_return = [
             Hypothesis(
@@ -364,6 +404,7 @@ class CachedTranslation(ITranslation):
             )
             for i in range(num_hypotheses)
         ]
+        self.cache = new_cache
         return hypotheses_to_return
 
 
@@ -522,6 +563,70 @@ def apply_packaged_translation(
     tokenized = [pkg.tokenizer.encode(sentence) for sentence in sentences]
     info("tokenized", tokenized)
 
+    translated_batches = _translate_tokenized(
+        pkg, tokenized, translator, num_hypotheses
+    )
+    return _build_hypotheses(pkg, translated_batches, num_hypotheses)
+
+
+def _apply_packaged_translation_batch(
+    pkg: Package,
+    input_texts: list[str],
+    translator: Translator,
+    sentencizer: sbd.ISentenceBoundaryDetectionModel,
+    num_hypotheses: int,
+) -> list[list[Hypothesis]]:
+    results: list[list[Hypothesis]] = []
+    pending: list[list[list[str]]] = []
+    token_count = 0
+    # Bound tokenization to one inference budget plus the current paragraph.
+    # Also bound empty paragraphs, which contribute no tokens to the budget.
+    budget = max(1, settings.batch_size)
+
+    def flush() -> None:
+        translated = _translate_tokenized(
+            pkg,
+            [sentence for paragraph in pending for sentence in paragraph],
+            translator,
+            num_hypotheses,
+        )
+        offset = 0
+        for paragraph in pending:
+            results.append(
+                _build_hypotheses(
+                    pkg, translated[offset : offset + len(paragraph)], num_hypotheses
+                )
+            )
+            offset += len(paragraph)
+        pending.clear()
+
+    for text in input_texts:
+        tokenized = [
+            pkg.tokenizer.encode(sentence)
+            for sentence in sentencizer.split_sentences(text)
+        ]
+        size = sum(len(sentence) for sentence in tokenized)
+        if pending and token_count + size > budget:
+            flush()
+            token_count = 0
+        pending.append(tokenized)
+        token_count += size
+        if token_count >= budget or len(pending) >= budget:
+            flush()
+            token_count = 0
+        # Release a flushed oversized paragraph before tokenizing the next one.
+        del tokenized
+    if pending:
+        flush()
+    return results
+
+
+def _translate_tokenized(
+    pkg: Package,
+    tokenized: list[list[str]],
+    translator: Translator,
+    num_hypotheses: int,
+) -> list:
     # Translation
     target_prefix = None
 
@@ -540,7 +645,12 @@ def apply_packaged_translation(
         return_scores=True,
     )
     info("translated_batches", translated_batches)
+    return translated_batches
 
+
+def _build_hypotheses(
+    pkg: Package, translated_batches: list, num_hypotheses: int
+) -> list[Hypothesis]:
     # Build hypotheses
     value_hypotheses = []
     for i in range(num_hypotheses):
