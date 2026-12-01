@@ -35,6 +35,7 @@ Proceedings of the 54th Annual Meeting of the Association for Computational Ling
 
 import argparse
 import codecs
+import heapq
 import io
 import os
 import re
@@ -254,6 +255,56 @@ def get_pairs(word):
     return pairs
 
 
+def _merge_pairs(word, bpe_codes):
+    """Update only the adjacent candidates affected by each merge."""
+    candidates = []
+    for left in range(len(word) - 1):
+        rank = bpe_codes.get((word[left], word[left + 1]))
+        if rank is not None:
+            candidates.append((rank, left, left + 1))
+    if not candidates:
+        return word
+
+    heapq.heapify(candidates)
+    symbols = list(word)
+    previous = list(range(-1, len(word) - 1))
+    following = list(range(1, len(word) + 1))
+
+    while candidates:
+        rank = candidates[0][0]
+        occurrences = []
+        # Apply every occurrence of the selected rule before considering any
+        # newly created pair, even if the new pair has an earlier rank.
+        while candidates and candidates[0][0] == rank:
+            occurrences.append(heapq.heappop(candidates))
+        for _, left, right in occurrences:
+            if (
+                following[left] != right
+                or symbols[left] is None
+                or symbols[right] is None
+                or bpe_codes.get((symbols[left], symbols[right])) != rank
+            ):
+                continue
+            # Original positions order overlapping occurrences left to right.
+            symbols[left] += symbols[right]
+            symbols[right] = None
+            following[left] = following[right]
+            if following[right] < len(word):
+                previous[following[right]] = left
+
+            for neighbor in (previous[left], left):
+                if neighbor < 0:
+                    continue
+                successor = following[neighbor]
+                if successor >= len(word):
+                    continue
+                next_rank = bpe_codes.get((symbols[neighbor], symbols[successor]))
+                if next_rank is not None:
+                    heapq.heappush(candidates, (next_rank, neighbor, successor))
+
+    return tuple(symbol for symbol in symbols if symbol is not None)
+
+
 def encode(
     orig,
     bpe_codes,
@@ -280,39 +331,10 @@ def encode(
     else:
         raise NotImplementedError
 
-    pairs = get_pairs(word)
-
-    if not pairs:
+    if len(word) == 1:
         return orig
 
-    while True:
-        bigram = min(pairs, key=lambda pair: bpe_codes.get(pair, float("inf")))
-        if bigram not in bpe_codes:
-            break
-        first, second = bigram
-        new_word = []
-        i = 0
-        while i < len(word):
-            try:
-                j = word.index(first, i)
-                new_word.extend(word[i:j])
-                i = j
-            except:
-                new_word.extend(word[i:])
-                break
-
-            if word[i] == first and i < len(word) - 1 and word[i + 1] == second:
-                new_word.append(first + second)
-                i += 2
-            else:
-                new_word.append(word[i])
-                i += 1
-        new_word = tuple(new_word)
-        word = new_word
-        if len(word) == 1:
-            break
-        else:
-            pairs = get_pairs(word)
+    word = _merge_pairs(word, bpe_codes)
 
     # don't print end-of-word symbols
     if word[-1] == "</w>":
