@@ -274,9 +274,7 @@ class TestCachedTranslation:
             ("", num_hypotheses),
         ]
         assert [item.value for item in results] == [text.upper()] * num_hypotheses
-        assert [item.score for item in results] == [
-            -14 - 6 * i for i in range(num_hypotheses)
-        ]
+        assert [item.score for item in results] == [-14] + [-15] * (num_hypotheses - 1)
 
         # Retain the previous-request cache while also caching new paragraphs.
         cached.hypotheses("red\ngreen\ngreen", num_hypotheses)
@@ -361,7 +359,7 @@ def test_paragraph_assembly_preserves_newlines_and_scores(text, cached, monkeypa
     for _ in range(2):
         hypotheses = translator.hypotheses(text, 2)
         assert [h.value for h in hypotheses] == [text, text]
-        assert [h.score for h in hypotheses] == [0, -len(text.split("\n"))]
+        assert [h.score for h in hypotheses] == [0, -1]
 
 
 @pytest.mark.parametrize("boundary_response", [None, "no boundary marker"])
@@ -407,3 +405,49 @@ def test_translation_lookup_handles_missing_languages_and_routes(monkeypatch):
             translate.translate("Hello", "en", target)
     with pytest.raises(AttributeError, match="Source language is not installed"):
         translate.get_translation_from_codes("fr", "en")
+
+
+@pytest.mark.parametrize("cached", [False, True])
+@pytest.mark.parametrize("count", [1, 2, 3])
+def test_paragraph_hypotheses_select_best_combined_scores(cached, count, monkeypatch):
+    from itertools import product
+    from types import SimpleNamespace
+
+    alternatives = {
+        "first": [("primero", 0.0), ("inicial", -1.0), ("uno", -4.0)],
+        "": [("", 0.0), ("empty alternative", -10.0), ("third empty", -20.0)],
+        "last": [("ultimo", 0.0), ("final", -100.0), ("fin", -200.0)],
+    }
+    lang = translate.Language("en", "English")
+    translator = translate.PackageTranslation.__new__(translate.PackageTranslation)
+    translator.from_lang = translator.to_lang = lang
+    translator.pkg = SimpleNamespace()
+    translator.translator = object()
+    translator.sentencizer = object()
+
+    def apply(pkg, paragraph, model, sentencizer, requested):
+        return [
+            translate.Hypothesis(value, score)
+            for value, score in alternatives[paragraph][:requested]
+        ]
+
+    monkeypatch.setattr(translate, "apply_packaged_translation", apply)
+    if cached:
+        translator = translate.CachedTranslation(translator)
+
+    expected = sorted(
+        [
+            (
+                "\n".join(item[0] for item in combination),
+                sum(item[1] for item in combination),
+            )
+            for combination in product(
+                *(alternatives[paragraph][:count] for paragraph in ["first", "", "last"])
+            )
+        ],
+        key=lambda item: item[1],
+        reverse=True,
+    )[:count]
+    for _ in range(2):
+        actual = translator.hypotheses("first\n\nlast", count)
+        assert [(item.value, item.score) for item in actual] == expected

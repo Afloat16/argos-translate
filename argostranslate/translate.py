@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import functools
+import heapq
 from threading import Lock
 from typing import Callable
 
@@ -113,6 +114,28 @@ class ITranslation:
 
     def __str__(self):
         return repr(self).replace("->", "→")
+
+
+def _combine_paragraph_hypotheses(
+    paragraphs: list[list[Hypothesis]], num_hypotheses: int
+) -> list[Hypothesis]:
+    """Keep the best additive-score combinations without enumerating all of them."""
+    combined = [Hypothesis("", 0)]
+    for index, paragraph in enumerate(paragraphs):
+        separator = "\n" if index else ""
+        combined = heapq.nlargest(
+            num_hypotheses,
+            (
+                Hypothesis(
+                    prefix.value + separator + candidate.value,
+                    prefix.score + candidate.score,
+                )
+                for prefix in combined
+                for candidate in paragraph
+            ),
+            key=lambda candidate: candidate.score,
+        )
+    return combined
 
 
 class Language:
@@ -229,15 +252,9 @@ class PackageTranslation(ITranslation):
         info("translated_paragraphs:", translated_paragraphs)
 
         # Construct new hypotheses using all paragraphs
-        hypotheses_to_return = [
-            Hypothesis(
-                ITranslation.combine_paragraphs(
-                    [paragraph[i].value for paragraph in translated_paragraphs]
-                ),
-                sum(paragraph[i].score for paragraph in translated_paragraphs),
-            )
-            for i in range(num_hypotheses)
-        ]
+        hypotheses_to_return = _combine_paragraph_hypotheses(
+            translated_paragraphs, num_hypotheses
+        )
         info("hypotheses_to_return:", hypotheses_to_return)
         return hypotheses_to_return
 
@@ -355,15 +372,9 @@ class CachedTranslation(ITranslation):
         self.cache = new_cache
 
         # Construct hypotheses
-        hypotheses_to_return = [
-            Hypothesis(
-                ITranslation.combine_paragraphs(
-                    [paragraph[i].value for paragraph in translated_paragraphs]
-                ),
-                sum(paragraph[i].score for paragraph in translated_paragraphs),
-            )
-            for i in range(num_hypotheses)
-        ]
+        hypotheses_to_return = _combine_paragraph_hypotheses(
+            translated_paragraphs, num_hypotheses
+        )
         return hypotheses_to_return
 
 
