@@ -1,0 +1,286 @@
+[
+  {
+    "tokens": [],
+    "n": 1,
+    "prefix": null,
+    "outputs": []
+  },
+  {
+    "tokens": [],
+    "n": 1,
+    "prefix": [],
+    "outputs": []
+  },
+  {
+    "tokens": [],
+    "n": 4,
+    "prefix": null,
+    "outputs": []
+  },
+  {
+    "tokens": [],
+    "n": 4,
+    "prefix": [],
+    "outputs": []
+  },
+  {
+    "tokens": [
+      []
+    ],
+    "n": 1,
+    "prefix": null,
+    "outputs": [
+      {
+        "hypotheses": [
+          []
+        ],
+        "scores": [
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "tokens": [
+      []
+    ],
+    "n": 1,
+    "prefix": [
+      [
+        "__fr__"
+      ]
+    ],
+    "outputs": [
+      {
+        "hypotheses": [
+          [
+            "<unk>"
+          ]
+        ],
+        "scores": [
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "tokens": [
+      []
+    ],
+    "n": 4,
+    "prefix": null,
+    "outputs": [
+      {
+        "hypotheses": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "tokens": [
+      []
+    ],
+    "n": 4,
+    "prefix": [
+      [
+        "__fr__"
+      ]
+    ],
+    "outputs": [
+      {
+        "hypotheses": [
+          [
+            "<unk>"
+          ],
+          [
+            "<unk>"
+          ],
+          [
+            "<unk>"
+          ],
+          [
+            "<unk>"
+          ]
+        ],
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "tokens": [
+      [],
+      []
+    ],
+    "n": 1,
+    "prefix": null,
+    "outputs": [
+      {
+        "hypotheses": [
+          []
+        ],
+        "scores": [
+          0.0
+        ]
+      },
+      {
+        "hypotheses": [
+          []
+        ],
+        "scores": [
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "tokens": [
+      [],
+      []
+    ],
+    "n": 1,
+    "prefix": [
+      [
+        "__fr__"
+      ],
+      [
+        "__fr__"
+      ]
+    ],
+    "outputs": [
+      {
+        "hypotheses": [
+          [
+            "<unk>"
+          ]
+        ],
+        "scores": [
+          0.0
+        ]
+      },
+      {
+        "hypotheses": [
+          [
+            "<unk>"
+          ]
+        ],
+        "scores": [
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "tokens": [
+      [],
+      []
+    ],
+    "n": 4,
+    "prefix": null,
+    "outputs": [
+      {
+        "hypotheses": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "hypotheses": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "tokens": [
+      [],
+      []
+    ],
+    "n": 4,
+    "prefix": [
+      [
+        "__fr__"
+      ],
+      [
+        "__fr__"
+      ]
+    ],
+    "outputs": [
+      {
+        "hypotheses": [
+          [
+            "<unk>"
+          ],
+          [
+            "<unk>"
+          ],
+          [
+            "<unk>"
+          ],
+          [
+            "<unk>"
+          ]
+        ],
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "hypotheses": [
+          [
+            "<unk>"
+          ],
+          [
+            "<unk>"
+          ],
+          [
+            "<unk>"
+          ],
+          [
+            "<unk>"
+          ]
+        ],
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+{
+  "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py",
+  "rows": [
+    {
+      "case": "missing_source",
+      "input": "",
+      "value": null,
+      "error": {
+        "type": "AttributeError",
+        "message": "Source language is not installed: not-installed-source"
+      }
+    },
+    {
+      "case": "missing_source",
+      "input": "Hello world!",
+      "value": null,
+      "error": {
+        "type": "AttributeError",
+        "message": "Source language is not installed: not-installed-source"
+      }
+    },
+    {
+      "case": "missing_target",
+      "input": "",
+      "value": null,
+      "error": {
+        "type": "AttributeError",
+        "message": "No translation route from en to not-installed-target"
+      }
+    },
+    {
+      "case": "missing_target",
+      "input": "Hello world!",
+      "value": null,
+      "error": {
+        "type": "AttributeError",
+        "message": "No translation route from en to not-installed-target"
+      }
+    },
+    {
+      "case": "invalid_device",
+      "input": "",
+      "value": null,
+      "error": {
+        "type": "ValueError",
+        "message": "unsupported device invalid-device"
+      }
+    },
+    {
+      "case": "invalid_device",
+      "input": "Hello world!",
+      "value": null,
+      "error": {
+        "type": "ValueError",
+        "message": "unsupported device invalid-device"
+      }
+    },
+    {
+      "case": "invalid_compute",
+      "input": "",
+      "value": null,
+      "error": {
+        "type": "ValueError",
+        "message": "Invalid compute type: invalid-compute"
+      }
+    },
+    {
+      "case": "invalid_compute",
+      "input": "Hello world!",
+      "value": null,
+      "error": {
+        "type": "ValueError",
+        "message": "Invalid compute type: invalid-compute"
+      }
+    },
+    {
+      "case": "invalid_intra_threads",
+      "input": "",
+      "value": null,
+      "error": {
+        "type": "TypeError",
+        "message": "__init__(): incompatible constructor arguments. The following argument types are supported:\n    1. ctranslate2._ext.Translator(model_path: str, device: str = 'cpu', *, device_index: Union[int, list[int]] = 0, compute_type: Union[str, dict[str, str]] = 'default', inter_threads: int = 1, intra_threads: int = 0, max_queued_batches: int = 0, flash_attention: bool = False, tensor_parallel: bool = False, files: object = None)\n\nInvoked with: kwargs: model_path='/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model', device='cpu', inter_threads=1, intra_threads=-1"
+      }
+    },
+    {
+      "case": "invalid_intra_threads",
+      "input": "Hello world!",
+      "value": null,
+      "error": {
+        "type": "TypeError",
+        "message": "__init__(): incompatible constructor arguments. The following argument types are supported:\n    1. ctranslate2._ext.Translator(model_path: str, device: str = 'cpu', *, device_index: Union[int, list[int]] = 0, compute_type: Union[str, dict[str, str]] = 'default', inter_threads: int = 1, intra_threads: int = 0, max_queued_batches: int = 0, flash_attention: bool = False, tensor_parallel: bool = False, files: object = None)\n\nInvoked with: kwargs: model_path='/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model', device='cpu', inter_threads=1, intra_threads=-1"
+      }
+    },
+    {
+      "case": "invalid_inter_threads",
+      "input": "",
+      "value": null,
+      "error": {
+        "type": "TypeError",
+        "message": "__init__(): incompatible constructor arguments. The following argument types are supported:\n    1. ctranslate2._ext.Translator(model_path: str, device: str = 'cpu', *, device_index: Union[int, list[int]] = 0, compute_type: Union[str, dict[str, str]] = 'default', inter_threads: int = 1, intra_threads: int = 0, max_queued_batches: int = 0, flash_attention: bool = False, tensor_parallel: bool = False, files: object = None)\n\nInvoked with: kwargs: model_path='/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model', device='cpu', inter_threads=-1, intra_threads=2"
+      }
+    },
+    {
+      "case": "invalid_inter_threads",
+      "input": "Hello world!",
+      "value": null,
+      "error": {
+        "type": "TypeError",
+        "message": "__init__(): incompatible constructor arguments. The following argument types are supported:\n    1. ctranslate2._ext.Translator(model_path: str, device: str = 'cpu', *, device_index: Union[int, list[int]] = 0, compute_type: Union[str, dict[str, str]] = 'default', inter_threads: int = 1, intra_threads: int = 0, max_queued_batches: int = 0, flash_attention: bool = False, tensor_parallel: bool = False, files: object = None)\n\nInvoked with: kwargs: model_path='/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model', device='cpu', inter_threads=-1, intra_threads=2"
+      }
+    },
+    {
+      "case": "invalid_batch_size",
+      "input": "",
+      "value": null,
+      "error": {
+        "type": "TypeError",
+        "message": "translate_batch(): incompatible function arguments. The following argument types are supported:\n    1. (self: ctranslate2._ext.Translator, source: list[list[str]], target_prefix: Optional[list[Optional[list[str]]]] = None, *, max_batch_size: int = 0, batch_type: str = 'examples', asynchronous: bool = False, beam_size: int = 2, patience: float = 1, num_hypotheses: int = 1, length_penalty: float = 1, coverage_penalty: float = 0, repetition_penalty: float = 1, no_repeat_ngram_size: int = 0, disable_unk: bool = False, suppress_sequences: Optional[list[list[str]]] = None, end_token: Optional[Union[str, list[str], list[int]]] = None, return_end_token: bool = False, prefix_bias_beta: float = 0, max_input_length: int = 1024, max_decoding_length: int = 256, min_decoding_length: int = 1, use_vmap: bool = False, return_scores: bool = False, return_logits_vocab: bool = False, return_attention: bool = False, return_alternatives: bool = False, min_alternative_expansion_prob: float = 0, sampling_topk: int = 1, sampling_topp: float = 1, sampling_temperature: float = 1, replace_unknowns: bool = False, callback: Callable[[ctranslate2._ext.GenerationStepResult], bool] = None) -> Union[list[ctranslate2._ext.TranslationResult], list[ctranslate2._ext.AsyncTranslationResult]]\n\nInvoked with: <ctranslate2._ext.Translator object at 0x7efea5041d70>, [[]]; kwargs: target_prefix=None, replace_unknowns=True, max_batch_size=-1, batch_type='tokens', beam_size=4, num_hypotheses=1, length_penalty=0.2, return_scores=True"
+      }
+    },
+    {
+      "case": "invalid_batch_size",
+      "input": "Hello world!",
+      "value": null,
+      "error": {
+        "type": "TypeError",
+        "message": "translate_batch(): incompatible function arguments. The following argument types are supported:\n    1. (self: ctranslate2._ext.Translator, source: list[list[str]], target_prefix: Optional[list[Optional[list[str]]]] = None, *, max_batch_size: int = 0, batch_type: str = 'examples', asynchronous: bool = False, beam_size: int = 2, patience: float = 1, num_hypotheses: int = 1, length_penalty: float = 1, coverage_penalty: float = 0, repetition_penalty: float = 1, no_repeat_ngram_size: int = 0, disable_unk: bool = False, suppress_sequences: Optional[list[list[str]]] = None, end_token: Optional[Union[str, list[str], list[int]]] = None, return_end_token: bool = False, prefix_bias_beta: float = 0, max_input_length: int = 1024, max_decoding_length: int = 256, min_decoding_length: int = 1, use_vmap: bool = False, return_scores: bool = False, return_logits_vocab: bool = False, return_attention: bool = False, return_alternatives: bool = False, min_alternative_expansion_prob: float = 0, sampling_topk: int = 1, sampling_topp: float = 1, sampling_temperature: float = 1, replace_unknowns: bool = False, callback: Callable[[ctranslate2._ext.GenerationStepResult], bool] = None) -> Union[list[ctranslate2._ext.TranslationResult], list[ctranslate2._ext.AsyncTranslationResult]]\n\nInvoked with: <ctranslate2._ext.Translator object at 0x7efea5042130>, [['▁Hello', '▁world', '!']]; kwargs: target_prefix=None, replace_unknowns=True, max_batch_size=-1, batch_type='tokens', beam_size=4, num_hypotheses=1, length_penalty=0.2, return_scores=True"
+      }
+    },
+    {
+      "case": "negative_beam_size",
+      "input": "",
+      "value": "",
+      "error": null
+    },
+    {
+      "case": "negative_beam_size",
+      "input": "Hello world!",
+      "value": "Bonjour le monde !",
+      "error": null
+    },
+    {
+      "case": "no_native_model",
+      "input": "",
+      "value": null,
+      "error": {
+        "type": "RuntimeError",
+        "message": "Unable to open file 'model.bin' in model '/workspace/scratch/9f8ae3039038/argos_empty_error_packages/no_native_model/en_fr/model'"
+      }
+    },
+    {
+      "case": "no_native_model",
+      "input": "Hello world!",
+      "value": null,
+      "error": {
+        "type": "RuntimeError",
+        "message": "Unable to open file 'model.bin' in model '/workspace/scratch/9f8ae3039038/argos_empty_error_packages/no_native_model/en_fr/model'"
+      }
+    },
+    {
+      "case": "invalid_tokenizer",
+      "input": "",
+      "value": null,
+      "error": {
+        "type": "RuntimeError",
+        "message": "INTERNAL: could not parse ModelProto from /workspace/scratch/9f8ae3039038/argos_empty_error_packages/invalid_tokenizer/en_fr/sentencepiece.model"
+      }
+    },
+    {
+      "case": "invalid_tokenizer",
+      "input": "Hello world!",
+      "value": null,
+      "error": {
+        "type": "RuntimeError",
+        "message": "INTERNAL: could not parse ModelProto from /workspace/scratch/9f8ae3039038/argos_empty_error_packages/invalid_tokenizer/en_fr/sentencepiece.model"
+      }
+    },
+    {
+      "case": "target_prefix",
+      "input": "",
+      "value": "⁇ ",
+      "error": null
+    },
+    {
+      "case": "target_prefix",
+      "input": "Hello world!",
+      "value": "Helloe monde !",
+      "error": null
+    }
+  ]
+}

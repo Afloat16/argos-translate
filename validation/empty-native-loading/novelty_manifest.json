@@ -1,0 +1,4325 @@
+{
+  "summary.json": {
+    "heads": 189,
+    "fork_heads": 40,
+    "upstream_refs": 149,
+    "reachable_commits": 1342,
+    "source_blobs": 493,
+    "shallow": "false",
+    "functions": {
+      "Hypothesis.__init__": 3,
+      "Hypothesis.__lt__": 2,
+      "Hypothesis.__repr__": 4,
+      "Hypothesis.__str__": 5,
+      "ITranslation.translate": 11,
+      "ITranslation.hypotheses": 6,
+      "ITranslation.split_into_paragraphs": 6,
+      "ITranslation.combine_paragraphs": 7,
+      "ITranslation.__repr__": 1,
+      "ITranslation.__str__": 2,
+      "Language.__init__": 5,
+      "Language.__str__": 1,
+      "Language.get_translation": 8,
+      "PackageTranslation.__init__": 21,
+      "PackageTranslation.hypotheses": 26,
+      "IdentityTranslation.__init__": 6,
+      "IdentityTranslation.hypotheses": 6,
+      "CompositeTranslation.__init__": 6,
+      "CompositeTranslation.hypotheses": 10,
+      "CachedTranslation.__init__": 4,
+      "CachedTranslation.hypotheses": 16,
+      "RemoteTranslation.__init__": 2,
+      "RemoteTranslation.hypotheses": 4,
+      "FewShotTranslation.__init__": 3,
+      "FewShotTranslation.hypotheses": 11,
+      "apply_packaged_translation": 58,
+      "_with_package_lock": 1,
+      "get_installed_languages": 34,
+      "load_installed_languages": 13,
+      "get_language_from_code": 13,
+      "get_translation_from_codes": 9,
+      "translate": 8,
+      "_combine_paragraph_hypotheses": 2,
+      "ITranslation._hypotheses_batch": 1,
+      "PackageTranslation._get_translator": 1,
+      "PackageTranslation._hypotheses_batch": 1,
+      "_apply_packaged_translation_batch": 1,
+      "_translate_tokenized": 1,
+      "_build_hypotheses": 1,
+      "_malloc_trim": 1,
+      "_evict_locked_translators": 3,
+      "PackageTranslation._hypotheses_uncapped": 2,
+      "_resolve_device": 1,
+      "Hypothesis.__eq__": 2,
+      "Language.__repr__": 1,
+      "Language.__eq__": 1,
+      "get_chunk_package": 1,
+      "chunk": 4,
+      "Translator.__init__": 8,
+      "Translator.tokenize": 3,
+      "Translator.detokenize": 2,
+      "Translator.remove_target_prefix": 2,
+      "Translator.translate": 9,
+      "Translator.get_translation": 1,
+      "LocalTranslation.__init__": 1,
+      "LocalTranslation.hypotheses": 2,
+      "PackageTranslation.sentencizer": 2,
+      "IndicTranslation.__init__": 1,
+      "IndicTranslation.translate_to_indic": 1,
+      "Translator.add_source_prefix": 1,
+      "Translator.chunk": 3,
+      "promptTranslation.__init__": 1,
+      "promptTranslation.hypotheses": 1,
+      "LibreTranslateTranslation.__init__": 1,
+      "LibreTranslateTranslation.hypotheses": 2,
+      "get_language_by_iso_code": 2,
+      "get_translation_by_iso_codes": 3,
+      "get_package_by_iso_code": 1,
+      "get_sbd_translation": 2,
+      "detect_sentence": 3,
+      "ITranslation.multi_translate": 1,
+      "PackageTranslation.multi_translate": 1,
+      "PackageTranslation.combine_paragraphs": 1,
+      "IdentityTranslation.multi_translate": 1,
+      "CompositeTranslation.multi_translate": 1,
+      "CachedTranslation.multi_translate": 2,
+      "CachedTranslation.combine_paragraphs": 1,
+      "ITranslation.translation_hypotheses": 1,
+      "PackageTranslation.translation_hypotheses": 1,
+      "IdentityTranslation.translation_hypotheses": 1,
+      "CompositeTranslation.translation_hypotheses": 1,
+      "CachedTranslation.translation_hypotheses": 1,
+      "PackageTranslation.translate": 4,
+      "IdentityTranslation.translate": 2,
+      "CompositeTranslation.translate": 3,
+      "CachedTranslation.translate": 2,
+      "ITranslation.register_with_languages": 1,
+      "Translation.__init__": 3,
+      "Translation.translate": 1,
+      "Translation.__str__": 1,
+      "translate_function": 1
+    },
+    "empty_guards_count": 129
+  },
+  "remote_heads.json": {
+    "fork": [
+      {
+        "sha": "696deebb9938a82ffaa86f6f4385dc2326fb552c",
+        "ref": "refs/heads/feat/stream-stdin-20261201"
+      },
+      {
+        "sha": "933e2e366897bf82bcf844b5a53b111ff8acfa0f",
+        "ref": "refs/heads/fix/atomic-package-index-20261126"
+      },
+      {
+        "sha": "916d761d739853bebd402a15bb49b652ce22b97b",
+        "ref": "refs/heads/fix/atomic-settings-updates-20261201"
+      },
+      {
+        "sha": "b78f94ba0f2cecd229278067a699148ba6b4a4f3",
+        "ref": "refs/heads/fix/bpe-glossary-matches-20261201"
+      },
+      {
+        "sha": "a715f64f202a464abdc31e07945ce75d9aeb7c0a",
+        "ref": "refs/heads/fix/concurrent-package-installation-20261130b"
+      },
+      {
+        "sha": "9d004a4c4bd97b3db62270edbe95fe610d13cbef",
+        "ref": "refs/heads/fix/download-inactivity-timeout-20261130b"
+      },
+      {
+        "sha": "7dbd73dea4ee3817bd0e2b0f28b58ddb9057e307",
+        "ref": "refs/heads/fix/fewshot-complete-translation-20261126"
+      },
+      {
+        "sha": "547144809cc35d83a70a27332bb802787c11b728",
+        "ref": "refs/heads/fix/index-refresh-lock-isolation-20261130b"
+      },
+      {
+        "sha": "97386fd24c846b1affa91a80b2adee64387e23b1",
+        "ref": "refs/heads/fix/lazy-packaged-spacy-20261130"
+      },
+      {
+        "sha": "166727927ce45280f21f1d5bd51722ca43515f2a",
+        "ref": "refs/heads/fix/libretranslate-provider-api-key-20261129-r2"
+      },
+      {
+        "sha": "4b7b4f09db1c43c563b41293aa4359e35923fdba",
+        "ref": "refs/heads/fix/model-download-cache-publication-20261129-r2"
+      },
+      {
+        "sha": "e11b8af047732b9ae6e3bc88f16ed0a4debe19f3",
+        "ref": "refs/heads/fix/package-update-preserve-model-20261129-r2"
+      },
+      {
+        "sha": "0615432f7bceee0383c785893634c19f80fd2ec2",
+        "ref": "refs/heads/fix/paragraph-top-hypotheses-20261201"
+      },
+      {
+        "sha": "4e4be9f84c7434244ff7ca96e64b9ecf1a33afca",
+        "ref": "refs/heads/fix/per-sentence-target-prefix-20261126"
+      },
+      {
+        "sha": "eef373e0df8ffe9df2e733b3947b2d327f181fe1",
+        "ref": "refs/heads/fix/preserve-literal-underscores"
+      },
+      {
+        "sha": "f3a442ef195a9ac89d8ad870ad569651d08b0cf7",
+        "ref": "refs/heads/fix/reject-truncated-source-sentences-20261202"
+      },
+      {
+        "sha": "999c8580b5f2c9781f535ded2aeb8914cb57d922",
+        "ref": "refs/heads/fix/remote-language-targets-20261129-r2"
+      },
+      {
+        "sha": "7c7f841233042fd44d208642c37bc292a1120266",
+        "ref": "refs/heads/fix/sbd-package-directory-dispatch-20261202"
+      },
+      {
+        "sha": "5db0ab3e2ccbc25520b74a4d9606952f4799e833",
+        "ref": "refs/heads/fix/skip-non-package-directories-20261130"
+      },
+      {
+        "sha": "68cdfa4384139601bd643685f224f82abcd8888e",
+        "ref": "refs/heads/fix/spacy-saved-sentencizer-20261130b"
+      },
+      {
+        "sha": "9e9f35e91f9908815d32c40a238640be5e3fc6a0",
+        "ref": "refs/heads/fix/tag-injection-translation-20261126"
+      },
+      {
+        "sha": "3886d9fd560debf5d7ce4246934c7cfc56be21a9",
+        "ref": "refs/heads/fix/translation-mixed-hypotheses-20261130"
+      },
+      {
+        "sha": "4528db99699c9c1bf81b1c234769fcd2e375ee3e",
+        "ref": "refs/heads/fix/versioned-model-download-cache-20261126"
+      },
+      {
+        "sha": "17ed1a9b055c5ba1b51d76b683bbb0c64e2a4a88",
+        "ref": "refs/heads/master"
+      },
+      {
+        "sha": "7e85c6595efd504af552e39801f33808c7dac5ab",
+        "ref": "refs/heads/perf/batch-uncached-paragraphs-20261201"
+      },
+      {
+        "sha": "23d5ecd0a2bdf79b75612035ca5fde3d65db5871",
+        "ref": "refs/heads/perf/bound-bpe-token-cache-20261130c"
+      },
+      {
+        "sha": "37626a07aabf70862408ab02b6b2b0faab766cfc",
+        "ref": "refs/heads/perf/incremental-bpe-merges-round2-20261201"
+      },
+      {
+        "sha": "fd0999817b44844111d985e0378a229aff60f4d5",
+        "ref": "refs/heads/perf/repeated-paragraph-cache-20261126"
+      },
+      {
+        "sha": "4d2be92510c4517e5d552b71061374bc1a8adc48",
+        "ref": "refs/heads/perf/reuse-pivot-hypothesis-inference-20261130c"
+      },
+      {
+        "sha": "885a1adb6c8d8d6ede6c8ee7d0cbe19280f171a1",
+        "ref": "refs/heads/perf/shortest-pivot-routes-20261126"
+      },
+      {
+        "sha": "b12e9ec7a27908e6057617ad2530e11bd8e6ea67",
+        "ref": "refs/heads/perf/stanza-sentence-only-pipeline-20261130b"
+      },
+      {
+        "sha": "c4028e4a978deca8e218ef928f39db5d31ddb384",
+        "ref": "refs/heads/validation/concurrent-package-installation-20261130b"
+      },
+      {
+        "sha": "e16c8e7944552ba9e369c93e0771586e3703c3b2",
+        "ref": "refs/heads/validation/download-inactivity-timeout-20261130b"
+      },
+      {
+        "sha": "dcc24382c4c33fbbc247949626861ab511d5044e",
+        "ref": "refs/heads/validation/index-refresh-lock-isolation-20261130b"
+      },
+      {
+        "sha": "771b92e3f03c6432821e3c165a001adc2125f9c9",
+        "ref": "refs/heads/validation/lazy-packaged-spacy-20261130"
+      },
+      {
+        "sha": "ae8cbca2ee55318ec78656b421caffc1393c0ea6",
+        "ref": "refs/heads/validation/paragraph-batching-20261201"
+      },
+      {
+        "sha": "4573cf8053cde85cf0924e113ceeda4f88f57362",
+        "ref": "refs/heads/validation/skip-non-package-directories-20261130"
+      },
+      {
+        "sha": "6cebc39d5385fb95b5b4a687f614ddcdcfdef572",
+        "ref": "refs/heads/validation/spacy-saved-sentencizer-20261130b"
+      },
+      {
+        "sha": "3183ea1e0fb12d13a51afd77705a95da651385ec",
+        "ref": "refs/heads/validation/stanza-sentence-only-pipeline-20261130b"
+      },
+      {
+        "sha": "f1c50fff74d4e375716ce5a509ffff7286720a1d",
+        "ref": "refs/heads/validation/translation-mixed-hypotheses-20261130"
+      }
+    ],
+    "upstream": [
+      {
+        "sha": "5d65831325b9a7971431e532d2e8c98e0c577090",
+        "ref": "refs/heads/master"
+      },
+      {
+        "sha": "b63c89ee08a17e638d3726efefccbf00b0093aa7",
+        "ref": "refs/pull/1/head"
+      },
+      {
+        "sha": "d6304613227baf3526a8244585bc693850006de1",
+        "ref": "refs/pull/106/head"
+      },
+      {
+        "sha": "ed222b330f5671cc2d50e6804337820da459cb61",
+        "ref": "refs/pull/110/head"
+      },
+      {
+        "sha": "6f4f0b0e6cae930bf1c27378583472f6dc6d71a6",
+        "ref": "refs/pull/111/head"
+      },
+      {
+        "sha": "9f0e4cf70f58026658df163701570efde1274669",
+        "ref": "refs/pull/113/head"
+      },
+      {
+        "sha": "2c317709ffa6a7e194de5af10fcafb7e3baa5365",
+        "ref": "refs/pull/114/head"
+      },
+      {
+        "sha": "aece6751facf5eb63ef2148ae7e2734d7472619d",
+        "ref": "refs/pull/115/head"
+      },
+      {
+        "sha": "95c769370a723875db4907cdf322c9d33b7ce020",
+        "ref": "refs/pull/120/head"
+      },
+      {
+        "sha": "d2e42353381872cefa816a05c35c71be50f1ec54",
+        "ref": "refs/pull/159/head"
+      },
+      {
+        "sha": "12ceb1094725e50d1a259a538996e4f915cff092",
+        "ref": "refs/pull/16/head"
+      },
+      {
+        "sha": "1793122f13a9fd8570eab0428e86b4c3479f05fd",
+        "ref": "refs/pull/167/head"
+      },
+      {
+        "sha": "a38682c62aa8a9939b41ac2c1907801110321b87",
+        "ref": "refs/pull/168/head"
+      },
+      {
+        "sha": "11ef597a151febb1dd6bfe108baad08e23301ae3",
+        "ref": "refs/pull/175/head"
+      },
+      {
+        "sha": "deef91fe09ae798c5b7c127c391f7796114aeca6",
+        "ref": "refs/pull/178/head"
+      },
+      {
+        "sha": "3bdcf0fab32109b7df3dfd84b0905341672aa0ec",
+        "ref": "refs/pull/179/head"
+      },
+      {
+        "sha": "56e415e1652a1949fb09b3dd4782f31bd217211a",
+        "ref": "refs/pull/19/head"
+      },
+      {
+        "sha": "b6d795728bca7564929e93894ec212a049fed537",
+        "ref": "refs/pull/195/head"
+      },
+      {
+        "sha": "85905f83c573315c36b3900b54336021a944619e",
+        "ref": "refs/pull/196/head"
+      },
+      {
+        "sha": "6d4667305e7dd8960f25a74937c4a2bb92a83243",
+        "ref": "refs/pull/203/head"
+      },
+      {
+        "sha": "9f320a81ef49d4ce30cc81c0f58f58f7e08a4ac6",
+        "ref": "refs/pull/204/head"
+      },
+      {
+        "sha": "ed7b64a8b49c116b75a73c2ff57392cf807e570b",
+        "ref": "refs/pull/206/head"
+      },
+      {
+        "sha": "53f5fbca368257992508e79fa6499eecf8a4fa60",
+        "ref": "refs/pull/207/head"
+      },
+      {
+        "sha": "6052ca6ee46061ca58465a71c3deff2def79b1a0",
+        "ref": "refs/pull/208/head"
+      },
+      {
+        "sha": "b430c7a3058e6a7fca1b0120843db308e90713b3",
+        "ref": "refs/pull/21/head"
+      },
+      {
+        "sha": "833374fd4f5170a4d61ea78879541c07d2c24831",
+        "ref": "refs/pull/211/head"
+      },
+      {
+        "sha": "336bfd37e55fa3d2a775d96f606479b5c1d43e3a",
+        "ref": "refs/pull/217/head"
+      },
+      {
+        "sha": "07b601fe48a1f161b0c867ddaee2aebd075aed59",
+        "ref": "refs/pull/220/head"
+      },
+      {
+        "sha": "dca67aa7face1ec0a2c9094bc86273df0cced3e4",
+        "ref": "refs/pull/223/head"
+      },
+      {
+        "sha": "29a283d95e2be567d350f64c177a07620e73b787",
+        "ref": "refs/pull/227/head"
+      },
+      {
+        "sha": "27fd772fca26618973e9bfff8b2da8f60c133527",
+        "ref": "refs/pull/228/head"
+      },
+      {
+        "sha": "ba4f120f391d27ac79c8fa66f20ea286e27079c1",
+        "ref": "refs/pull/233/head"
+      },
+      {
+        "sha": "62a0432414337d95c39d453b149b327131234fbc",
+        "ref": "refs/pull/234/head"
+      },
+      {
+        "sha": "c2bd17212323b73ac2e68e127382fd667626d5bb",
+        "ref": "refs/pull/235/head"
+      },
+      {
+        "sha": "93d6d45a7e7bd47798f54c1da64e876a7a00fb10",
+        "ref": "refs/pull/236/head"
+      },
+      {
+        "sha": "e61f562f0f5ba9b7eae19bc25d55a45a1f27469b",
+        "ref": "refs/pull/238/head"
+      },
+      {
+        "sha": "01cc61ab3afbf1468161deafb7134ad39ab52230",
+        "ref": "refs/pull/239/head"
+      },
+      {
+        "sha": "205101aed6f3d729c68832d434be769ae5319d1d",
+        "ref": "refs/pull/240/head"
+      },
+      {
+        "sha": "bd42899e43685753dc2caffd3ac0df4c8f651132",
+        "ref": "refs/pull/241/head"
+      },
+      {
+        "sha": "f5b9a3a50400cb1d51949f51d7ed8d68e4b13404",
+        "ref": "refs/pull/243/head"
+      },
+      {
+        "sha": "ec58e7e9a262a23cfe9c954fdb4c7d67f1a726d9",
+        "ref": "refs/pull/245/head"
+      },
+      {
+        "sha": "aae8a0f6e21b55174d4806c912af78171054c67f",
+        "ref": "refs/pull/247/head"
+      },
+      {
+        "sha": "a183f29bf5b8f912d4f094e03a8995441e9d77a1",
+        "ref": "refs/pull/262/head"
+      },
+      {
+        "sha": "89331d5e1e026fe1cdfa19ca27a595211ee90f35",
+        "ref": "refs/pull/264/head"
+      },
+      {
+        "sha": "9e2d90840e7aa1eae083038b564b3e769719b179",
+        "ref": "refs/pull/266/head"
+      },
+      {
+        "sha": "24c95d6e81747d64f99dcc69e882ee5cca951494",
+        "ref": "refs/pull/267/head"
+      },
+      {
+        "sha": "bb63e9f63c164f46f6803ff73868575e09be39bc",
+        "ref": "refs/pull/271/head"
+      },
+      {
+        "sha": "033025beb01cc00c593ec568b6b1687df364b808",
+        "ref": "refs/pull/273/head"
+      },
+      {
+        "sha": "a2eb7dd6704232a8b990202266fae6980bb35e51",
+        "ref": "refs/pull/278/head"
+      },
+      {
+        "sha": "f3f6a959b32a83a786eebeefa04a4c20eedfa04a",
+        "ref": "refs/pull/280/head"
+      },
+      {
+        "sha": "2d9b1eefae1c0468edd401d2fdf9e98cede2e725",
+        "ref": "refs/pull/281/head"
+      },
+      {
+        "sha": "f5349f1376dc47f459a8e3dcbbba27a14c3b6084",
+        "ref": "refs/pull/286/head"
+      },
+      {
+        "sha": "cc38ab2dfb721899b29c14cf58b49d486881a78a",
+        "ref": "refs/pull/287/head"
+      },
+      {
+        "sha": "8e14c00a626897b93e5c01f95dd9298ff55e2784",
+        "ref": "refs/pull/288/head"
+      },
+      {
+        "sha": "bbbc897261e01f5bbc33ab082bd4546754cd5bef",
+        "ref": "refs/pull/290/head"
+      },
+      {
+        "sha": "268bd4dd1b09d94ea16d0ae3880976883d9cb788",
+        "ref": "refs/pull/293/head"
+      },
+      {
+        "sha": "b23a1339bb25168c9f18a78438397e3146d9f6c0",
+        "ref": "refs/pull/294/head"
+      },
+      {
+        "sha": "16f6a467bdf1b8bf33211a5d6c175b0acb30c5b7",
+        "ref": "refs/pull/304/head"
+      },
+      {
+        "sha": "e4013f7343f9c127d909546196efcb701a76f2a7",
+        "ref": "refs/pull/307/head"
+      },
+      {
+        "sha": "a6f10a208dbde57772cca33ebd6949f78953db3f",
+        "ref": "refs/pull/329/head"
+      },
+      {
+        "sha": "a1e4a1f5ea03b2f5aee04a56a71d4a7310aaa92e",
+        "ref": "refs/pull/330/head"
+      },
+      {
+        "sha": "79d59df39d55560bcb4a0ab8110e76ec20ae8e1f",
+        "ref": "refs/pull/331/head"
+      },
+      {
+        "sha": "9ff58aaac0705dabd9267a1e1d2cdaa162f83771",
+        "ref": "refs/pull/339/head"
+      },
+      {
+        "sha": "e037c6dbd6d88804889efd44a22753cd57a2130b",
+        "ref": "refs/pull/35/head"
+      },
+      {
+        "sha": "01d4b24ebcbe7f1c2e4f4eda0b82b751c7351cdc",
+        "ref": "refs/pull/350/head"
+      },
+      {
+        "sha": "975047b741aea0894a554706e528493f2152c02f",
+        "ref": "refs/pull/355/head"
+      },
+      {
+        "sha": "dcdea61159c13e39bd815001572916ddf1227339",
+        "ref": "refs/pull/364/head"
+      },
+      {
+        "sha": "dcb7227dbacfb16a9a55234e7e80fa1da8ff1bdc",
+        "ref": "refs/pull/369/head"
+      },
+      {
+        "sha": "0d72ad33e972e9bfabec83ef2c9f90d429b70762",
+        "ref": "refs/pull/373/head"
+      },
+      {
+        "sha": "3dcb990e027abf311b38b640046614553aace9cc",
+        "ref": "refs/pull/376/head"
+      },
+      {
+        "sha": "b2ef32e4f856e1077d023ce5b8f53d9edd0af49d",
+        "ref": "refs/pull/377/head"
+      },
+      {
+        "sha": "7438e56cac331cdd197569edb03c6caf0fefff26",
+        "ref": "refs/pull/396/head"
+      },
+      {
+        "sha": "92cbcbbadab6b7046bfd9ce45a8a8c455534235e",
+        "ref": "refs/pull/404/head"
+      },
+      {
+        "sha": "718599e794f2aca7b1af1641691a60edc6953a3f",
+        "ref": "refs/pull/408/head"
+      },
+      {
+        "sha": "7238125aa9ca98328093ca47129fe5797b4677c7",
+        "ref": "refs/pull/410/head"
+      },
+      {
+        "sha": "8a029ce60cfa064911a023f9c1f7d28977db9a2a",
+        "ref": "refs/pull/411/head"
+      },
+      {
+        "sha": "05191f2d6039a9ebb372dab2f8142f1b481c0cbd",
+        "ref": "refs/pull/427/head"
+      },
+      {
+        "sha": "1a8fcd6a087f4059c26f0faa594d5a1e6fbf87cb",
+        "ref": "refs/pull/43/head"
+      },
+      {
+        "sha": "240f3499f0bce750138bc970f1aad3018d168119",
+        "ref": "refs/pull/430/head"
+      },
+      {
+        "sha": "9335d6a0aa0d0bcbb73f7cc67ec763a4c2434d03",
+        "ref": "refs/pull/431/head"
+      },
+      {
+        "sha": "7dae99cbd00d067740aff985de8db60acce6ae78",
+        "ref": "refs/pull/432/head"
+      },
+      {
+        "sha": "e34a94730d9f4548900430c0f3c88b2e8dab0447",
+        "ref": "refs/pull/44/head"
+      },
+      {
+        "sha": "f0e3ada97caad2edd9d086032e3322b173e165d5",
+        "ref": "refs/pull/440/head"
+      },
+      {
+        "sha": "a65c7a0a398e8cc4b95d4556c7b1bc19bd334430",
+        "ref": "refs/pull/453/head"
+      },
+      {
+        "sha": "8ed20f91c32a354e4223031fec2ea96a982fec32",
+        "ref": "refs/pull/455/head"
+      },
+      {
+        "sha": "300a1e9f305e2cd5129c4d741c30ccfcfda0d656",
+        "ref": "refs/pull/459/head"
+      },
+      {
+        "sha": "053c51b7ecede000e301d8d880b5d5e5f4c4a379",
+        "ref": "refs/pull/460/head"
+      },
+      {
+        "sha": "cba2cd8cd7f3cd85413520c6cff474f768768ed4",
+        "ref": "refs/pull/463/head"
+      },
+      {
+        "sha": "057477e54746145ede914382cfe00c19f633f56b",
+        "ref": "refs/pull/469/head"
+      },
+      {
+        "sha": "46785cd65775b16e4e12b2e8980b9995d0f244c2",
+        "ref": "refs/pull/47/head"
+      },
+      {
+        "sha": "91a4a7ae87f386d26b96ba28d74778d599adb177",
+        "ref": "refs/pull/476/head"
+      },
+      {
+        "sha": "74423454e56e1e3359fb807bd5a0bed58ea858c0",
+        "ref": "refs/pull/477/head"
+      },
+      {
+        "sha": "acf4af2572fd54f08a75eed477ac91be85b505a9",
+        "ref": "refs/pull/48/head"
+      },
+      {
+        "sha": "e766b87ee048c9145f9fe084ce2ff1dc775ed59c",
+        "ref": "refs/pull/488/head"
+      },
+      {
+        "sha": "edc8b2448ebfbd04e427b9cd4207adeb7c682fb5",
+        "ref": "refs/pull/489/head"
+      },
+      {
+        "sha": "c69a2632a536275f0b6ccba743d54ab0b77f25c2",
+        "ref": "refs/pull/490/head"
+      },
+      {
+        "sha": "68e8965da0879a2cb501975447add081be91a6dc",
+        "ref": "refs/pull/492/head"
+      },
+      {
+        "sha": "3e1818020ad8212c93074b64b6d5900f47f192da",
+        "ref": "refs/pull/494/head"
+      },
+      {
+        "sha": "8557a51e78f24983db1427cca9cf4dee9872e434",
+        "ref": "refs/pull/505/head"
+      },
+      {
+        "sha": "b6bf7f88f9e1bf73300f5feffa79eb927f60806c",
+        "ref": "refs/pull/506/head"
+      },
+      {
+        "sha": "205ed588cb9e4b6650d72ac75cc14a2e4bbcd897",
+        "ref": "refs/pull/510/head"
+      },
+      {
+        "sha": "c5685548e28f311273673ced24e1a46e524d0783",
+        "ref": "refs/pull/511/head"
+      },
+      {
+        "sha": "ce163adb36c0a54c58758b0de23fa98569ff3b40",
+        "ref": "refs/pull/516/head"
+      },
+      {
+        "sha": "0476420e4ed13987a3439922b945d5c59a1d957f",
+        "ref": "refs/pull/518/head"
+      },
+      {
+        "sha": "ad6f705b9b62d2e87c60734fffd73f3f97da9ae8",
+        "ref": "refs/pull/52/head"
+      },
+      {
+        "sha": "5014093ef27311ad991b457e3c5203670e8b9a0f",
+        "ref": "refs/pull/520/head"
+      },
+      {
+        "sha": "926cd322cced4d1f2349acaa5e47f8259862063a",
+        "ref": "refs/pull/521/head"
+      },
+      {
+        "sha": "a028a7c45c629c0e49e5340a65b0afb4ce28aa23",
+        "ref": "refs/pull/526/head"
+      },
+      {
+        "sha": "2ce101051db124c3379272f691e9bbff8c8a3b1b",
+        "ref": "refs/pull/528/head"
+      },
+      {
+        "sha": "16910ee7628f5f1e1f55f43e7afca797263f02de",
+        "ref": "refs/pull/529/head"
+      },
+      {
+        "sha": "c0e4876d9b9b7ab1860f7c4f642c239916422f15",
+        "ref": "refs/pull/531/head"
+      },
+      {
+        "sha": "7ccf1d8b3bb4df38ee2b4e43da09e0508a5883f9",
+        "ref": "refs/pull/532/head"
+      },
+      {
+        "sha": "eac895b2f7711a22236c84a15f2ae58aada74dae",
+        "ref": "refs/pull/537/head"
+      },
+      {
+        "sha": "53d892caac8e03bed3e89f6c5c132b4d5e3173de",
+        "ref": "refs/pull/539/head"
+      },
+      {
+        "sha": "abbcffba8c752e21d15535b62a9462591d24e85d",
+        "ref": "refs/pull/54/head"
+      },
+      {
+        "sha": "a5538b581a13e08a48a966ae2e40055613a3e9f4",
+        "ref": "refs/pull/540/head"
+      },
+      {
+        "sha": "eef373e0df8ffe9df2e733b3947b2d327f181fe1",
+        "ref": "refs/pull/542/head"
+      },
+      {
+        "sha": "8bcfa05bd591146212d81c607e37797548c4b621",
+        "ref": "refs/pull/546/head"
+      },
+      {
+        "sha": "a9068c760c605b43810b805d72353e3417fd0162",
+        "ref": "refs/pull/55/head"
+      },
+      {
+        "sha": "5a81e6d71fdc362fe34b77a53431382dc6b2549e",
+        "ref": "refs/pull/550/head"
+      },
+      {
+        "sha": "ecb7d8224d7a52c48e959757fad641239c6bea52",
+        "ref": "refs/pull/551/head"
+      },
+      {
+        "sha": "50bcfe79de7718a514ba7018ab21c8f0e60507ab",
+        "ref": "refs/pull/552/head"
+      },
+      {
+        "sha": "fd0999817b44844111d985e0378a229aff60f4d5",
+        "ref": "refs/pull/554/head"
+      },
+      {
+        "sha": "4e4be9f84c7434244ff7ca96e64b9ecf1a33afca",
+        "ref": "refs/pull/555/head"
+      },
+      {
+        "sha": "4528db99699c9c1bf81b1c234769fcd2e375ee3e",
+        "ref": "refs/pull/556/head"
+      },
+      {
+        "sha": "9e9f35e91f9908815d32c40a238640be5e3fc6a0",
+        "ref": "refs/pull/557/head"
+      },
+      {
+        "sha": "885a1adb6c8d8d6ede6c8ee7d0cbe19280f171a1",
+        "ref": "refs/pull/558/head"
+      },
+      {
+        "sha": "7dbd73dea4ee3817bd0e2b0f28b58ddb9057e307",
+        "ref": "refs/pull/559/head"
+      },
+      {
+        "sha": "c11ac02f5aded669a597c0961366c8465f2754c7",
+        "ref": "refs/pull/56/head"
+      },
+      {
+        "sha": "933e2e366897bf82bcf844b5a53b111ff8acfa0f",
+        "ref": "refs/pull/560/head"
+      },
+      {
+        "sha": "e11b8af047732b9ae6e3bc88f16ed0a4debe19f3",
+        "ref": "refs/pull/561/head"
+      },
+      {
+        "sha": "999c8580b5f2c9781f535ded2aeb8914cb57d922",
+        "ref": "refs/pull/562/head"
+      },
+      {
+        "sha": "4b7b4f09db1c43c563b41293aa4359e35923fdba",
+        "ref": "refs/pull/563/head"
+      },
+      {
+        "sha": "166727927ce45280f21f1d5bd51722ca43515f2a",
+        "ref": "refs/pull/564/head"
+      },
+      {
+        "sha": "68cdfa4384139601bd643685f224f82abcd8888e",
+        "ref": "refs/pull/565/head"
+      },
+      {
+        "sha": "9d004a4c4bd97b3db62270edbe95fe610d13cbef",
+        "ref": "refs/pull/566/head"
+      },
+      {
+        "sha": "547144809cc35d83a70a27332bb802787c11b728",
+        "ref": "refs/pull/567/head"
+      },
+      {
+        "sha": "b12e9ec7a27908e6057617ad2530e11bd8e6ea67",
+        "ref": "refs/pull/568/head"
+      },
+      {
+        "sha": "a715f64f202a464abdc31e07945ce75d9aeb7c0a",
+        "ref": "refs/pull/569/head"
+      },
+      {
+        "sha": "aead0e1966fa101493184947589940ed43b84cfa",
+        "ref": "refs/pull/57/head"
+      },
+      {
+        "sha": "b78f94ba0f2cecd229278067a699148ba6b4a4f3",
+        "ref": "refs/pull/570/head"
+      },
+      {
+        "sha": "916d761d739853bebd402a15bb49b652ce22b97b",
+        "ref": "refs/pull/571/head"
+      },
+      {
+        "sha": "696deebb9938a82ffaa86f6f4385dc2326fb552c",
+        "ref": "refs/pull/572/head"
+      },
+      {
+        "sha": "f3a442ef195a9ac89d8ad870ad569651d08b0cf7",
+        "ref": "refs/pull/573/head"
+      },
+      {
+        "sha": "7c7f841233042fd44d208642c37bc292a1120266",
+        "ref": "refs/pull/574/head"
+      },
+      {
+        "sha": "bcc85d6a3e47545d857b7943f52d764c91f2cf7d",
+        "ref": "refs/pull/59/head"
+      },
+      {
+        "sha": "29e984d9e09e3b27f981e4ccfce1ba56b3d95f1f",
+        "ref": "refs/pull/66/head"
+      },
+      {
+        "sha": "d02d703c44a7c65ff4d7a6018330c5f6ad083188",
+        "ref": "refs/pull/85/head"
+      },
+      {
+        "sha": "75b9dc5f7a04fa0e6ae8b277db50a851ed1af471",
+        "ref": "refs/pull/86/head"
+      }
+    ],
+    "checked_at_utc": "2026-12-02T12:33:26.035703+00:00"
+  },
+  "sources.json": [
+    {
+      "blob": "23e49dd6a81d7a4450c15874282763af3c42aa18",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "5f916f4b3079a783e3832d64ccfeecf8c8c346f7c67a9b85b78bd2866ecb7153"
+    },
+    {
+      "blob": "6ee9fe270b74412e547e20960f5f37329cb117ff",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "7580503b0ed1d676e6820e671f140ec016d536c351b7bc0dac5301d26714ff4e"
+    },
+    {
+      "blob": "3e111fd0df22b3c8f698333d11979aae0eee0abd",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "e1b57a4854616951d8705a4ca7181bdb8b30914486555343aa629721611461a5"
+    },
+    {
+      "blob": "c5fd7771f4e3c0aaf37045721769725d817e10af",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "dd7d0ca506a170b53be4a339d72af5da1339026ddeaf8073f922edb0839a8e19"
+    },
+    {
+      "blob": "5fd44ec066c1bb5f7f5c0cb76247e1267b1e8a17",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "13a17279fa70d470d8d41a6abc334d17b830c55b55d465073d56cf6a657955df"
+    },
+    {
+      "blob": "4ec69f1c483a78b12b0d086be52400c832a91825",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "84fd199812e5ff230870fdf9c46115115a58ae0be62e34b34a81e800d6730076"
+    },
+    {
+      "blob": "56eb59b1c443dd541e65d5499aadef4c131225ab",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "9c73663f4e7c5df576562efaf28dff626b50889a0acdfd64740e9a6b97d1b3e2"
+    },
+    {
+      "blob": "00f2e971cde67cb62713ae5db21a8a0211d3ad58",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "2e633f4bc0ef29b01fc745eea350d33c3206cf18f2575041061216fd2a6a02c1"
+    },
+    {
+      "blob": "ac2b0234761a5d917e60e4ce4c273e9672be8f79",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "7b019e2e4a21ec4d944b8339be81fd252e1b56553d97640b8d07bdac8048b79e"
+    },
+    {
+      "blob": "7a4980ac65cb4df6f83387cba9a257aedb12ade1",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "7f17821bd77b154e5ce6b09dd8b19fb8491db7e149b3e06e978e5f6b93d4ce78"
+    },
+    {
+      "blob": "fe978ff4b975a78ff69046f8d1665c5e8beb0317",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "fc19bc8464478b2aa2405ceff9de68f9439f9bc039a48b2d7ee7f5da5faec19e"
+    },
+    {
+      "blob": "9a5211b58b544f521889f5eb3ac78afb514888dd",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "dee383ff00079bc6ed72c80ce65ffd5da1b578e600eeb4d00ec45f4dde1adfb9"
+    },
+    {
+      "blob": "6debe84e062d214a6172d6748ff7d2b7283da17b",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "ed1927ac7ed110a9920c5949ce3825c3070ae06acb767b384140a35482ba2ca9"
+    },
+    {
+      "blob": "268a4fe4d91f87bb88f9bac41fe204c7306ebb74",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "c77c66529d725e7dfa2aa7c81bf345cb95dfebbef16af8946021c9636a5ed38d"
+    },
+    {
+      "blob": "23d2e24f943b49c7fcf9fb45abeb65928f3199e8",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "047eb41c25f92968e70ea4cdd73e523096b487d7e954654405cacdf3e79346d0"
+    },
+    {
+      "blob": "20a8076b27b95540a65843e9f342b327f2a8baff",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "2a9840d61a6d47c733915fc4119d8729d929d3e27ae85c9e264243554117db97"
+    },
+    {
+      "blob": "91708de3d02f006bfba645102e1b4aa9558dcb89",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "b692c07f077089415e7906717cdfb37ff6d8ad5f9e293b7185a31a3a49772eaf"
+    },
+    {
+      "blob": "f4199bc40163f97a2e4e9458e4bf8beb515bbbbc",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "6fe299e1388b5d87fa0a1f6915a46fefeccf8ca7d817b41db84d73bbbe7c8a61"
+    },
+    {
+      "blob": "da027907c1f30cc0093c9e989b86baf02c1e8694",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "013bf41ef125545eaaf8386a08eb13bb10aeed19012fe43dd4707bdad5816711"
+    },
+    {
+      "blob": "3217276ada7719b0fbf38a16f7c09e2dd16e49a0",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "d4af9bc7b227c5fb65ed8c6b8ce310e60d23413cb80f8a0d7853f53db35cc284"
+    },
+    {
+      "blob": "ff2ce221826caa84ceb57943b415c258fbf414f6",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "de7cb0841de84bdf6d8d57653df8f2d133e784a30dc11f6d8c2b48159e492259"
+    },
+    {
+      "blob": "af81f2271cfc1263e0b1ecfd4afba2cb40dc9ed8",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "020737cc71f8b71254f3e9d77e91512d53713cb36b9488e82f6109c78e21585e"
+    },
+    {
+      "blob": "1b400d79598d4cfd4d095196f4b93eb7b916a61e",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "b5d588a91ce36a703367d0c3ecdc1985c0255aeb2587f9552fcb64e5e9bd6f72"
+    },
+    {
+      "blob": "617ef2d13c6f0cf3770e258e502a83af13ce3c69",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "89117dca3fd35631d197d22aeee3a332b2161117c0c5831433e4c031907cf892"
+    },
+    {
+      "blob": "b7c2dbe1b4d8d1c5d82b1e89b91bc9792f65ce02",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "3ae65c47954f43a82440d51957b10219893fd7fe99bed53ebb786a63028d998e"
+    },
+    {
+      "blob": "be25739e706c7fddb83ad4c912b51257459e0bed",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8db36dee86ac02bb9cdc1821c54098ba692b53e6fd9027bea6a3e79bda9a5e25"
+    },
+    {
+      "blob": "fc5e804b7d0c43a91260f01db40f0fbf24ed8da1",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "31d8d25ecd2c4d069ccd6525f965d5afaa9a120cb966234c64dfb2d25511bbf8"
+    },
+    {
+      "blob": "48a5691e40b23d83ac759eabd38b3b1281e51a77",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "357fa1aec44bb1af65f4b4305e9b80b541f490abf13becb33cb7aefae964cfa0"
+    },
+    {
+      "blob": "3a2a4d85c9d40c8c2b23d129f02875eaa3323906",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "afdff7e5514409aaad46ebf60edb5c9311f7b21cd06109ca60e04c97648756e2"
+    },
+    {
+      "blob": "df94c96d657ed1e14066fed2a8124dfc2ccd9b88",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "c5f8c1c1b64686a79f19d065f27bff149f5fb9cca68d2796d4a000771e34fb08"
+    },
+    {
+      "blob": "9f2a5fbd940cec30dfde523a50514c40580d10a6",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "228e35da1c8172382ddc0f19ae2d8d29e0f26ed49d7e00109a943f0ab728d699"
+    },
+    {
+      "blob": "6cc6b653b16fd1f824b5052fe5a1004a984f60c4",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "5b18692f7da1b82ef0c89fc7de0363a1c693e49fa65e41668d69d5c22facbd6e"
+    },
+    {
+      "blob": "43f1802b99aa1354b7fa88e48d35a46b394d942b",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "a9553fa8e80adbab9272b105de994814590fbf681076bad848770c4449bd918c"
+    },
+    {
+      "blob": "dc778d7752a6baf29f4f995886849f07fe3faebb",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "a404d52e0039de8fd3a5070a64f0f33d15c7bbf3ed9fe2edb7a6c10e7f84bbb1"
+    },
+    {
+      "blob": "4abd3699da8980f12f606878ccb9fa14877504ee",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "3a4c477d035a67b709d29046b2627785b5a7b4c4f1fa38ebbba1798ddacd5b11"
+    },
+    {
+      "blob": "5592359775333c18589fa5604b9305329978ed99",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "5006c7303cbc59bf6341b7fdc0bee7dc42020a5dda2760d20b63a195a7043872"
+    },
+    {
+      "blob": "c1c349a0aa99eacdcec4b234e61f3301b801795a",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "27ee68761a7299fcd4c541d6dfaa78ad96068fdd988028000bc2205a348278c0"
+    },
+    {
+      "blob": "c39af05dc3a284c21415f7ad8f4fde51d1ef8942",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "725f7e713a2c034a59ebad385a4cac976060f730e72190a521f5a9ea2d1d1202"
+    },
+    {
+      "blob": "bb11b4d7a36f6d6c96d7d33a1ea5155f9f7510a0",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "f16855f6fabea835b3b3909854e47debc6666423170757f9db1102f90dc76f16"
+    },
+    {
+      "blob": "54705982370200f3e65c789e2340d7343d1b83ae",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "9e4a8f627fe233dcf640698ff48a0f0e0a68de2e7c1f83730b836daae8c88de3"
+    },
+    {
+      "blob": "a6c59d90fef63e46f6b987b02648186b97fa7073",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "dde1b20d6c1fd246aec8194f67b4a4760e91d68c3f9d154ead58285661b3cc91"
+    },
+    {
+      "blob": "9778d3b2ac43d1a63dd6ca7d93107bd23827eeb7",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "9bfe82a5167d7be4686612f87057fbdedce35a9719f4bf1856d9e096aaa26a28"
+    },
+    {
+      "blob": "e5c96120ef31877b0dc6095a0d7cfd01db4f872f",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "ae863e7600f71eaaf6ee378c898469c1354f6bfef0525accb01d68755c6ab833"
+    },
+    {
+      "blob": "46457d0e9d56d9217f2d91487077a4de7683d85d",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "34c13c9aeec49fd73818909c601180849197ecca39ccbc2b7a5f11de17b7616f"
+    },
+    {
+      "blob": "8c9583bfd93b2f793560505fd927da7bb8e79833",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "145acd0111c1379796cadec231a340b62f0a14b62cc2452e6988d4d91f447b1e"
+    },
+    {
+      "blob": "96cc47ccced1d9ad502dde4679d0308a1715b302",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "97c02390cdbbb57b0eb5a60141f776d77c5b9e5936b9a4333c52b910cb1f4faa"
+    },
+    {
+      "blob": "2207f4b7edc332772fcf64ee596732dbfb4dbe7b",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "4e85d616f4439eb5152f0e26a6bd445c20e9ab04fbf1b23b0e7ad6e61ce4e35f"
+    },
+    {
+      "blob": "d6cb8b5b6aabbc2edc4374c80617b68e99302891",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "0d49f4d702862df4289abe1d9a4f984f108fb8deacf25312d18e025e1a5134f9"
+    },
+    {
+      "blob": "6a5948965bc5f5a6788a95277cb0be6525d85b8b",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "a704d23bd466ff184d31b387aaf5c79568ea5c9261256ecd82e4c234f301bb47"
+    },
+    {
+      "blob": "720972d5beed20752c21fe4ea0bcf2884c406c95",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "2b33d2e046c1f3422ca40a987d197085811add25854f321fcfa40285a64aaa1b"
+    },
+    {
+      "blob": "43c1157215e9bafdc64e9f6c7512f7429fcf87c6",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "b18f1d36943bc99d6357f2fae7f8ae1d8132dbf8564eea066eab0943819eefcd"
+    },
+    {
+      "blob": "944e96bf51e426b695c137a1514bdf2ae7e40902",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "d982c1cf6aac712577de7c1156f3e3e91addf14bc6e27a403ebe75cb65b757e5"
+    },
+    {
+      "blob": "761acd2b39eade3b13eff3518eab8582f9ba50b9",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "459e25dde37875dae3b3c7136376aef32fb91aea771dd3de4ff0353c607c33e3"
+    },
+    {
+      "blob": "7577acbd65a01f444a34622b0bbf71326b558054",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "292bd157f1448f3e20eb6995de9f18fe10bf81fd8d5dfc6feadc4aed0264fe1d"
+    },
+    {
+      "blob": "64b19d8af5099bcaedd0ff24f1e557f311a352a9",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "c0babe26ec8e1aa763867e8c1dee98df42c3a1de6791cf0d0901e91557fd5f65"
+    },
+    {
+      "blob": "2a07668925dc0168468fe2175b5c23fb71658898",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "0f10fa4656d1c5a8e0cc0f525d07375a167c8cac55579721d2faa93d3dcd892c"
+    },
+    {
+      "blob": "161dfd3f63e82e98fcfcdcb104d4eb6a536aec1f",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e9f851500dcadcd6270bbaf2c84c4e409501037272f2719e068bac43a82b1414"
+    },
+    {
+      "blob": "3016347758bcb035d62ec5b61915d3d2b5cac25a",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "e56ac286bd7a9a5524236e67728a9b417e06799585cb492e019b1dbda0e479ff"
+    },
+    {
+      "blob": "4d07b75e0d0daac5939dbc515a2a50339cf7c729",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "60cd43eb9790615ba98643c3bc88b8a6fb5291a1ca23f438417b198d6fa4cc1f"
+    },
+    {
+      "blob": "8618346bff57d145705d384576cb8dfd451f2ae5",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "da605d4112d7163e27eb9351c381632cb1dbd59c75277a8054897a5dee8aba5e"
+    },
+    {
+      "blob": "a43a047d4ebc275210c1cbfec57826c9d2091d33",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "c6eb68948e2cf28df0e69fde0a528160de2cecfee2cf1bbdbb86e9c45ff864f5"
+    },
+    {
+      "blob": "3b64db2c87e0705ee5ff500640ac3844827c972b",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e802d43d82493a1545748bbc85005d0065f8bd1c09ef81ba612e59cc80947b68"
+    },
+    {
+      "blob": "e097a03a1e572e24ebb00521cf420b86f69150a7",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "74020964c29c96d394680969aee8f5ea77c378ceba1c5bceafeeb2a3c0f5b810"
+    },
+    {
+      "blob": "731741a348053243af550b76677a94b97570e4e6",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "7cd770864034954618e167d29d9d9f4bbc612688c4a9d2f6f05bce6dad4240d7"
+    },
+    {
+      "blob": "c2ffe4d65eaeedff98f7f5238676ed49fa8df547",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "cfbcc1a39864c38c5a805e6ff76979aa72608d10992693343c4f2569bffc8369"
+    },
+    {
+      "blob": "d4176e54bbddfd62fe2441d875a64f47b0d2f921",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "7ec6ef796d4aa413a0e1ee9572d964543f9422f9b4bffa4bf007af88de1b4f4f"
+    },
+    {
+      "blob": "b870761c14e5e7dfd688a3b5702599346d920b07",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "290ba2be7edc1274a0f0ff25fc23794572330c3d9eedf75efc786063bd2aff35"
+    },
+    {
+      "blob": "dacd040b2da9962526927dc8f2f0eb94180b7376",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "caa73598e95a1efa6f74b561860dd2e59bf1c40c97da919a71182bcdbb374459"
+    },
+    {
+      "blob": "a57045da676e05dd065b6e2ad884f870f259c504",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "a119e95d155591ab11623743992c7a2f5e5c0c8c69223738b44c823cbef20ac5"
+    },
+    {
+      "blob": "8328ef08c9ed27008e2104861b52a54c61b93098",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "df579427d9c8cc8890a80a67291e7876948f959dd0509dfb74b85173406de9d2"
+    },
+    {
+      "blob": "fd980d0cba4276232af5ee3f35625028edcf863a",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "ef1a42073c5738ded9089bf4ad0b51c7d297b93262891fe9bf3617d38dd62b9f"
+    },
+    {
+      "blob": "8fe1154e3b8d8aacea59a301b0bf4bda4235b5fd",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "abfe6b6b78cae50ba76254778ea653a29c2d982c1224fab1446ae189fd5f34e7"
+    },
+    {
+      "blob": "aa8f49e690f582fc03ceed25a02e5d72354daec6",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "f91e6c8175cdb394fb88678d24257a3eb77e5c2360a25a7799895ff4d7a44a61"
+    },
+    {
+      "blob": "44f7d886168948982d99d399f4780446a677f0ec",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "15a7665aa908a75385b3a37b7b0139e24730f73896358dd1a8801b18f80857c1"
+    },
+    {
+      "blob": "9db5c52f9d584298fcd249855cca904a617adad4",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "3a0b1bf550ad24a735d69f16270fc5107feed5eb92d1aee8322a9064026cc1bb"
+    },
+    {
+      "blob": "6dbd56c2054aa17e7a8226ac2fa5c7393ba03229",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "546859d97ef28604b18422bab2f62360bfd3b59f23b6a61625dd8a7f2b2acf05"
+    },
+    {
+      "blob": "4695ec5f5da2f019b3575bc53dcd790a965670f4",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "e76372d3251b59ef9e9cd17493c71ff3866faafe567fab12901983a10c01a146"
+    },
+    {
+      "blob": "435307b7d4e4f1c05e13d7595bb8b8472f0114da",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f77394f3579c0dd282489aa97a7c0ce3e0347eb2571ae5bc1ab82155160929c0"
+    },
+    {
+      "blob": "4b7f10abc0f056f1af3bb16e738e6eb0563a45d9",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "807cacb0e378a71802a43a683e05c557d7d4e934f3a23cbfa3598fe27e03af9e"
+    },
+    {
+      "blob": "2b7b49c994fc2face82433532c82b890de19a6fd",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "37281356d9d11d352e5d1ba433307e7552c30e64b4f406cfcc6982d40f38054a"
+    },
+    {
+      "blob": "c0a3abaa11f5fe22eb50d6fcd46377a6093a3f74",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "7c2741e2b230c5defc171c995509024862b85f4e6b15989f2bb543102c32376f"
+    },
+    {
+      "blob": "b42aac2c4088900b83ae44b6ca7a02688c17df8f",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "5b2dcf13aa8bd9667006f3a427da256b04fe1dff49211eb2c3e1295d617a3d5d"
+    },
+    {
+      "blob": "d299706c5e07c769a6012391a8ef49bdda384d62",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "1adb4f1dcddb2e9df0d916ace22c38e651e987b4d7ed7d472853e2ac9012b3ab"
+    },
+    {
+      "blob": "f691e7964ec4ea2de8acfc0da988b9883759d9a9",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "dfcbd1eaef255ddaa9e45f99d88ea9fe85d3138384594a053b49d5991fbe71a8"
+    },
+    {
+      "blob": "fd1365113a55395542e1c3f6c56d53b77eaff9a1",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "2ec5aa4b83cf0bc697e0ece47e10eaf79dcb8db734299d830d75a18cf802c8db"
+    },
+    {
+      "blob": "91b6026a4cb7ff7b001c4487ebcec89120b95e65",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "75bc57617654e6fa88e1174b9769ea10dcadb95649da87123273764184299d9e"
+    },
+    {
+      "blob": "441bcf17b66e8d88d7d9207638557e760c9bd9b9",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "9b7c31a47301f4c46e91fcaaece8ea7b43b8c4bc5f7c33339dffd4c26f88e5c5"
+    },
+    {
+      "blob": "0f7b1ae0a447feb2f2beac6ed831c1865c5a922c",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "691ccfb2e3f4dadd23d500cce70bb6820800cc8a21c9a1ccadf0e68d0a3a9308"
+    },
+    {
+      "blob": "a432398b997799e3896d99f9f8c6c917c43ab2ed",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "ec6227d7610f8d16b1ed63c186fca6ac7cc2e56e18a248eed45487fb9e3d8b34"
+    },
+    {
+      "blob": "83d8ffbe5c6e2939b987a80db87cd13b00675823",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "2e10e3964f5c0088bb6df9e0e5a78451bdedff660bebbd53dadd0b3cc90c0b9a"
+    },
+    {
+      "blob": "8db322d2ed45182acf78dfdd6524a567474adcb3",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "edc63ccc2eb290b63d394ea11ccbc7ddef3fd8e3ab33b09aad6e8f8b82bf8b38"
+    },
+    {
+      "blob": "06d3128a952f1032b02a9090bbb699ae02b4dacf",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "43d90b504c7b9130460928bf320a255cffbdc5d880d775b78e844d57d2dffe0d"
+    },
+    {
+      "blob": "710025c721b433481f9d43782ee1322afe0bdcc9",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "b12fae2154d79da8c5e364857a7d4e543df96caf211ed16dfc72c2d52ec9ff90"
+    },
+    {
+      "blob": "23b8af8058a77af6015a93dc79aab612ddb36087",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "81c8d94958317073807e6924394b5254be18ce9b09e820fe5c0c8e6610e05754"
+    },
+    {
+      "blob": "7e8df637884e1e20a6a55237556f503bac62e012",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8b612ebd0cdb35be83f00ff93a70cc8aaf730ff014e17e4fcd1f9f00e4aac27a"
+    },
+    {
+      "blob": "22ff6fd56006fdeec5856eb4996e8323c76b11e0",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "714c0492b7afefd1ec60dbb72bd6e7b7534857806cde17b8fc050965533f36f1"
+    },
+    {
+      "blob": "2c59c6f76b0e3357411d771ab7c384edc0396f09",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "3e3e0d1938720acb0a4f06e67b0b29b2b32322e9b072caa39d1e01ad535bfde7"
+    },
+    {
+      "blob": "850109e4d39a7a7604bfc736c90c927be1a61bad",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e4264edf52c7f5db6fd7f1753d62069c3d4a721dfb2681f94130fc6a6ed1dc78"
+    },
+    {
+      "blob": "5d5c0ad7680cf58495bfbd28add7ac8d27e39855",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "965958a6ba97aa7c7430fa4482ec048c7fe4cd1c1696520d72fd4f6ca7f6f84f"
+    },
+    {
+      "blob": "cd2fd98265b2de052ca4c64f358f51998fa9bdb6",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "b270a7478f54b6d7bd9cc1c460c494f05c8a3fc610d1fc2b1efaab7b641fea64"
+    },
+    {
+      "blob": "94a69653b5a8fd5fab07b13752f317cbaec1847b",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "4858c148d359bea89d92f7e297b756d31043308dcbf05ea5f51bdfcfbcc9d033"
+    },
+    {
+      "blob": "035b5b6ff58be0f385d1bbbbe58322be2a0956f9",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "bc234de95f0556e3ab29e26bc2e18df058ed42f31ef2b2329cf7feacf4067c41"
+    },
+    {
+      "blob": "77a739437311f11cf500c1ee5e5079307a59afb1",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "6ea93c5273fc5ae9b9175465575c8bcda86629608188ade8ec88af1169a45b79"
+    },
+    {
+      "blob": "716432a5d915e74133e5ca96fbb76b00afb96282",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "da17b0cf1a94ae31825466966f6ac198fc2e11bde4e1a8562133b64836ffaec7"
+    },
+    {
+      "blob": "80174e9b3dbbe8a3295fe7442579a049939b5bf8",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "bc9e12ad57a9203df966ec8feecb22704a4127ee8f4368e0056929b9e7478f07"
+    },
+    {
+      "blob": "fe49e8f9fa47df4e5e3bb3950fdbfa53ab5cc5a9",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "ed3fcc24fb99ce130be273551d32c184355f9f758cd15f95a4fd8d52e4e5b262"
+    },
+    {
+      "blob": "68d646c1edc02aa2622173034f31887a4da57ad9",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "b0a328ca486cd57c183270bf1520bea31ce8cb01ab1f190314e3d6349b6c037f"
+    },
+    {
+      "blob": "ca9992ade6372be6239ee9d46853410b1f82f8af",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "ac0757e8ef01196d9d475566301e0707e4a5156371b4ff7839f587d21988c7a6"
+    },
+    {
+      "blob": "85fa889bd0fe8845c1bf1638cf868bdeb3462a0e",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "821bffeaf53669961845a09b354dbf2e14ee366f5dc880ae9c711a29c7e657e2"
+    },
+    {
+      "blob": "453fa26cf786c14f6f9d0e705bbdda35ba39b642",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "53c6568d8637f8834e0195070396b58d516c412d37cd92975a50874fb0a04958"
+    },
+    {
+      "blob": "15308b87f081438a771717bafb94fe4b105dc974",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "c8cf32b959e414619a6aec4b5a4bbbc10de550a8710d607b0e904ba5b01bc38c"
+    },
+    {
+      "blob": "9dba91925bf5d853e8ea463ec28429840e6bb713",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "28cda123586ecadf53db89e07c93420fefe293572cdd4f820733d73c6b696703"
+    },
+    {
+      "blob": "3a46cd01ac1639c2aaed3729df4ebd4163aad48f",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "c9151728e9797f745b778a176f2db817f43528c77dcd939b9888cf993091a9f0"
+    },
+    {
+      "blob": "4cb5130433a1bb461f18be302e9c15b71799ecf7",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "04cb8ef9469195f3a2ad30bd86ae82f11cc1b844ea9cd278293328471e4348c7"
+    },
+    {
+      "blob": "775af2c1ef5ed0af978153ead0a1960fbfda285f",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "84db191375af3bf1b593cf86af749d293fe73d2bc06c27ca00e8e8052efb0859"
+    },
+    {
+      "blob": "0edcef9a0f7a5cebeca0ab9a1c03b4f6d5e5f3ea",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "550035aa8d64f9f5e6f8ff5345dae1b4e7b57e646d4b12d74dbac9d7a662050b"
+    },
+    {
+      "blob": "8a73974a6364e27eccfb7cef4a2664cf3cc8c2b7",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "5eeec6ae040dd04dacebf9da55c8130f3c79b8f18b9263d3d38d35880b820f1c"
+    },
+    {
+      "blob": "1333ce36dbc4435e92c57b9d38c58387353ddfcd",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "4484dea81488fe0c218eb8196f766706150b517603320ae2cecdce34a112603f"
+    },
+    {
+      "blob": "999b01ca040028d67da168ef3905ee80111789e8",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "c4feb3351f16a4962c297d199401872fa0016ccb67615c16d92aa7875439f511"
+    },
+    {
+      "blob": "e63c598c59040ccd874385281aadad8fffacc26c",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "8fcedd3d556eb1b437f165a07c7afee4c51b07f45f69bebd4fe3c67c412513ae"
+    },
+    {
+      "blob": "0beec17df206608b6b526833310f584ea77c72d7",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "bf6b2e0398e43e536a4e49b549e5dcc2e02d5223b0d1059da998e653766fa71b"
+    },
+    {
+      "blob": "ff75b2bdea83f8dcf6b733d48b293fb8e21fd9c8",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "a9cab414f76b5c85fe3c4c335982d0e86f355ac9fc8c6e3ff9dcdddab4c68844"
+    },
+    {
+      "blob": "349c9a1621859d5a23f1593df139286aefdb02eb",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "69db39e3ccbcb609980d8cce91a29028a0f35a7526eddbfad14d303f0e0dcf29"
+    },
+    {
+      "blob": "b46365afef511d670957cbcdb144e399bd3f2f31",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "b06e68e2f1a38992c6088229e9c36c12164d62bd50c7a82b8db51f59dda4133b"
+    },
+    {
+      "blob": "a2bafe951e269680ea1aaa9deb06b42fa08a11f8",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "94e976476f7e44c8c3c8643797af60c49c8c032e56bb9bb80bceba64682796d2"
+    },
+    {
+      "blob": "d8b6b0d50453866446aeeb92c81ff6c2f950d59f",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "019549db2035df4457a2bb2a3ab9199f92371b41a3e3f48c340ef66e49c1e426"
+    },
+    {
+      "blob": "2c42bffaf6deebf26869ac6a71725f2245e418e9",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "1686f2abcd1ce003593b68e084ac507c951327b48d37da53d9d6ea4bcb391913"
+    },
+    {
+      "blob": "f2b1bacc3290f22778b312726c99c00c7a4b5e7c",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "798b36931d0622d3c2947d7fd4793fa84fc5fda20154f4b2d391441220f8482d"
+    },
+    {
+      "blob": "edbfe2d81c3fc26aa1824105defaab4bee410fe3",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "32f42489194264ae07017cdd5197bea19ba386c264d40d72f9d67d51a0f4985b"
+    },
+    {
+      "blob": "2003922bee3f124608e54b2cdb58e56db5c21197",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "273e7b50662aaf07ae66a403f79472e9c9bb9d0a0ea5831135631afbf65320ff"
+    },
+    {
+      "blob": "18fe03efbf75fe87c34d2c9c16b031a6188e18e8",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "2d9e5f810d1dfa30b764c36076fed03ccc6607639b617577d81b4a09bd8e8d61"
+    },
+    {
+      "blob": "ce7672d47ac87d73c5c92edd6c4a7fa90b16c650",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "8fbc35d9b09abbb04b5657634d61b7eac1d5a3dda112e371635e23a7f8fdfd49"
+    },
+    {
+      "blob": "fe3255865e3946526bd9a64a754b46a85c374a86",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "c3a8c8d38f8a5744b2f64f3465950a8c75715a37132314e47a3ed65062fad9da"
+    },
+    {
+      "blob": "2ca1cc1ae9d0fcb4aff62c9fcd85030637258d19",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "4399cb469c0ebfc6cc0d726f4c35e790e0ebf6b6b0cb23b0875ae91f5272759e"
+    },
+    {
+      "blob": "c6172382eb3909454f3619df33838c50dda0b3d7",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "d27252b50f09327f2e8f13b07dd5ef4dc88a3625437eeeb7a901b8aa8e25afc6"
+    },
+    {
+      "blob": "5e90ca9ca13d9b77530007ce74233d4bfc925c2d",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "6e6c75764da69d578014157f0111b80de7a2fd35d9081c3757e7a87fb11533ac"
+    },
+    {
+      "blob": "e9f867fc7b15af944d160b0fa3d36f9a173612db",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "67386759c0e3381a6567ccbba39dfef00f00c87cd9af2c41ac166befa720dd4b"
+    },
+    {
+      "blob": "538213bb1b62fd518ff7e102409d9d1e64ee9357",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "7b536dc24b9c41b7f4f15f52ff2ed706704dfdba7bdccae90958af7f85348bce"
+    },
+    {
+      "blob": "6079c447661a8eff0a4a4e71edc3b5c703182c74",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "8765d0ee278e314eb46ff4d1f9234c2f993c452482f52fac73fc279366f01d7c"
+    },
+    {
+      "blob": "4b6a9411c430d56149ae4a13c20f31a1d6cff607",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "02659da05d9197509f2c66df6ef9e0d2bba9abbe891bceac4f7aa5072e9f41eb"
+    },
+    {
+      "blob": "4228876db93be66664beedf827715bf244a35719",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "0fe600305c01168a7bcd66157db44d799729418d944552f0d3b764a50be02beb",
+      "syntax_error": "unexpected indent (<unknown>, line 183)"
+    },
+    {
+      "blob": "8abecc315824629ceaebd93bfe0f744d854fbaf5",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "df779c93cff31ac51bca2d36b170e6a1db10d4f49aca4f6619c2f44544f307e9"
+    },
+    {
+      "blob": "0a49c0ff56ad32220807b2fedd178230e74d91c1",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "b277f658769fe334c0d1a77d9216a90203da3b94c7fa23b9f0aa94c298f15e1d"
+    },
+    {
+      "blob": "b1cfcb5cc212ff47cde22d74b1313154e162b538",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "315c8b338861316778bebe98dd09ab420203851d2012308f0da648d0284b80b8"
+    },
+    {
+      "blob": "9bda69a4f553c16c3db610744dc9bccf0ac395a1",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "f07fe8fe2ddb8f7ef29cb81523aaf803268a0478cbee6aa837ed3b2615791a1c"
+    },
+    {
+      "blob": "4b26e5991d25836a3ff8e7238ae93458840f252e",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "37368a1dac197a9a86c04760b3a1609d03d91dc3c0d95753cfe3d5a0e4cb70e0"
+    },
+    {
+      "blob": "b1bd8f35540157910841070e3d190b063cd8292c",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "4452182847e4b0b678054cc098f995c61b0aed5366835cc3c16e7b48e48effb8"
+    },
+    {
+      "blob": "65e24a0be82510a75b44960ef911f334eb0dfc11",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "efb1a5de9910130e8c242c9f735c3d73a8b68d3c94b6599f413afc811531a637"
+    },
+    {
+      "blob": "dcb830c6e5b76df87ee057b3f540e4b31c8fb6fc",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "640e3143ffab197e76dcbd5edcc8c759c0cae65b806c45f0286151b7d91a7843"
+    },
+    {
+      "blob": "5782663e776f76191469c8bf2948ad230ba1ed89",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "617053cf54306bec0819dd290484ec637cc6ec4c8a126eb14f6ff8cab177e85b"
+    },
+    {
+      "blob": "8f22d15193d3e9fdd56d82121fc5bcf6dfa995e0",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f26a94d49a7857dfd0aa8ddf90efd07ec879fe31a107797b3498af0965d05129"
+    },
+    {
+      "blob": "ff656ccf5f50783c6f7924558f1f52e5e37b24ba",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "a0bdea21c10e255bfbfcde3bbf1090b6a0f446072682a5bc60e1ea40d5844179"
+    },
+    {
+      "blob": "c009536757098b9fe454235b0f445724075d9738",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "40acfb7fbf1af0573e665d91176e3c28a886966a80f94505cbd80e54d0f7836f"
+    },
+    {
+      "blob": "ca9cf6e80dd557123eff75baa153f561e4bb6ee9",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "5a68ce1e3dee638430cfae673b3cd4a5cd2d029cd6573f3e357522a996de1798"
+    },
+    {
+      "blob": "043b58845bbdc15a1ccc6fbb5a1c45d477507263",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "9c875736264d2acd7f3a918f4882a9d5b2cb52e068c17160f2fb9326b93b8daa"
+    },
+    {
+      "blob": "02c248e71d48249d48812a7067188372ff7bd113",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "62e95235efdab5e23191e090838374f05b9dbd1e768ec18ff952048ca67ff406"
+    },
+    {
+      "blob": "43b3e5a24796d366a8091872dbd9239f68450ac5",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "b4edb49bf7e41a8f838d2bb74773b18fab4c8bc69398b56286f75d1a037f958e"
+    },
+    {
+      "blob": "ebc418db3fe89ba9ec233d7754b298174002e798",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "28f520aa5d12a6de3e70bd44b970ad0e7efbeb7cf343918686a81668007dde83"
+    },
+    {
+      "blob": "93bad4f5fc446199f682284de16f0ba9ceb2c59b",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "4fa3c02de5481f78f61f629c7cb6c53aac7721fe68ab7fb731a5d1bf34c9050f"
+    },
+    {
+      "blob": "05fc05455780e3735682d1a0f64b9ae939d67d51",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "aae416451e0f8a13a7186b932ab06bb7833ccf46bab8031f1613f634e82bb323"
+    },
+    {
+      "blob": "14623346c4bdae768ecd6af640d532e5d4f950d6",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "5921552b7a1cda89bb605680d451aeac9f577d386f942364caa052b04b90f5bd"
+    },
+    {
+      "blob": "f8344e08bdaca3110d05e8f3acf63f1ffc537f70",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "cc5101fc0021b8b3d8673ebfb00af13e3e015bc959a0eb9b3df7525397165412"
+    },
+    {
+      "blob": "6c3aae8bcaf15e0d5e9300f94cb52cbfd959772b",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "de79ea8e67d55f17c261e0f3ee51ad625861d29fa8dd1eb15f356f9107daf66d"
+    },
+    {
+      "blob": "8ea3fdd8e33014f569010bcebcd3e199bb1b21eb",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "36a4cbae64522397dfe460e895390bd572608b202932bcd2f583c6fcc9cbc5fa"
+    },
+    {
+      "blob": "5e8568df6da18828ebd251d2738568cac9c9ff36",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "ef7ce662bb0bec9e8caa6d9d361e39606b1405506c1691745136f2c064442096"
+    },
+    {
+      "blob": "dc8c4392152f1e244be4256911c839c4a0e911e3",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "87e5b405bd68e5286399212983164ce7c9bda2eb93be0a9f93dfbe7e86e4a11f"
+    },
+    {
+      "blob": "4987d640581a6d78c2274886ff64d6c86b63334d",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "523862ec7b41071a5c1504f68c3b18f5bf0af482dd6252d8bf2438fabeb503e4"
+    },
+    {
+      "blob": "ed11c22a51edb17a7f130fc61cd1b4ec77de2528",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "015ba7c0b42f0b2bbe508212491ce318fa44b690608fcc801b9d3a5456d7058d"
+    },
+    {
+      "blob": "639263706c112cdb9895234f7c3a0e8ecaf82671",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "fd43b077de9f3796c772f0bfc12829dbfd3afcc7938b425117e0d13bff9a2f76"
+    },
+    {
+      "blob": "bbe0383ba97ee977b698c82eed74e04d523199ab",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "54407fc462253e913552d0aec5ddd423e3d074d336fa8da59fc88e81758f59c4"
+    },
+    {
+      "blob": "bfcceb4c372a155156b32e74f6f9f7ad054454c9",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e4c94533e363e64448d93451b61cf5c7d7a5113e9b01bf24008780f133f42b41"
+    },
+    {
+      "blob": "ba1021782895e9fe88ae19e7bbcdb015eb751c71",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8ff356aebbef1990a01bf5a28096631c0a1e94eb3d378515c77e8544def6b45d"
+    },
+    {
+      "blob": "97f8b942832a5d3d3269f069f06dd970281b4b6c",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "02124547ab864e11a14f35ec7cb8d027b914d140cfcbc604d144aeb3e7df397e"
+    },
+    {
+      "blob": "8d6146262323b7092dbdd67073d7526102533305",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "14234a9bfe3b2f5b20607a6e2697bbc51fd962941bd26b784df12350fcce4e06"
+    },
+    {
+      "blob": "890674584877afda732040925b8e7ef50bab15a8",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "569a559b75f69e7c41d3bc13768b6407a5304af16d9b2fe5330eec17de6808c1"
+    },
+    {
+      "blob": "1343ca1dad71f67883fe1baa45ed3f9cbba0dd16",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "0e0a792d74e2a1c938e3e2ef8cbbe61c819463da61f2910c329b89c7467ed6fe"
+    },
+    {
+      "blob": "650ac270c0feed7fc1a96e1c157e3535d5a9ca8a",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "2621aa19b9effb651effaf1bae1ed1d8f7f3f2fcf2a8ccc8f7fa0209efd60110"
+    },
+    {
+      "blob": "118e3a1ec2efa66d59a31d10b254193c2814ae50",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "6d0a07d379e83ff746d2696923e2884e0e48593f1773ae77f5980c82abed8847"
+    },
+    {
+      "blob": "f8fd720ea39b74713e565ed7c933aacb0c13b35f",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "b9270026b1fe13dfe357c2c5fb4ba825593a84e4801c227126536ecf4e52c8a4"
+    },
+    {
+      "blob": "911345f49cace7d2a40147ceda6b8becdf3b7014",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "82b95f704a27280fadd2221165bd2adecaa8d0b9c8b2b176970aaf6fa37f46f2"
+    },
+    {
+      "blob": "bcd0f4f9b00de1c68a7847c51fc122af074d8c92",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "2995660d4763696ca004fb2960f90afb4fc53b2f066f6cf58d269aca79c4687b"
+    },
+    {
+      "blob": "db52b7574421a8c237c74f389a24000f571980ac",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "4b1d6560662cff49ca03be16f5f130c6db593c9b2f0083f3734b262ec3b44f25"
+    },
+    {
+      "blob": "f66e7ab8fcf9a038092694776ae55ce988ed9252",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "bddd4c80f93c7574bf0a2a5642f6813f48cd9cdc65eda777c29c0b3388983ae8"
+    },
+    {
+      "blob": "a0fb07eb061b7d92075af1ee22b6c27d9f112484",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "336bbf407ef581bca1a1a9ce82af74a2da0946581d4d0318811f96ff6f61fab7"
+    },
+    {
+      "blob": "dc7b2f423e9cc815beef1b985ba8aefa0b3d08a6",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8547eeb0aee06f0ab9a75823da160f0800c6a5db632ef4f110ff580bc454bcf0"
+    },
+    {
+      "blob": "61cb1faeacb1ca35aced5762dc5ab9cf0550280b",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "ae87fe0f658bfcbd321adfd1841ae73e4d4d591a7f3284d37b16ccd2741dcd36"
+    },
+    {
+      "blob": "213aa3b30581b3c295bcecc649fdb00429efa32e",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "8eb56885f3e80be4c95fa068c7708e923091a8c774d8122fcb043091ba8f5da4"
+    },
+    {
+      "blob": "8157f00b149af23ea2aa781b873656b58b17f0a4",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "27230ad6e8431b25070920a5061c4120a05b67dc0415f271206364948294b27e"
+    },
+    {
+      "blob": "3fe5e54738cd7a5843f67f649ed9098be53f9c3b",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "6fd772703d868843a9a6b5f77bb54251302ada8e0ced8524736e2042c4bf4495"
+    },
+    {
+      "blob": "10d298a3255ad80006007d69cc367f3d9eb78a92",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "6424d977ed3e9252c36fe902de486f26869e0ea52ff53155f0ffe3833cc3e832"
+    },
+    {
+      "blob": "637cc99439f262cf8fa5c0906d74fb733686768f",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "a63d58c914d19fe9b1b1a6913395bb70fd639cc665b548a40c45130d9e1cc176"
+    },
+    {
+      "blob": "e4069f9faed7fa378adbed61333efbb1cf57ade2",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "bb0c29ea55cd92d77d49be140913e829599e0a1644c39f48ab733dcde1551160"
+    },
+    {
+      "blob": "718518fc97ff344c8726557819ec2513e7e6129b",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "148a687cacc09cfcfbac1cf8decfde23623fb86501176eb9aea0c81d09674fe3"
+    },
+    {
+      "blob": "104a493826e6eba0a3a2ac5d06488eecb1669901",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "90701a7dc07f40e45716d7d9734de7e7fbc9a70bc41f22d745c79bf489026a8d"
+    },
+    {
+      "blob": "72a512e99fcc830afaa5a5fb605c1d4dd97b5074",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "64ee96cfc16573689fdf40d62ad1a7e5153e96709781bf2f583b0196d8c55240"
+    },
+    {
+      "blob": "d81670bc60ec1d33648679c8f64eee241a57c265",
+      "paths": [
+        "argostranslate/tokenizer.py"
+      ],
+      "sha256": "96993ce90a5c12f466d6fa77ccc1c9f99e5983ca0f31374cd74f8283657c05c6"
+    },
+    {
+      "blob": "93704b88e90808fb26468c22420863fa2eb851ad",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "85d8820dbdb5a0442d97b50ca4b0104215e72bc2e8e88a520b2eaa409d409b29"
+    },
+    {
+      "blob": "50a7d173776183360ecc240bf8f844b633ee6981",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "dcf6cd5efb6b9f269ad78d60b99bcce740f0ef65a437f04f0a8a305ccfdfe146"
+    },
+    {
+      "blob": "5ea6a8e7894ac62ae459708701cad3236ce3aaad",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "5daeef2284886e911ea24f540ef0617874651e6aeb82f4805025437bcd699093"
+    },
+    {
+      "blob": "66996f53b9669d2ac89cb9b51deead4fb2a6861c",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "088d54e4c725af1b28a807ac9997b034eab4840fe1b41b94d1b126a62807b717"
+    },
+    {
+      "blob": "4575879f3553a18f0320e91fe8f590bc78849842",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "0607398526371afd9fcc6d75bf4cf97368296c23797a7b29ab24c8cbc08be463"
+    },
+    {
+      "blob": "dd2dbdfb7ccd74889985498fcfd22ddc64f10aa5",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "ad5efcfad2a9422caf71ae6a8aacd3b45eb40d7de229df5c83c93792dd562dc4"
+    },
+    {
+      "blob": "995df4a7f1ce5dac241c937331611a285d336654",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "6d8e3206342eef53a4d6a8170c47cfce41976f55e16426f8ca5a843746a80e1d"
+    },
+    {
+      "blob": "dabe209ee4e96dcf170bb033d55f8a8e704094c6",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "e63612b7cf3ed49d4261eff2c5c089c250e12a140ac53fdfc2f287cdf31b48f9"
+    },
+    {
+      "blob": "2292eb8dab4fac901549301c5ee58190e442d159",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f1872f26c3884398037c6b95d9a2f8c9aa43c731cbe738a988ad14267040bf46"
+    },
+    {
+      "blob": "e1da0ab8ba4eaa2ae6c407897073bc21fd555939",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "fae5845a50467b6a002590e791b79850c2a858cf2c1c1d691c46df46fdd8857a",
+      "syntax_error": "invalid syntax (<unknown>, line 227)"
+    },
+    {
+      "blob": "1920c36d18533bcd2f0a7efdd21a8d3275d777fb",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "61f2c4a263bd35bbd61d4b7912daa189de9937cd50ada40a8d604867032d5197"
+    },
+    {
+      "blob": "3dac6b65ec13359f6d2955a761d45872ac0ad818",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "a02a24ebcea488c3dc9c21ee4060e78af1712902b27e7d420d65b341ef55ecaa"
+    },
+    {
+      "blob": "62493fa6309dbe3cc799d5ecf7c5b38f8f4c2278",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "3ef7b62ca2ae46df6879226a09ad4414aa1752f2b0226b5b74260630289672c6"
+    },
+    {
+      "blob": "4e3c628b7fc635124d87779895ab278913522de9",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "5fb062108b02487478baaa7f45e1e53f3c7fea79d5ccd63599a8abe9a16c9880"
+    },
+    {
+      "blob": "38187b0b239c2179ff3d7522123a735705058c40",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "d9347b02d1c3360f047ec4ac6c147c2d39f257e7392cc5bff838551122751e00"
+    },
+    {
+      "blob": "776f532cb8f806b55a86d1405d1ce8900b192bcc",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "a387eaf1e7f8724674527ac5763b30bdae151c3ef5e708009cc65d3a1059c378"
+    },
+    {
+      "blob": "b82e8faccbbd4df2d12785b1e5aa8ba33b628287",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "1b1023575baa54ca478d1234d9db516835e2cd5a43cc03560ab51bcc472aef43"
+    },
+    {
+      "blob": "98c9cacca96a866a5e7a5cdf2d134ab7d63eb67e",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "7eb19d91b84eca425b5806545f7a5049258bda27e0d0dbbf0cc4d7d42a07af10"
+    },
+    {
+      "blob": "d5f6958a20041fe117465fbf9b0e2eeac1eb78fa",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "7d56bf83b87d3365a6b922f2085b12f212056ae013c9c6f32cfef11d0a3a38a7"
+    },
+    {
+      "blob": "07f9e8e8ef0f6c0f3dcc6b3ab25a370e85304cea",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "33c7f7fa135d2ee40661e2bb5943f748e13fa632749573a6438f7a26c8b1eba7"
+    },
+    {
+      "blob": "dc797a5e58828cd46be838c5acec6c85456cc1eb",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "ed5b8320023e78602316d654029fa4f79508657d93e47abf445d40f11c480af9"
+    },
+    {
+      "blob": "ce3394d8b8c1877dd27b40e06f90ff1930358541",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e893459f33dd53622abcb3e075b36c07d791e343f7ef8f8f46b091c3d78ee7a0"
+    },
+    {
+      "blob": "392ec615f013d2d9e9016514bf9d5a4aca648b0b",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "c440a7eca3ac02d48bb78df4706f2de5a320d8991750f32b4e991bf3d99c0649"
+    },
+    {
+      "blob": "f9ec246617c5a85dc147f34f5ee93e90399ce990",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e209f3828b0dca8871361ae18e1e0beb914a5d65199d5559029d5a1146dcb5a7"
+    },
+    {
+      "blob": "6e74766c12f5345f3bbf4b9eacd480176423bba4",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "e9e2fb701a1fcebb0ea45c4a5be0e8c9e486ca090ea533b7d7c1871bb90d69d7"
+    },
+    {
+      "blob": "d0e84b156532a19814a75c95cb83c2ff850e2e02",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "fa13c91b2c33de0a0b390ec397daab3c232f7191ab05ffb910be3c1f6b4fa60d"
+    },
+    {
+      "blob": "c1a4983b7e14022550a1f409084716f20c38d7d2",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "06e501ff9526c23f4f61d2c8f77c9126af740b7854f92f117c4e62bda7935517"
+    },
+    {
+      "blob": "db055bc7d37535d320f579f830c5461f0895144e",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "0be4bcbdd77393e8ff93f666c97ccccb3b51f338f9e200201d6fed6bd8f69070"
+    },
+    {
+      "blob": "f0076a89e025edc9b22dbd96e10ee499e534e275",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "afb8dd7ebf79002795b1196f8152e22b170421e047e936a0540c9c28ceaf0f23"
+    },
+    {
+      "blob": "283ef159537c74da0443c47740207a35684fae8b",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "44baafeea7421e68eff4b64afb2cd7b01e3019b01d4110af0d813bc6d71d6924"
+    },
+    {
+      "blob": "062b9539a1213b18cceddf16581906df865fc525",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "0c2b328dd2991de8be84d59dbf5f07b52404173ae71551d8d02d472c519257ed"
+    },
+    {
+      "blob": "0ec0a5f696ea3fc7f60cdef936c6425a31bcb57c",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "21f26d4693044649119436062bdc0b569f8766e5ad4c207dc3f11be25b0ba237"
+    },
+    {
+      "blob": "a5f6ffe003b5ea124377a8252da1ec8c876517a0",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "9919bb85f1f71c02d5b2562c06077a0931be9ecb73ee0cab12d9f839a487738c"
+    },
+    {
+      "blob": "c7f2a17943c95b4b91ec08e471333ce230098f18",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "a22e08175dd1879b0056d9b4e30fab264c9c98aa117ebf3edc20d946a4846155"
+    },
+    {
+      "blob": "01fe6a242bcc6e73e1f32ce6fe538985d518d4ab",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "07e18fbe707517adcdf4e96cc2348e43a1565b8429e8ecb5904b65e618f879b2"
+    },
+    {
+      "blob": "7c12d4d503e200171ea8dd44ed5a9435931f0cba",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "3a0b6e6a87eba69b1a484fd311d02f19684affc871742c988bcf8c036346ce0e"
+    },
+    {
+      "blob": "735a69625cb3f91bde3388cdbc8ff98f896af990",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "9bf0655410bd12a8d9423a687792b6369c5e2e2148b5d8348bac25d1d624bb8f"
+    },
+    {
+      "blob": "fe7d707de1339318b3b856d0fbb30a82a2b47479",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e4d4987627c0dbd747fdb3d3ca696e8838974c683203bc0e9cffb354cfa6200c"
+    },
+    {
+      "blob": "06a964f15237630edc34401a63733fd33c162ee3",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "204f2a32189ec0d3322ecc28505357601cc604d249b84a986df85cf216e77db4"
+    },
+    {
+      "blob": "ec28581a1860824ab4c12b0044847066de9492e6",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "96a8bd9caa8cc90faf4c186360edcb7993b21a0994d8c1ce0a15bc4d81c4461e"
+    },
+    {
+      "blob": "57d42bca3461bda29afd8e28b4b4866c24795382",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "231aa2d066fda81e8109826721cfb5a8025cf61b7e13205b8aef378fcab2b2b3",
+      "syntax_error": "invalid syntax (<unknown>, line 14)"
+    },
+    {
+      "blob": "c0bce85c02362980f84cf71464d457edfb6f3059",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "cd161c9cc6b786bea0d692bc8b81f55f47fac01aceb81b8e44ca75a7e40e5923"
+    },
+    {
+      "blob": "47790f3ce7ebefe03753abf1dcaf065dbf299bff",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "b6671327f9ae7bc03b4df7a94a2497b8f154fefa9ee9aa0bf235ac337164183a"
+    },
+    {
+      "blob": "e7b62d945fe52130659926a3733be5bf0d78c927",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "76ac0318ac8353d2dee975408caf4eb22afa3d509bff60cb6daff023f659aa96"
+    },
+    {
+      "blob": "2ad5a3e759642ca86a3d4a357f993801b4c69ec3",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "38fbc97d07d66ec66c48687688e8c028acb52f1487652a9aa7c632890cfc9b24"
+    },
+    {
+      "blob": "40cd98ea766991e4d9ad1ddc70b35e95e835ae48",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "72e3eb165a0f5eee18377858acfa4ca3eb54ab43c54df41cbb9a5be3cf9ba9dd"
+    },
+    {
+      "blob": "c264e9c8a780f42e44dbf047bccb81c4146ee265",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "c19a7785fa482aaa2342c2ea2d82c49fb681b28e6cf5cf4d132707ca1f15e4d2"
+    },
+    {
+      "blob": "f15d51341082cde7caa80b8f236541bcae5ba220",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "0e06db70f51d909c8f6f3ad4fafa7c30a1d53ebc4b655e3b568aeebe9301da10"
+    },
+    {
+      "blob": "48bc325dbecac084ff618484cab0276d09adf8ca",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "ece74c15fbbfa1cd7c28c8ae3233ee2c70d554942a9e047a0e79d4a386102373"
+    },
+    {
+      "blob": "c595b78b7d82bac0262634fd25d104452d9e53e9",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "2dc47603bff0ac7746f053950e96e73e9bfb77f7d99bf87fca9f60c0f4905707"
+    },
+    {
+      "blob": "d5d1a0c588e2cd893d619ecf20f818507ff61c36",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "49a64ef599baab8b0c72e38d23daea191e7a735b2f4db5c9826b1a97a6ddeb6d"
+    },
+    {
+      "blob": "0ce21d7b5d968192397f95175817483fc9049968",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "e5b79342659440eebf1e7daaec6841f8ebec05b0e16a25281fbc9cf2ac0830e6"
+    },
+    {
+      "blob": "8fc56c007eb6539ad030f1b586287a96ccb8a32c",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "1110e1db651a4f425aa42e89cf83fb1510df21096eb3894ba8afed016e5929fe"
+    },
+    {
+      "blob": "d8a70cde9a20534960fb9848054534d0eb4c1afc",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "315b300a85766aac5f91b7ff13892320b882fb401cbfa918e5b9e4cb368878a7"
+    },
+    {
+      "blob": "708c6d19ca77395d785cbaca97c0962d9303b773",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "11ca455e4fea9d5460f894fd50facae53355fbf1a6ca859ae42184e77405d5d0"
+    },
+    {
+      "blob": "79b12a134f9e0c9ffb4f746b2450d7c8b62955ee",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "f27092fc41df4b3042ee34df9abdcd4185dadb7001822144fa4a7daaddf72bcd"
+    },
+    {
+      "blob": "cdf985b0c5e953c9146aea1f5cb2885564ea9ef8",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "f44970fafa4f27d3a7adf0d1821cb7187d6e36834cca4ddd0ae29b426f6d3223"
+    },
+    {
+      "blob": "6971f01bc9d6185276d7e4029af22521df707847",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "22949662e02abbf39d531e386a163932bd6cd42344241aea397262ac835ce966"
+    },
+    {
+      "blob": "42893be801206df1c275d5b4928d0140a29e4d98",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "af4ede2037d328ad68033fbe27f02689b28c2f7f7eb2ccbd43939389e4f74424"
+    },
+    {
+      "blob": "8a15ce33a24354eda49366e72c5e1fb31a8d5ef8",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "b715f0a97425451e3461ff3da44cda1b5c495719e83fb11e55dfb95d24c97fdb"
+    },
+    {
+      "blob": "2e4fcddce4af71be3356d3a9188ce6f3675737e0",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "406da85231eeaece0d5b00863b92a8b17fec0b5db4b371a2c0f35f9bb5d6c392",
+      "syntax_error": "expected an indented block after function definition on line 165 (<unknown>, line 166)"
+    },
+    {
+      "blob": "4ff9168f1e9cafe11054ead199d49b4910013eea",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "85741ec73b39084a0791016baaad6ec536dd56ff446f2800ae2869886f548ad9",
+      "syntax_error": "unterminated triple-quoted string literal (detected at line 660) (<unknown>, line 655)"
+    },
+    {
+      "blob": "e6fc7a883580ddb44846a6c5db5c4d38900a39d6",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "40fa62bfb9d15c363d868f816e25781524810a2ab48f9b284fe386f6028f8adc"
+    },
+    {
+      "blob": "09a46fca53d834187f473644d0d5dcc014465499",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e24eea7fbaad89b72848375baafda640937c661a191bc1caca55b3d6da6374b5"
+    },
+    {
+      "blob": "9d202158e9052d223c52b79f43ccd525ef879bc8",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "99d40c19c16a1622ad6c7d5e7086019fc4946dd09d69b1c546f2e86b6a4141cd"
+    },
+    {
+      "blob": "58e43c2b2d557efb1347702b0a68c6104e90981a",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "36ffd66da849ec1114f8947ae4808b8e1940d25b2393fb7279d54d52b1c99d1e"
+    },
+    {
+      "blob": "9f2ca91c5c1b65013c20d2f853ea61d10becc383",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "1fc405e21cd8acd4c9b415d36d748c712019a570505a6e79fc3dbea3869477d1"
+    },
+    {
+      "blob": "994b8b4603a08bdd6db181470bf50fb9c3281902",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f738292ee4948a49f431b30651fbf2fb62ff5916b8cbd9fae35fcfd56af38d60"
+    },
+    {
+      "blob": "86a6612d65521a3b1fc1af10825bb95f3ff73ed0",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "609e2b9a263db3e58e2de54971a5abea70552ae982a5499e121fe7c652e5f51b"
+    },
+    {
+      "blob": "87dda67cf802040daaa1459b52492a5af2b4694e",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "5d30347f7a32138be4dc748cc043a9deef33048a5591fa603fd5306a75e25224"
+    },
+    {
+      "blob": "62beee9827489c0f9d2d8bb03b21fb92ec384013",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "81ed4e46ce23e308e713070f3577106fe385e2ddd3ff12c6ff3d668da04ab869"
+    },
+    {
+      "blob": "1f8c01fd4a8cc7d750fc24199e89933d3f559953",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "46096f462de39e294fa641a5df89c4fbc3417fe3cd9dac947d9f15643ee2e85c"
+    },
+    {
+      "blob": "400f746f00c44a7701736812f65495af771b6e87",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "a0bac9f954b53bbf47aff98a951063f7d71348ec29d2a802454bae622f7c74a7"
+    },
+    {
+      "blob": "38321e3ec6d92a7a965e9c8b0daaa2b9a10d7cb5",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "3b256c42b2ed6d80dbc7d0ae76f7739b01a7f364ef9f5ff029e2496bb901a009"
+    },
+    {
+      "blob": "800dd47a4b05b53287322f7f29cf2b2ad4e81fae",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f3b0058b4eed04a3905836bd5da412f64c250a1aee981ae5ddf0eaa14eb32641"
+    },
+    {
+      "blob": "bd9e138f7418216d3b128bafbb8a1f190a14670d",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "3339fd79a32c3dc79412b18fc555094c0f667525c140843f9c6f9cdaaeb6c3d4"
+    },
+    {
+      "blob": "9f7e624b854e54d05df55c7acf86a7f78f832961",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "cc1a935a4ced74dd0bdc355dc740beb5e37d68ef73fd205f72c42c8879569515"
+    },
+    {
+      "blob": "6cab70848972ca0b02a768aecdee595a5d6e4fe3",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "409d4ef2e4bbc8576e987c2d364fff802b92199b33bb3e89af156fec3c8d9e45"
+    },
+    {
+      "blob": "d8e28e85e67ce73dce3fda9ac827817640be3805",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "601edeaf49c351bb7f8565d37c9b54784388c2f4236bf98b69176f0cead06a86"
+    },
+    {
+      "blob": "c1a1434c93dc336a1839f56cff1e49e0e3d49d6d",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "a27e4b21f5359c134ae2ae13a57737b2bbfc134fb7fc02533d24c2b18c439395"
+    },
+    {
+      "blob": "c351efc71578481c49afd2a929e8205c4d1c41be",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "faca740db1c91abd2c3814cce506904958c6de5ae493156088ddff22cc9241f9"
+    },
+    {
+      "blob": "824932e5635f021c7d8460a2bf721d79241cab57",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "87268bdf0b7b98e518d0a4bf402ea2e54cd07b2df1e6cca3d715258529c6c551"
+    },
+    {
+      "blob": "fa23eaafa2c8fc007dfe3fef77909e4b9ee25cc3",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "5cd2bfb7d3e19bccfa3a39305b49c2bac3a5ebdb7bac5616b41996c76a39ac43"
+    },
+    {
+      "blob": "8e83d5c3eaa85dda9b7cd207e53af32cdab10dba",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "271c134882cd1c2a9dcae91037d0adfd991fb37206a7b13b8e3ca8c173ba5a5f"
+    },
+    {
+      "blob": "9bc9e777b6ba49a7ce819bfd906bf48afbfc70ed",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "3f769d8d09932e798b18da12a1a26b48d3b4f9b6a202a753d1f98312b2f9dbaa"
+    },
+    {
+      "blob": "9dc0e8f2384ac1bc05b221b41d0ae5bc7b88eddb",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "78cf675e2f7f4c7e3e60ef5aed4ae916b55e905056b62e6f8547d011d81f8585"
+    },
+    {
+      "blob": "875075e67e9f745f4c20a1cdf9e55bd4bbb6a6ef",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "7329e3d942dc077338f36009edd84cfb077412328f4b3749a8790d6e4f334d4d"
+    },
+    {
+      "blob": "d10c1a70b92285b1239af453e02a94f651d1dcfb",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "34c4fdfeb694b2287c2a1e3dc377cc69e8dd839f005d3b5fcce6c1fea0eec753"
+    },
+    {
+      "blob": "bf641dd0cb2a9e4ab1ec90eeee6e6604ec801f0d",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "af1eab99c02ef5c5a300b2b803c28e7e2b0b6dff9f107cd860f5191f3e66e8f3"
+    },
+    {
+      "blob": "4b58bd90843f65a0beeb34ca62dc993b3f78e30e",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8be943faae8c01d0b64cc2f3d664021cf69706a3423d6927d8a261ac92ad87ce"
+    },
+    {
+      "blob": "35e75f8e5164671973c8f2535faa2a69d1a3c9f5",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "6e7823157d673d604ee9a6273b323d1132e2e792acf852477cee80df7af04c2b"
+    },
+    {
+      "blob": "fde5d31577c7a7c0a15e73f9e72fc2e2586d33ab",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "55d32b56e05e068cc779460261a8eaf4eb02065c77672181827ba3db205ae555"
+    },
+    {
+      "blob": "91e81e9bdd4c6ecfc96e2509fd54f54940bbc486",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "f1f4511b273b2b4531145c4b1b82f25c93e5dbe40bdf3586c8022e7b39e4f1ce"
+    },
+    {
+      "blob": "08b1faf94443f48bc11d686b896616abbc6da155",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "07db24205761c70433a0ffd86cbcf80b2fd1740a6ddb83db2510380e73e1b2a2"
+    },
+    {
+      "blob": "74467457ac267a902484659acb11b2b4194a5cde",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "dd3e0d255bf68c7c95cf592f26903a96e59eb4cae2a17f731413afeded1ea5c7"
+    },
+    {
+      "blob": "5570d5c0f6c082ac19d9fce5d5249836e710794a",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "f339cf634e94c5e715885fa372b81500f97b3bee75fe1c2751aafa8fa3344ceb"
+    },
+    {
+      "blob": "c1ebfe93c871f55de677b2dc4a0b46b674902aac",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "ec606d547bb1e2fdf37c0d3ac8894b8bb64912789826d87da4133b16e22bcafe"
+    },
+    {
+      "blob": "78d3ed46e8141445607bf683bd75d4a6bc27ff58",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "1e20762b19eba4024f7421aee4eeac1ca164b793e4fc9959caf304cd22948f6b"
+    },
+    {
+      "blob": "132570a2cd5eff20afce7a8a99ad7bc8c751820d",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "8a980338f25e178624181de94e0c5b30f593eef0dbc49884f2f9e1d00716a40b"
+    },
+    {
+      "blob": "18d8cac03dfb2a5638e5b1140d9493b8318bf690",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "7a2f7c59ef1f160ef35d96837dfd23521eda955bde35a1c9190f9e4c5a844789"
+    },
+    {
+      "blob": "129d995e929e4811449517b24831a8f7a7ed424a",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "c126089ebb155119929e7ad121bbbfbec2c5c2af67d2b72556c07d722a194fa0"
+    },
+    {
+      "blob": "6e303ce8392dd5ecb39cb2dfd0a514ff58be2a53",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "4c1c4afa37c773f03b1ba55318f2939abc4c161f7f3adf8c39238cb63f6677d4"
+    },
+    {
+      "blob": "a589645b67a869d54ec7b82d8a21be27333feec3",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "9c11bfb91cbdabac90b0df7f368583477fd8ac5cfe4d4ed28808a5583f9bf822"
+    },
+    {
+      "blob": "95330e9c89a46a4b6a732351f1472041e592d720",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "4e9c6d5b08a366e84ce86e7bd1f8fe393e6984937b8348fc00f5a66341209c28"
+    },
+    {
+      "blob": "1437f4f7f1979c305fb2a0443aed335aa8fedbab",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8890f441e4dde018be81033da01f6049eb12013166f8f1f1e71eaf7e9d138f4a"
+    },
+    {
+      "blob": "8d8af93c1ba14cd7db0f604ad3cc962a3ed8b929",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "4da8d04250871b7cf82411ba3be6fcbc3bf093de048b24889210a27acd85e457"
+    },
+    {
+      "blob": "19c037231e2e51ad7681f8cd180f706a6578cd16",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f67f34b6ac752117b683219e88ddb88b0a274a522fd11906d142385e01d689c3"
+    },
+    {
+      "blob": "cb5b395db3299b55df23d7ef70bc2eff04d86b67",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8a2deba21da94dd863389b4231a9e58f8932dbfe8f83b8e650b1ad4132eb2b96"
+    },
+    {
+      "blob": "5c6aec3b5bb3045144c4052d35158ec1dda24b76",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "a7085924a968b44aa12cbb6c508ebbd24c5e6bfa917a196d456c6b1a456a637b"
+    },
+    {
+      "blob": "b10ed666a8e23c92389ab1650738a7bbe2e77c0b",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "b800bbe8805929fd2195711f6711d37a7392bbd76fb1928cbf3e80532b094af2"
+    },
+    {
+      "blob": "e0e1af6576f14d36ea5b0ae9a7476f5a1a768ce4",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "044066e21b24a38966eb20ee42b80ab697ba2cb8342714a0a44f267879f911a5"
+    },
+    {
+      "blob": "5804d2083ec39af6a71d63b74eda2e62d88d1f18",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "458ca2f4cc7c95509cb7a1f3fa81efd8bcf148c4e98d4280ec3e33f981855e2c"
+    },
+    {
+      "blob": "cc7d27021e3ab927bc0b347ae2a42ddf37e9f4e3",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "925c66d272f5e4ab943c1cc7dcd04b059383785f9f14aef5e5eb25ef1ac82080"
+    },
+    {
+      "blob": "e7cf9ed305a98f92e7a9a28654f8e49de9f48f26",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "05e849136383ded8fed272267305a68bf9c1c92afd3fc05b853a74f364ff92cf"
+    },
+    {
+      "blob": "58b4d91aa6ef28137cba901b3ea35055857461ae",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "b908766c4d8dde26a899444fe74a45a7155e405799fe31d27769463b5f290cc1"
+    },
+    {
+      "blob": "e1e45063680ea19521cecfe636d2185e15eb9283",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "498fd863850cc0f04d8dc6b9c2d4d9d1b4469d907a09af338723b213b3c34be0"
+    },
+    {
+      "blob": "4195d46e58fa47b056bf3cc525b6df66c9c7be5c",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "1c694de6898902d527c78e8018787ee949c228f62256ddf320f98e624d55c9a1"
+    },
+    {
+      "blob": "c47fd4dc1abfcd11c745de7ebb3cf28f2109d6ec",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "b9a85f3fe0c768be74db28a77d7cc58eb5758e267bdd76bdff6b722eb65bf032"
+    },
+    {
+      "blob": "27fe6440927fcaaf6c233518518bb18b03738c8b",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "c006e284e769604cc9a7fcddcc603b3ac9a600cbbb4983500ab3a62296e9a02f"
+    },
+    {
+      "blob": "4ca4e3b210a1203b67c9d14a6def2f64fa421c6b",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "6ee18f4f760ef654f2adc610303a13f1bffd25724ca2f9861d4edf06d0f3b1c2"
+    },
+    {
+      "blob": "63ae8f9e44ac466c2f666712a140b9a6a5963b67",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "745d807871320262b489d78efab46a52e6a3856601cb03958e2a09cd71c51231"
+    },
+    {
+      "blob": "1c5848ca722fb74dddcb738cd62b522357331d00",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "bc23efbd0a8c286a2f6d48938a2dcc912f255de012ef56b9d746d0f1453232ee"
+    },
+    {
+      "blob": "fb489aa55dde633262aa52a8b083f1223386c9a9",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "f777c79972de0688c36045183ec86370f26bd40a3706e43a3200855e4b70824d"
+    },
+    {
+      "blob": "bba16dc74011638441c5463bb92884aaa3521a10",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "febd99f833f5cf0a8b2efa94535849a1156991fd6dcf0fb3151c218688e093d9"
+    },
+    {
+      "blob": "e2e86b5b7d4c1e3d9155672271eb53a9cecb9176",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "a6004dac39b87cdb58e73f8d3a9f8ff2f0f4fbd08ec3ee48d97b236f17999b01"
+    },
+    {
+      "blob": "eac3bc5af4c21e1657ac248fdeebd07ee967c733",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f00f04df097e90c188f7740c675408fac84042c33204445f77c156f5f9200653"
+    },
+    {
+      "blob": "86d697549d0d8cdde7b83524bafee7af63ef029c",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "3b69873f9eb9e912405e69d300089d6b4d79b64946d8023a3c4b1aad00c2dd56"
+    },
+    {
+      "blob": "9d939b9479a16722e81db6783eecfdbdaebc9d4b",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "2c32e82ec61c74a501c9b33605101c0af0995e38250470ff68849711d6edfadc"
+    },
+    {
+      "blob": "43bd6e328100b9a70cb6f03e747dff82e4042e12",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "5acfeb21d8b2af07754e8328673f55d5d4ba9a51636938af22a81cd228100a42"
+    },
+    {
+      "blob": "8a31b423fc725836a2d16d3298479abd9f326935",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "b5fdaeb3fc72553d3270465fc8c31196edd9ef8672056c710c3765738ee16504"
+    },
+    {
+      "blob": "a4bf1b471884672e46d465888a95bbcbedcb4ec6",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "32eb6db26cf797f2204499ebe6a58ec62a0be3e155049409a8ff8f4f1308c5ea"
+    },
+    {
+      "blob": "0875e30ed1e8b4e331876e068b787008619b36bc",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "63354b8d205b818259100fc0efc7ae1c4babd42cce614c801267425febff9fe6"
+    },
+    {
+      "blob": "2646698d03251e2600674cbdff33ae25dace2e5d",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "92a30075a7e7fd66d10a8403dd27ad9b301eece7ba2e805811bce4f0668a083a"
+    },
+    {
+      "blob": "b8acc162c206d6e3f96899c780de273d2e050597",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "645942a6310b994e8e588ac112e1c4a8ab8e289d6023c811a902c390547aa52c"
+    },
+    {
+      "blob": "3b53929de1b07fc4a64afb7d53859df1d030fc78",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "0797b8e8917a5226814d1211c593f244d626f229b3b179379dc2971207e84659"
+    },
+    {
+      "blob": "ee61a6e017b98fe38d23ef12b050b5019cdb4253",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "6f674b1fcf18d269766f86159fb1b3690b52f5eaccf172cd626e68c26defff45"
+    },
+    {
+      "blob": "8cb7d1bd9929d8b55f69d54e16e13aeac1315971",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "4b1152b3c4969f159721066467da56d81ef8be39e1f2afbe14541032bf347336"
+    },
+    {
+      "blob": "6d5d74dbc5d9785eec9f66f79a91cfc9d8c325f4",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "805b92f1069a85b505fb03e787c601377356eaf7a3c9325b9b770f8aa5cb023e"
+    },
+    {
+      "blob": "bf87f63a0dde145deee1f7e68a3244b30d6805f6",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "918f91bd603cc812c0a06ffcf4503d756b8c07908a47c9e0540394dfc31f050d"
+    },
+    {
+      "blob": "a937190057e5a5a3ddcb85c0312795482d879f14",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f65cdbf0990022b1719a8593f74aca35425bc4b00c2528d2c561f4fc5e265201"
+    },
+    {
+      "blob": "ce2a6fb7886c6a0223df9735d291e6f547518548",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "0004a0265e126eab4dd39bcff5a9663f0ce792dde0d96c189f255f2a7ddc4c76"
+    },
+    {
+      "blob": "74e2f926b10badee66243bbdcedd2634ac78220a",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "87f80b62a9f2bf34fb8cff02dca0246e7809709198e481109e22be1afb828a11"
+    },
+    {
+      "blob": "4328c90b2f78b4c138c6588bb9551bebc76f516c",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "b775c00c9673eb253a8b271ba84778364de57c5ef9dba7b3322de06351810c68"
+    },
+    {
+      "blob": "4ef4fff39909edb46c2b50dfcff8e831e860a18e",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "6743b17ce728e9b8334a97e68f622114e2ffb98993f7a093314c25c65e859316"
+    },
+    {
+      "blob": "d2e892b6d364e8489452bf8116e4847baa873e2e",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "e03f8e2df222bafd5be39d6645369a9d88c0432065dd1e22f05e0ec03f135c46"
+    },
+    {
+      "blob": "b7e183aeebc8e881ab2b78b5d220cb707eaf365a",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "5e03d84405114e2be56b262a425582bb13dbe1154469e63461aae879491b839e"
+    },
+    {
+      "blob": "6f438943356c7ef896bcd1f093335b4500453821",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "2b4a0230946c75aa464921021ff860c4476eedd06311a71829a429e380966cdc"
+    },
+    {
+      "blob": "9bcc5bb84f91b08d04349f1c3baf3154127b8353",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "cd92a88da504a6fd4f15d1095f4e293a8a9035e1e5ca0aaaf6023edab192e004"
+    },
+    {
+      "blob": "17a99ec7a08a223ee6d2ae6fb4bbe8d4ed01b103",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "0f799863a404889acceec753df780d4d00b83c3a73efebaea4da582a3b9f9f72"
+    },
+    {
+      "blob": "b24b824ab7e294fb3673fd6cadc07b5db460a5b8",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "2067b1342d48304dd96c1052d73d0151cd9e6459c4c34d16206908415e18826d"
+    },
+    {
+      "blob": "d6ad559d22644fad4c30df25c9cca5d6ed6a2dbe",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "9503575273a7390f8c706e7424733704a3def3d5b0b1c4dd2bffce86d5917c86"
+    },
+    {
+      "blob": "0894d3686ae92388fdc135b3a7c8bc13cfc6d592",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "7c9487bd099feef6725536509f135e31e1a48c221d8d7ca491171e6df0dfbbdf"
+    },
+    {
+      "blob": "7af0a9c7f2831790eb67d30602fd2dd58456bd4a",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "f8d5e8e7d6674288617d2ea2a5ac33903325d8d67b8f5e56849fba11f959a515"
+    },
+    {
+      "blob": "0bb04816c141cf086082e6139d571c62c89c76dd",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "4f38749f754c6fb926110362c1c907f361848fa7364468a079a99a8a58b843bb"
+    },
+    {
+      "blob": "a253e6ae48d47fe0f38948df8b3dd37f324de951",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "24dd4341f6d29714d566f97e8640c52de9d9f4e67b6af64fb0ed4662734f4337"
+    },
+    {
+      "blob": "6bfacd2e0dcc0175167ce7444973650f331b33b2",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "345aa341f44d0fcb746119ba460b3a2a47680ecbb18bf72ed237cf1dcf29bf11"
+    },
+    {
+      "blob": "c1ce2c2e55ab091dc1b857982e364e3c61e46d4b",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "23b85098871386fce20d419fc3bb57390e1626bb49c9042c8a36044a1edc33b7"
+    },
+    {
+      "blob": "cebef042ea508f2476216b13c052916a1bae825d",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "fbe19abe1c8b331b296b719c6cbeaf526ffdff6642df3833bde8cc88c4cfc64a"
+    },
+    {
+      "blob": "50d131a3b3d2c8bcbb853110d4dbc214f0183239",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "9c7ed25c2df73e822c3c8eab4ef5b3e78b2d7d02f86741accf39f6ed2a35fb3f"
+    },
+    {
+      "blob": "87c2b701ca59c0bd12a50bd563f18702e63731a6",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "798e374cf42c2bec994014aee60ac289133e0ec58330e0a2eaa21b7462b4e3ca"
+    },
+    {
+      "blob": "40bed298a9653aa37977e5727cce76cf8114f3b7",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "2ab9ecef7f45f61bfeccad4784c0f42a84d3ab3b0bfe913f38dd72314fa3c1dc"
+    },
+    {
+      "blob": "51d92c1520632a591afcb711ce5b728591765458",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "6068612bb36b5df528d2f4593b3e3e4587e3bfd95befce766dac7d114ed93ad7"
+    },
+    {
+      "blob": "78058a7405297695d6d8a5dee456ca220adc173a",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "04b58873c14bcd2df65f17943bc6b44af6dee08a4613fb664d98042a9b5e7767"
+    },
+    {
+      "blob": "29845eeb3ad09e356ae40226de1b43115e2c2644",
+      "paths": [
+        "argostranslate/tags.py"
+      ],
+      "sha256": "dc62d2c5bfd76924d1272814e5a30dadcba9db273a4f9786155bfde137766e95"
+    },
+    {
+      "blob": "070631323066588787122bc464de651f3de106c8",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "b9e5922aec7a3eea4b2b28dbf0ba5f30720fc518fac76d97c8d7f94381ba4050"
+    },
+    {
+      "blob": "dbb3b7352087b2bdcb52ea0ae453ffe20560ba66",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "d63001ec16a57b3dbf2e8470b3704f29775fa7fc5908c51211f0ce54903ae1bd"
+    },
+    {
+      "blob": "e7187a8797d628bf221c6292332de1f0d0d1d023",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "5b3070be925cbeb354d610f47fd19e464fec7b103a35f9cb5256f4ecc319652e"
+    },
+    {
+      "blob": "b9b493177370e60d5c60d752fd411ebbe131f0ce",
+      "paths": [
+        "argostranslate/sbd.py"
+      ],
+      "sha256": "e1be898773ce7ed02a09f96c52bdbf2b1efb54577775e3ec948dd0534664e919"
+    },
+    {
+      "blob": "b0f5162d9d6e2c434d68ee5972090a6c1a506a41",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e232609b028e28d0741feed2bef8f04dffa575aca69f3995ae2b33c436058fe9"
+    },
+    {
+      "blob": "f44ec6424fe9c09efe7718dd6ad4f77488cd31fb",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "a6c86e4e862bed6397126d0e3e72c919a0923cbdc81ce3b84c3bf89a927452c5"
+    },
+    {
+      "blob": "3fa357a687243ba23b0fc63efc6457855568dca3",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "4f625adc2f06ef6b8330bf21f41516550918d2f0a34b3388ce0b1142086b03b1"
+    },
+    {
+      "blob": "1d790f10c4320bb9c55255d964de24996d3792fb",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "3cc961a0f24a1f749bb6dcea7aeb95d59e8ccc83ab2b1acd976bbb578beeff79"
+    },
+    {
+      "blob": "82103cb61ce45232c94b4b385ff4df44dc3517f1",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "c4d7c9c09c706eeb8b22ecb248bd2f7f5d8feeac91896e8a8a7ab7a27b23658d"
+    },
+    {
+      "blob": "d655d98872b0535d0860d32f876435c8e1579db7",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "c789f6e219c4e6021450cc76edcd91d7507a10cf0c9e269ad0619c5a29e0bb36"
+    },
+    {
+      "blob": "67bcc852dfd388af281b453ee8401d02b4e68264",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "4da6d07809df27ffaefbe2f09a717bb6cf9548549b861aaf7446fb0b0f8fcc97"
+    },
+    {
+      "blob": "be134da9fa8b7bed1c2b1e6fcde5e9ccb2daf11a",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "c30b1ee85d01a0fa103ec9c571a6bc5d742505c2248df8060a5ee48e0af20006"
+    },
+    {
+      "blob": "ae06c189b13c145447b83266310a99d5a81e01ff",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "aee5d1fd67177941eca5a4e6d04c1e02a624eacb301f47b994940122ef22bcdb"
+    },
+    {
+      "blob": "c965bd41bbf74e39ae129a84fc5d9c732785c364",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "da59cbbb429f29e933b20cfc0a643a9ca5c7bbbc3d30d985cee351dc04550edc"
+    },
+    {
+      "blob": "2c8951c212256763de26c9abe945db9de642f961",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "325e108789a7b1c4d6c8f4f021fc2dd52fe07d53d7f040b94aff505f5410cdb9"
+    },
+    {
+      "blob": "45850a0dc6d5baeb90ca5387232695129bf6dadf",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "2aa2b2c5076a93e1b3d507474c6927904e17d8108fd477fd062b91430991b99a"
+    },
+    {
+      "blob": "adcab0e00c28ee730a58d870355f61d4354ea525",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "d95287feebcd63acc6dcd4c1be48c0af1c157630c350d7df0339e307c54db105"
+    },
+    {
+      "blob": "013ca81dbddede3c82bd598abc9148b538b3fa1c",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "3cbcd3a9a9dc8a7e8deb87402e51f5530c3e7fe39cd12409be7038e023edcef1"
+    },
+    {
+      "blob": "6c10aaeba9773d6c3b241518449bb75277bd6bfb",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8d11b6fd1dc9cf054b37dbfb854fe6b991000c562e8b1d321ecf94d0917aef61"
+    },
+    {
+      "blob": "eb3e116e7d345378d72cbdd3ba765df730c23757",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "88a0d84cfdb7f57fd4f7e3bbbe1cfd6a8c71111769d8629b89ab194c33af6892"
+    },
+    {
+      "blob": "585fb88dbae0b12ddead771d8444ba1faf97f3e1",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f41f552a5909861d5ba3840929bf4766c7c900e55107e750dfdb796504b62dc1"
+    },
+    {
+      "blob": "11a9e59e70da007b6ef52213b311111cbefb023e",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "360ae7f561f3c8dcf8517fa276830a90d86d04023441ac1188077d0c4f635fad"
+    },
+    {
+      "blob": "9dc94bd24ecc7bfdcc5f3c2d9d6a6967fcedb94c",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "3fa019c7a18d26aeffbd119996e4271716ef02abaf2e6c111f2eb85d05cca360"
+    },
+    {
+      "blob": "18751f6eec2010a1fc539893eaab19745ac0d952",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "b68e55913f2c9d6e9cacb355e6ab3b47350287b6baba6a67c60201215ab85970"
+    },
+    {
+      "blob": "40bd2a1fa8c99113b7fb369505c8d3ca5c41f7de",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "6ce5193b1acc4fc407cb0eb0514a7272677413d3534899ddd931d2c8de517ab8"
+    },
+    {
+      "blob": "260a75f6125be77217494ad880988c9efc7720c2",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "9a440670705716bd78481a249c3df09a977555c3ae0d48fea15c5f253fdb946c"
+    },
+    {
+      "blob": "2a063edc14336435625a9d3b7dd6794a1125f443",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "3ccc5070bb47a490cfd167861e69c14052cfd03843bce47aa2bfdc109ecf49d5"
+    },
+    {
+      "blob": "3867a6fa6c6765a34a1e16035e3ffcb588bf8681",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "358d69ca323f216d30abc4a5374473101313773997036926afdb3ba1464335ae"
+    },
+    {
+      "blob": "beb4b6f058195ccb15e5326b0f014be2d3412a53",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "f0744e7a78a80de5c815cbaefa057b59a578627fe3232d2dafca136876162b0e"
+    },
+    {
+      "blob": "54259491c263945975ac49bc09009a7ae400d50c",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "83eb65987a9bf8538798e4b6304724628ab82ac538150cb9a968de9b95212c2e"
+    },
+    {
+      "blob": "03225be33545ac5aeaec06e6c078db2989e705a4",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "aafc814a658a6f290a8d289fa8b9c96899db107b61629e33bb87eca78dd31a73"
+    },
+    {
+      "blob": "ae7bab98617ecb3c0d8f37bf48feef3e00e03103",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "483340741813ce45066b461bcd826a02ce3c8c34bf72618f12e3fb4ac6a4c91d"
+    },
+    {
+      "blob": "6785d028bd631d56a62e161a509339763d115ae6",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "7c7348324331ea167b6d72e324d0c697c5ccb0d212090ce6893fd58bb495097e"
+    },
+    {
+      "blob": "defcf4e890971db412bf490222ed53d8837d2f38",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "30d6762feb37a819da669138aaf7a173d4f955ecf55c8d1cc0d665d0e00071ea"
+    },
+    {
+      "blob": "23954cc2f96701d8cac1bd5a20dc882635f32a22",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "69e5bdce4d4fbc6b6d008b5c8a5784a939df3e0b057044f981bd7f84b6bbbb6f"
+    },
+    {
+      "blob": "1b626d52015190010b37eec15f847f2963d7f673",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "53ecd39e1b847ec4932e8e86f0d19fa08fa853bea6520dbd324b4f20443a19b1"
+    },
+    {
+      "blob": "697edaa204f739ff6200ea7d528f9e7b8f17d0f1",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "aa2b478c651fb9a8968989f4fb75f24552f58ddbb90cb3505652a1bed4967751"
+    },
+    {
+      "blob": "9ff01323cb4ad0a910960b6b9e96a903fe6cb6a5",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "066427a6426a663a08b5fa9f0abae66bfa0edcc5c0adafc66754d6eb3b5fcb27"
+    },
+    {
+      "blob": "e410b26923d55eac82e658c008b888e44a4f7cf5",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "da1230de648b313d819f51dfc84e74a61c02ffe4e29895fd4ace3a96cda75124"
+    },
+    {
+      "blob": "5025e62b353a3b2d7bfdff9dac3dde7d950bd281",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "486b72c875fd6d7d14ccde800404eaf7a66bbce0c4fe51bfd1ecb34660a28205"
+    },
+    {
+      "blob": "bcbd39af89f60b4e0709444496367012bf183c6a",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "44052d1ca72d841179918b12cf0bc6edce065d734a956a9e519af6235506f5d3"
+    },
+    {
+      "blob": "4d09dee731e27fac370aef728f560dab791f59e6",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "2336383b2bf15804401b1097971772f823b04f40c5ffcb430ba0a0427da88666"
+    },
+    {
+      "blob": "c20c7113a368d4b8687e26d5a343d56a8318ac71",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "80de64677bc782e5501ffa8cd019c24c2455f4b6c06bedeadaedfd10eaa6509c"
+    },
+    {
+      "blob": "1158a975326f60b52f3a02f365ccffd87405e66c",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "440c54a2bca119b4587e498700f4230f28a6dc38d992aa60ab377d35fadb3860"
+    },
+    {
+      "blob": "6a27a60aa838736f1dd99d33e3c8a8d13cae475c",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "09ad0f6127ae30b2c3eca3fd0a291fed3557f1695a48f724a3ccded484607327"
+    },
+    {
+      "blob": "6c2f9eff46918504c547deffb6e2d40e7bc540d8",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "74fafadf758417037820a9a0b47bb1ae0f453fbd20d02a1ed2fb77fed7096a1e"
+    },
+    {
+      "blob": "f01c4b975b23a3201a50ca69db1d3527db056a13",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "3bb534f680e9227e943cd18911f4611e2a64adeaf907df09900a8389abe04b53"
+    },
+    {
+      "blob": "ea67f43127e5d3cef22685ec1418d7fe59dc4b2b",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "98ae9694d61991f1e7ed066f72d0c35838edecf1f4364d94fcb732e1caa5ef03"
+    },
+    {
+      "blob": "c8b61c652c89b7fc1f21fd9773b3e31854e0cc70",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "6bdaa732e2ca76914421793855fe7dd3f2e59e03d43406f821c6de7a1d573f69"
+    },
+    {
+      "blob": "75c774b5e091011327c10a82ef9bdd851f2c543d",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "a2b7f7f05000a7888542d12ab3737b81d4736959db4066cf54a927989fb3c521"
+    },
+    {
+      "blob": "c84f332c996a893d8f0bcfc475a1e6a96d33715a",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "2e81c6e1daecb8f46f4e6552835e5775b0b2207c35e32aa95a76f34b64f72739"
+    },
+    {
+      "blob": "a9568bd3f0f39d61f12141533b79793185c320a0",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "ff39ea8e9dee39f352fc2fb5efe84984427ace100a712a6094e1a7f31b84d023"
+    },
+    {
+      "blob": "7726165cfffa11895764dbad12e0df292a6e0efc",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "3b1f337ba0ef4eb2f2214dcf835532833e033211ec2c3709d6c782383f73b21f"
+    },
+    {
+      "blob": "7cc9f4305ae1e23fd280acd821f548cfe6ce7f08",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "cd5a10cc2d0948f7dd167017484e919722ca048ab9f35afb48589ad6c4a9007c"
+    },
+    {
+      "blob": "e466e9c17c3aed96d50d1e1f985df60f5a139e97",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "70ec6d417eb187447b7775b1bca2767e34cd08d8718849cf1b89915e4a7f8683"
+    },
+    {
+      "blob": "7ad7caf8f85b720533400f1ea8afd301c743273f",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "6f121a353720c85ee8069f4857b01a5c64662811d88a7bbb57e0c9f110a21ed3"
+    },
+    {
+      "blob": "4afcd561c5d7449b492e9f3d9bcb87f542cc5a22",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8703fe7811f67537e478130ea3c275f957a11dffbf1ca69050b8d80aebd1df09"
+    },
+    {
+      "blob": "add0270da781c445b80afd75a8bb264a670909f1",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "65f9649710556dd7f55975c5d85fc0043462d18e33776a1aaea523f4b37be65b"
+    },
+    {
+      "blob": "6a787c0e14a4d972af4c6614180e1f946daa0d07",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "374b31fed78c508fdfc8b8559719141064668f15e1d817abec7521e05935f446"
+    },
+    {
+      "blob": "0e6298e6f69ecd170a9a2303fe683b4c197aa9e3",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "8533fee7ee1bfe79229c0fc7bfcadf42814a642c991fd1b70ac409af09547472"
+    },
+    {
+      "blob": "12eae4185e572c0209d9471bdd64509519e28603",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "7c9a7408dbd936208361d2bb30450072e17dada3ed8ed0725de8890d8716b987"
+    },
+    {
+      "blob": "8958a71d7cd58341c5505e843c74e7d0306238a7",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "8f6fc0325cbfb768dfd2f9672a8ec8291263a8d63ad0d39358b36026612fe17c"
+    },
+    {
+      "blob": "62c3cbf54c531cd97fe02ade3e3bd46e0e3bf146",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "3b05a125e183a186f61a8493497bd4e2f24ae80cfde2e850be11bcbffb4d2251"
+    },
+    {
+      "blob": "cbbe66bf3ce4ec35d2668e6030399e0f819e8a93",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "5eb2a6f1b6fa2874b23e11b73d5d28d3c1bdb7ba5c0f601264db24d6b89e2187"
+    },
+    {
+      "blob": "844a14c5bb04b972f02ace7b1ff1ebdb2a9265b2",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "3e09e1bd3175e261f14f9ec5a1963505a7305ccb590db3e43a34707f26ff43d0"
+    },
+    {
+      "blob": "9ec8d1c95ad7395a046087f22d7a23ec835b496f",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "7f7fb77b3383ca911a9d27c00bd8c46479a445034778d084c4e2929916aee5c2"
+    },
+    {
+      "blob": "9d7316817861edc0cd7b84a48d831a12f69bac11",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "cf8abbd5efe590664c6b1b5d53528545f63dcd4ce7ff694ee6d1a1212efefa94"
+    },
+    {
+      "blob": "418922dfcbe349df676f386bf0b6e368eaf5e9c9",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "b9c3664b31557d2293b1237ed70f1e8c96edeb62e1c59ebc5b6ef62c0a3f0f97"
+    },
+    {
+      "blob": "bcd41a5da81426927de052859bd20020f842d4a0",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "26d5e31f7c801cac598b4757a013037cad603e1d943e9e039b50c4f6ae37b9ce"
+    },
+    {
+      "blob": "9fd07a68bac69462db3f13fc2be48af65d33f9c4",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "17186194d6970bcb193707eb1f5edfd8bee8efb4844bd401ff63aaf30fca30f7"
+    },
+    {
+      "blob": "ad9000e0e867029b56d0b30d0bdefc84457a6a6d",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "426001f4055fe9b9101a42ba6dd0fa573e4e0d2d073e5b575560c73380af49ff"
+    },
+    {
+      "blob": "b0dc506dd29244d38087e36c22a30255f9c686f3",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "d93c88b6054409a4e1841624b31568bd8564e16e5ba4d6131c52ec74b17ecf23"
+    },
+    {
+      "blob": "f075f111fd457284d3d47e144102dc979ee68d4e",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "ea778474cdac1b9304846cdf24bbec38dc4f51cfcba5b3063bad13273d7483e2"
+    },
+    {
+      "blob": "9dd97320d0b96bfb82ca481c9aad55c17c010005",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "8c313d9dd664fac48d7d9b4f73f9f12400f4ee8f80610527b8f2052220600c07"
+    },
+    {
+      "blob": "1b461d2746d6071b479eaf83914b7c60e55bd19e",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "14fce14c9c183a6d02e60151298789212890220c84bc4c946c1c035b439b71e8"
+    },
+    {
+      "blob": "19d3f56423c86fb45cfbf55a261c2de8438dc878",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "1fc6227fcf52ec7a6f0db34bf935855d24d4c9c8c977676c7ab69bfb66ed5a48"
+    },
+    {
+      "blob": "b48837d883ed995466032cfdfe77d33fc1dd7438",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "68e56d373aeb233885181b4b397f0ee886b84e99e8ea21aab6367c473b1522d3"
+    },
+    {
+      "blob": "04442a61e1641bf93852c9f30c03ed8acf05ad11",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f2c1c4fb057885af5d6e07e8f65bdaf21370751b54060f4b59acac913760bfa0"
+    },
+    {
+      "blob": "78d9249cc587cc53f0aa8088800edd0d70673fc6",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "df9525095044768b49fd8e4689f17d6ce395ad459a671e812b7fb8d89b8ed654"
+    },
+    {
+      "blob": "1bd13f654db680172e99efdcecc3d56712f07268",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e798699f4357145e59c8910a8fed924d431d7261714d0d82a678d5cc686a8ff1"
+    },
+    {
+      "blob": "796c81701cf09652be7049030f8c2f996cd8219e",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "65f605dbe918af1cd3bc030d6999f3cc559064f6889933b0be404abc21ab35b8"
+    },
+    {
+      "blob": "f792931f4bae2bb31fdc9df4997f22bc331b0475",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "7f8369e7051bcc3dff5b36688426a2a1da3d69886920ceeb363ecb272c22edac"
+    },
+    {
+      "blob": "6a28d1c74b82ef123e5ba69ec4df57f97b5ee332",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "2faf3dadf71a4c4f11a051cb2f672d8488dadd07e39eb1f2b25af872abfa46b5"
+    },
+    {
+      "blob": "a4db5a27da452cd5c5a2abc0debed5ae346dae69",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e9641cbf0436c9abe80698b8f101d08983b7f50d46d3154455f34edcb38e6352"
+    },
+    {
+      "blob": "66ade975a682226e66f3893328ea77c1dde73612",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e83f338c3c9bb5705f85b9a8830e7d51281094d3accf4b5a52f22c8ec34bd62e"
+    },
+    {
+      "blob": "7d7ec58b270e0e6b6b80d7b73d66530fba122476",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "5eeae3342998e71e088dff22db906bd6b5ebb162335aba33bbf8608280d1b324"
+    },
+    {
+      "blob": "b357887009a8a24c8055a3aea994253a6099670f",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "383b7ae9be3ecfc40c990a5f7bd1555faeeda029119465aa43692e8f85a7c6b9"
+    },
+    {
+      "blob": "9d4521e0505d555f3a171d32aa5a20c162a236d5",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "c7a6263a5b18d0fb4713f6db2c6d8e1668f81e1d9775595e41532dd821076af0"
+    },
+    {
+      "blob": "1acfdb1bbbfbd54065ab1cf1c9a83be9f28a75d7",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "a105347a79f31781e679d76533ba9bd92ca9ffcee87bd43369f35b55dae541e3"
+    },
+    {
+      "blob": "2e7b5400c6c4c6af2abbedcf203054d91a177299",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "290d64c120ca684a9b787efc196a6e2147609aaabe4ea2527891d1d5a4eceec0"
+    },
+    {
+      "blob": "549bdd55515d5de37cf5a633c866b20988f0bcb1",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "5e5336dba841236dd465a4ab34557f40abe59c7e619df7d15ccd7123e9d50602"
+    },
+    {
+      "blob": "2b4820b8ab0828d0a307be9ff6404eb827d9cee7",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "b9546e22f72a1d7f47d841f596cda14c6fb0c0d24d559ad2022c72225953c00f"
+    },
+    {
+      "blob": "321b851ff7dc8e2d013472afcaf26cc440118ac3",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e000b6ebad59b06593760da54f0662039b72e0b306c0a1ef6a8e673709c41c5e"
+    },
+    {
+      "blob": "cfaa7257ab0743bd7a895b6e558dbecbb46c7eb8",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "97835ba90fb34561cca02b77ea62acb967bc1ed953fb74743204b6cbfe74221e"
+    },
+    {
+      "blob": "96a987543841e096b7b5e1291226105e7d186cae",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "57550ac1dbe5b4455dc9270af64b1ec823e3ad159c471d358a150920237b16c8"
+    },
+    {
+      "blob": "d8a29187f49de702e4c7823647395d2fa543b697",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "2009b1804cac99dcf892b3148f7d1166a8f370c74790c9be69d577c066200154"
+    },
+    {
+      "blob": "127ad08f64f465bd597f8a9bc4547975fe6caa3f",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "e9744887f312c2084f8e4bafe1a67bf5edf83260442a7c31f420aa88e854e1eb"
+    },
+    {
+      "blob": "628548694be40f106b83ddd3d7ab72a2f4044ed8",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "e120a0217aead2b79217ced9e31ebcb7035dd1e478ebe2277dede5d8e27a566d"
+    },
+    {
+      "blob": "bcb0b20eeefe362300e9e2abc6735c2c77a536d1",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "5bf272713994f672fbb44628fd8705ebad5f930d080d0b2b392a7da595ab141a"
+    },
+    {
+      "blob": "d63bf3ae17d8c58aa3cff6e32e3714e09b2a9624",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "d893083ad64581d593e66e6ba6d0c434583f953853eefe5b0925f3de85708a62"
+    },
+    {
+      "blob": "65adaabd1154a5e1f2ec998621e355ec0174e16f",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "15c252df2b03a7e9863e32da0ec53f49bff76ba313d402a9f3a74ef449eb93de"
+    },
+    {
+      "blob": "0652440a2cbb04e86085eb84c784c07b1cc1c331",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "27d04a7609f76df2e5323e73e73526890d432497572fb0c4c01e8adbc5468df3"
+    },
+    {
+      "blob": "f1e49c11c5508f3be245a8628ebb43f749ea27ee",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "c8bfb173168f0bd89aaa977151d32271944d637edce17f29bc724e40084651dd"
+    },
+    {
+      "blob": "13159045f935f80ad7b7553f8e50c20d703513ac",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e8547ccf7335dd86560df32a9b870847213f3cd2dfd473807fa2d434bbbaa55d"
+    },
+    {
+      "blob": "1428d6f969dea26daf0074d4848e467329f16d0d",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "4ed2c7f5030a010146fd457c8558bebbda76deb5270c76a8299fe26b7f3fbff1"
+    },
+    {
+      "blob": "4febb8e8ced34cd19fb097e62fb8e07d7655d152",
+      "paths": [
+        "argostranslate/cli.py"
+      ],
+      "sha256": "7ecb60e56ece08241ec864e1e0fdccb9776d9cfcefa47b83884bb68787befea0"
+    },
+    {
+      "blob": "62c7403cdf350a8d677cd434b70edaea423566a1",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "49f62cc466c654eb4ddaa0747d528f1227ee8a6a87e07ee9bff10318f7d5ec58"
+    },
+    {
+      "blob": "1dc708c22b5b8da97d278824f1fdaca0dbcf9fca",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "265ae3e1bd54d31b4dfb483decc324363d4b90a08eab27aac301f256f50c74a3"
+    },
+    {
+      "blob": "6009795c2898e758bb075ccd3b77c82e422895fd",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "845e8d365d56b5350173bb9ff16b1fb6b0020522d10f8889cfc4147d7f9ad3ef"
+    },
+    {
+      "blob": "f63a759e77c6a43da97784cfd7a1d612f65fd2cf",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "fa82e1b88828d48aae5fdf4e79311be72ba342d72c913de5750560a5ce9a24f7"
+    },
+    {
+      "blob": "45f2e8fe8ffda769835df5f4145b0d2cc3e145e0",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "d43b368a01916b2a7c4790fb6811cd1179fdd899186d9ffb22006172b3a6c382"
+    },
+    {
+      "blob": "7f75e0d78ed863885db0c8bbf23cc77df3361e25",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "e283f5132fe0f8927c577c5a532b27fd10b0ee4ede68ea23de09eb9bc447aa23"
+    },
+    {
+      "blob": "570783a902c8a6523fa0683086540bf12be5f69b",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "d352cfbb3f11d5adedb50dc18027934bda942f6bb3365cb9df8496a79d38e31f"
+    },
+    {
+      "blob": "9a38a07895bfd4ba46e9c6a7fb87bc7c92067747",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "a086ed21988898e0f113bb6971b1ae21a1a0c3dfc32da10bd7b337b499f82768"
+    },
+    {
+      "blob": "de06bbc281146d84365d17ec92d1415386bbee20",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "d5cb35974bdd2b8a41ce02fa416b34f597fe1387ef57394ce2137a3871e242d9"
+    },
+    {
+      "blob": "73320fcaa19ea8000e40eefc836d564ad0044144",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "bb7ddbe7b119216dcfa0f1cc13e24812c0ae058dd88af154a2caf9787114dac1"
+    },
+    {
+      "blob": "613c2e318496501f2a87bbd90ce61ca41d3873cd",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "2ee58a783d36564780df7596742d70c6ca2d17c30272b92beb652ea6fef8be25"
+    },
+    {
+      "blob": "cda88267b1327e270ea0c3f005a4b77c80a1e453",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "21d97092ca373be3fe4d802f77b9c91fb1ce2fa9e941f573f29ffb87c41e5efe"
+    },
+    {
+      "blob": "68c5ef71b98248146c1f47df5dc88332932fd3aa",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "426f73a578940affdac0d624eb23f8b02beb0e3a2723124c11e2f188be649151"
+    },
+    {
+      "blob": "9fe910c202176cdc89824f0237029ff0d3a2b9d9",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "3bbc696a0dd97de0bb9f18f35defb8d695c66e813ea0496351f84a95e9316011"
+    },
+    {
+      "blob": "e4d8d2787c6311a224e6fa437b95cd53906b8f06",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8fe614d4f8172317ffb44394f942cf8eb0f12f9c1e3be4606b1e8fe3a57d4760"
+    },
+    {
+      "blob": "429f5f337c09ca4d428df2b66cb11134f6fc0569",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "470564ac3c8153b5014a9302f9af9cc7716d0ad0916b150f10bb8c72f73cae50"
+    },
+    {
+      "blob": "521e34aa994f9e7698aa44474796baddd3507b17",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "0e82a53d9077ff053a6c9e2ceedcc214ef4c52a0ed1b4a433118912b53db3bce"
+    },
+    {
+      "blob": "cca41715b28eef0157ef3f134f908da3e507694d",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "0565d5c531ac0253b9ebde73b2726c60588b610ec5c39ef7a0aba0c245c4c9a8"
+    },
+    {
+      "blob": "28650da848e40cfdb1fe48ab955d209623bd3e16",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "2122acf5847f0606e7dfd138aeb7769c76678b90dc4e900b83e670e2dc046b14"
+    },
+    {
+      "blob": "f867ea7fbb77fc440d37a5812d547c0f6dcd6a6e",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "484fc3439c3f95d4fa4be8745246a04ba2f1c937706ebf97bccea740eb7a0d02"
+    },
+    {
+      "blob": "6391e4b7f5580d4de7235fcc2f1dc7c618dd662b",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "c9b02d2da81578232ab196d95055ac414ca115d6e3acbf23cee731695ad26ffb"
+    },
+    {
+      "blob": "b5c20dcbda09cd70dca325bcd64ce56c1f6632f2",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8ad2e6e692e33d0cae35caff3890b8be020c94be60dd6cbacd22b8f859b7b4f4"
+    },
+    {
+      "blob": "44380bf73907ede4f1f23137308c64d27a714ee2",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "1a3544302ad1e3f2ec777a94d2ff6e6e9dd1a978edc53289ac738b84325eec30"
+    },
+    {
+      "blob": "8033f325d4f584d304376970e4b317c73b60050d",
+      "paths": [
+        "argostranslate/package.py"
+      ],
+      "sha256": "00d34a0fdef5030f92166edb9c57fad4e6f5ae68dc471078d0e4ee4368fa3e7b"
+    },
+    {
+      "blob": "f93afd0e884517126e8f2b3f7337f19f5411dd69",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "f74b5f27a7d902d387b7cc6cd408dd4fc30d2bebc462d9cfbfa82e01ab2d9132"
+    },
+    {
+      "blob": "394fbad780613cddc5aa7054fda7a6e50fe99db4",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "62f883c559bbec6bc658a2bbc6645639244ea954ed2838e2ca4aa5e0dbbdaf53"
+    },
+    {
+      "blob": "b1df35912927d702ff624bd5674a1b27e7786132",
+      "paths": [
+        "argostranslate/translate.py"
+      ],
+      "sha256": "8bffbf0820024929965343851c8de1d2151d44b69c5e94fc60106820b184e92a"
+    }
+  ]
+}

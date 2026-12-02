@@ -1,0 +1,58 @@
+{
+  "all_values_and_scores_match": true,
+  "records": 34,
+  "summary": [
+    {
+      "case": "empty",
+      "num_hypotheses": 1,
+      "baseline": {
+        "runs": 4,
+        "median_seconds": 0.3517398180010787,
+        "median_peak_rss_delta_kib": 124248.0,
+        "native_constructors": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "patched": {
+        "runs": 4,
+        "median_seconds": 0.03414181750122225,
+        "median_peak_rss_delta_kib": 8856.0,
+        "native_constructors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "newlines",
+      "num_hypotheses": 4,
+      "baseline": {
+        "runs": 4,
+        "median_seconds": 0.3332095034984377,
+        "median_peak_rss_delta_kib": 124114.0,
+        "native_constructors": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "patched": {
+        "runs": 4,
+        "median_seconds": 0.04503706249852257,
+        "median_peak_rss_delta_kib": 8850.0,
+        "native_constructors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "all_outputs_match": true,
+  "summary": [
+    {
+      "case": "hello",
+      "baseline": {
+        "runs": 3,
+        "current_rss_delta_kib": [
+          99948,
+          99952,
+          99944
+        ],
+        "median_current_rss_delta_kib": 99948,
+        "median_peak_rss_delta_kib": 124248
+      },
+      "patched": {
+        "runs": 3,
+        "current_rss_delta_kib": [
+          99944,
+          99944,
+          99952
+        ],
+        "median_current_rss_delta_kib": 99944,
+        "median_peak_rss_delta_kib": 124196
+      }
+    },
+    {
+      "case": "mixed",
+      "baseline": {
+        "runs": 3,
+        "current_rss_delta_kib": [
+          100000,
+          100008,
+          100000
+        ],
+        "median_current_rss_delta_kib": 100000,
+        "median_peak_rss_delta_kib": 124224
+      },
+      "patched": {
+        "runs": 3,
+        "current_rss_delta_kib": [
+          134416,
+          134416,
+          134416
+        ],
+        "median_current_rss_delta_kib": 134416,
+        "median_peak_rss_delta_kib": 134196
+      }
+    },
+    {
+      "case": "empty_then_hello",
+      "baseline": {
+        "runs": 3,
+        "current_rss_delta_kib": [
+          99952,
+          99944,
+          99952
+        ],
+        "median_current_rss_delta_kib": 99952,
+        "median_peak_rss_delta_kib": 124068
+      },
+      "patched": {
+        "runs": 3,
+        "current_rss_delta_kib": [
+          134356,
+          134356,
+          134356
+        ],
+        "median_current_rss_delta_kib": 134356,
+        "median_peak_rss_delta_kib": 134032
+      }
+    }
+  ]
+}

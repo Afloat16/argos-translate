@@ -1,0 +1,18 @@
+{
+  "metadata.json": {
+    "size": 134,
+    "sha256": "6faa7ac3fc7f8ba6de3a7e798bc3ae5e7286081daf8008632221a542df80796b"
+  },
+  "sentencepiece.model": {
+    "size": 778395,
+    "sha256": "173e9f493a668fe396d599e28d414a201193094e6ffd7a4678e5aab0f6d3d838"
+  },
+  "model/model.bin": {
+    "size": 79860078,
+    "sha256": "870d2b37c7059c3e5df9cf3aeb8af4afe1840f208af776567f9f98ebb605c1c3"
+  },
+  "model/config.json": {
+    "size": 196,
+    "sha256": "b28e3136fc7a103e29585c10c8124849fb01d649531f58e00cbe240111560cd7"
+  }
+}

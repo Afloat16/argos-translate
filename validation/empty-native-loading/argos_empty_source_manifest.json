@@ -1,0 +1,22 @@
+{
+  "base": "5d65831325b9a7971431e532d2e8c98e0c577090",
+  "head": "42866ac80df10b88ace13694e45b6938dc250f05",
+  "branch": "perf/defer-native-empty-input-20261202",
+  "files": [
+    {
+      "path": "argostranslate/translate.py",
+      "bytes": 28210,
+      "sha256": "3b9a74b3af12aacd3788cabb14abe80bf3699646a86d04e71f3a1f488f57287d",
+      "git_blob": "95ae90a5183295ce6d24058fcd705b89f708ff6b"
+    },
+    {
+      "path": "tests/test_translate.py",
+      "bytes": 22146,
+      "sha256": "2457195c854b322cc506735a404d1ed97c0854c4a71f44f8714dd2678fd7ae3d",
+      "git_blob": "6c0b8580ae2ff1dfc1be024d7edff37fe4ab94b0"
+    }
+  ],
+  "patch_sha256": "5190a7bce62f5daf5ad8fe010a21a90a82b70c9bc0d6f2416e7d1e69ee907d22",
+  "local_worktree": "/workspace/scratch/9f8ae3039038/argos_empty_model_work",
+  "diff_stat": " argostranslate/translate.py |  39 +++++++++--\n tests/test_translate.py     | 162 ++++++++++++++++++++++++++++++++++++++++++++\n 2 files changed, 197 insertions(+), 4 deletions(-)\n"
+}

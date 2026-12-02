@@ -1,0 +1,117 @@
+[
+  {
+    "version": "baseline",
+    "check": "mypy",
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "-m",
+      "mypy",
+      "--no-incremental",
+      "--cache-dir=/dev/null",
+      "argostranslate"
+    ],
+    "exit_code": 1,
+    "log": "argos_empty_baseline_mypy.log"
+  },
+  {
+    "version": "baseline",
+    "check": "black",
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "-m",
+      "black",
+      "--check",
+      "argostranslate",
+      "setup.py"
+    ],
+    "exit_code": 0,
+    "log": "argos_empty_baseline_black.log"
+  },
+  {
+    "version": "baseline",
+    "check": "isort",
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "-m",
+      "isort",
+      "--check-only",
+      "argostranslate",
+      "setup.py"
+    ],
+    "exit_code": 1,
+    "log": "argos_empty_baseline_isort.log"
+  },
+  {
+    "version": "patched",
+    "check": "mypy",
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "-m",
+      "mypy",
+      "--no-incremental",
+      "--cache-dir=/dev/null",
+      "argostranslate"
+    ],
+    "exit_code": 1,
+    "log": "argos_empty_patched_mypy.log"
+  },
+  {
+    "version": "patched",
+    "check": "black",
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "-m",
+      "black",
+      "--check",
+      "argostranslate",
+      "setup.py"
+    ],
+    "exit_code": 0,
+    "log": "argos_empty_patched_black.log"
+  },
+  {
+    "version": "patched",
+    "check": "isort",
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "-m",
+      "isort",
+      "--check-only",
+      "argostranslate",
+      "setup.py"
+    ],
+    "exit_code": 1,
+    "log": "argos_empty_patched_isort.log"
+  },
+  {
+    "check": "new_tests_black",
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "-m",
+      "black",
+      "--check",
+      "-"
+    ],
+    "exit_code": 0,
+    "log": "argos_empty_new_tests_black.log",
+    "stdin": "Added test block, excluding unchanged leading file-separator blank lines"
+  },
+  {
+    "check": "new_tests_isort",
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "-m",
+      "isort",
+      "--profile",
+      "black",
+      "--check-only",
+      "-"
+    ],
+    "exit_code": 0,
+    "log": "argos_empty_new_tests_isort.log"
+  },
+  {
+    "check": "diff-check",
+    "exit_code": 0
+  }
+]

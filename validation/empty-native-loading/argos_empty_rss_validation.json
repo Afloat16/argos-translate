@@ -1,0 +1,680 @@
+[
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "hello",
+    "input": "Hello world!",
+    "num_hypotheses": 1,
+    "seconds": 0.2851747999993677,
+    "peak_rss_before_kib": 109444,
+    "current_rss_before_kib": 109796,
+    "current_rss_after_kib": 209744,
+    "peak_rss_after_kib": 233768,
+    "native_constructors": [
+      {
+        "seconds": 0.1908361909991072,
+        "peak_rss_before_kib": 109444,
+        "peak_rss_after_kib": 233768,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "baseline",
+    "repeat": 0,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_model_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "hello",
+    "input": "Hello world!",
+    "num_hypotheses": 1,
+    "seconds": 0.2191231520009751,
+    "peak_rss_before_kib": 109380,
+    "current_rss_before_kib": 109704,
+    "current_rss_after_kib": 209648,
+    "peak_rss_after_kib": 233576,
+    "native_constructors": [
+      {
+        "seconds": 0.13027979500111542,
+        "peak_rss_before_kib": 109380,
+        "peak_rss_after_kib": 233576,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "patched",
+    "repeat": 0,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_model_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "hello",
+    "input": "Hello world!",
+    "num_hypotheses": 1,
+    "seconds": 0.20509167500131298,
+    "peak_rss_before_kib": 109620,
+    "current_rss_before_kib": 109824,
+    "current_rss_after_kib": 209768,
+    "peak_rss_after_kib": 233816,
+    "native_constructors": [
+      {
+        "seconds": 0.13592750200041337,
+        "peak_rss_before_kib": 109620,
+        "peak_rss_after_kib": 233816,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "patched",
+    "repeat": 1,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "hello",
+    "input": "Hello world!",
+    "num_hypotheses": 1,
+    "seconds": 0.6235394800023641,
+    "peak_rss_before_kib": 109304,
+    "current_rss_before_kib": 109636,
+    "current_rss_after_kib": 209588,
+    "peak_rss_after_kib": 233552,
+    "native_constructors": [
+      {
+        "seconds": 0.5213952949998202,
+        "peak_rss_before_kib": 109304,
+        "peak_rss_after_kib": 233552,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "baseline",
+    "repeat": 1,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "hello",
+    "input": "Hello world!",
+    "num_hypotheses": 1,
+    "seconds": 0.6749443369990331,
+    "peak_rss_before_kib": 109544,
+    "current_rss_before_kib": 109812,
+    "current_rss_after_kib": 209756,
+    "peak_rss_after_kib": 233612,
+    "native_constructors": [
+      {
+        "seconds": 0.5241932409990113,
+        "peak_rss_before_kib": 109544,
+        "peak_rss_after_kib": 233612,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "baseline",
+    "repeat": 2,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_model_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "hello",
+    "input": "Hello world!",
+    "num_hypotheses": 1,
+    "seconds": 0.5226779080003325,
+    "peak_rss_before_kib": 109652,
+    "current_rss_before_kib": 109860,
+    "current_rss_after_kib": 209812,
+    "peak_rss_after_kib": 233720,
+    "native_constructors": [
+      {
+        "seconds": 0.45367200799955754,
+        "peak_rss_before_kib": 109652,
+        "peak_rss_after_kib": 233720,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "patched",
+    "repeat": 2,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "mixed",
+    "input": "\nHello world!\n\nThe train arrives at five.\n",
+    "num_hypotheses": 1,
+    "seconds": 0.6526873500006332,
+    "peak_rss_before_kib": 109636,
+    "current_rss_before_kib": 109892,
+    "current_rss_after_kib": 209892,
+    "peak_rss_after_kib": 233704,
+    "native_constructors": [
+      {
+        "seconds": 0.5313139809986751,
+        "peak_rss_before_kib": 109636,
+        "peak_rss_after_kib": 233704,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "\nBonjour !\n\nLe train arrive à cinq heures.\n"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "baseline",
+    "repeat": 0,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "mixed"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_model_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "mixed",
+    "input": "\nHello world!\n\nThe train arrives at five.\n",
+    "num_hypotheses": 1,
+    "seconds": 0.8746856649995607,
+    "peak_rss_before_kib": 109504,
+    "current_rss_before_kib": 109820,
+    "current_rss_after_kib": 244236,
+    "peak_rss_after_kib": 243604,
+    "native_constructors": [
+      {
+        "seconds": 0.6890238960004353,
+        "peak_rss_before_kib": 118344,
+        "peak_rss_after_kib": 238532,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "\nBonjour !\n\nLe train arrive à cinq heures.\n"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "patched",
+    "repeat": 0,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "mixed"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_model_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "mixed",
+    "input": "\nHello world!\n\nThe train arrives at five.\n",
+    "num_hypotheses": 1,
+    "seconds": 0.5054743719992985,
+    "peak_rss_before_kib": 109496,
+    "current_rss_before_kib": 109820,
+    "current_rss_after_kib": 244236,
+    "peak_rss_after_kib": 243692,
+    "native_constructors": [
+      {
+        "seconds": 0.38838561100055813,
+        "peak_rss_before_kib": 118340,
+        "peak_rss_after_kib": 238384,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "\nBonjour !\n\nLe train arrive à cinq heures.\n"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "patched",
+    "repeat": 1,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "mixed"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "mixed",
+    "input": "\nHello world!\n\nThe train arrives at five.\n",
+    "num_hypotheses": 1,
+    "seconds": 0.34652070899755927,
+    "peak_rss_before_kib": 109492,
+    "current_rss_before_kib": 109824,
+    "current_rss_after_kib": 209832,
+    "peak_rss_after_kib": 233716,
+    "native_constructors": [
+      {
+        "seconds": 0.22271590499804006,
+        "peak_rss_before_kib": 109492,
+        "peak_rss_after_kib": 233716,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "\nBonjour !\n\nLe train arrive à cinq heures.\n"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "baseline",
+    "repeat": 1,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "mixed"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "mixed",
+    "input": "\nHello world!\n\nThe train arrives at five.\n",
+    "num_hypotheses": 1,
+    "seconds": 0.49835377400086145,
+    "peak_rss_before_kib": 109496,
+    "current_rss_before_kib": 109848,
+    "current_rss_after_kib": 209848,
+    "peak_rss_after_kib": 233720,
+    "native_constructors": [
+      {
+        "seconds": 0.38758786499965936,
+        "peak_rss_before_kib": 109496,
+        "peak_rss_after_kib": 233720,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "\nBonjour !\n\nLe train arrive à cinq heures.\n"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "baseline",
+    "repeat": 2,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "mixed"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_model_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "mixed",
+    "input": "\nHello world!\n\nThe train arrives at five.\n",
+    "num_hypotheses": 1,
+    "seconds": 0.5848031870009436,
+    "peak_rss_before_kib": 109280,
+    "current_rss_before_kib": 109940,
+    "current_rss_after_kib": 244356,
+    "peak_rss_after_kib": 243480,
+    "native_constructors": [
+      {
+        "seconds": 0.45019819700246444,
+        "peak_rss_before_kib": 118168,
+        "peak_rss_after_kib": 238436,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "\nBonjour !\n\nLe train arrive à cinq heures.\n"
+    },
+    "error": null,
+    "after_empty": null,
+    "version": "patched",
+    "repeat": 2,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "mixed"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "empty_then_hello",
+    "input": [
+      "",
+      "Hello world!"
+    ],
+    "num_hypotheses": 1,
+    "seconds": 0.5286317559985036,
+    "peak_rss_before_kib": 109116,
+    "current_rss_before_kib": 109752,
+    "current_rss_after_kib": 209704,
+    "peak_rss_after_kib": 233184,
+    "native_constructors": [
+      {
+        "seconds": 0.46401182299814536,
+        "peak_rss_before_kib": 109116,
+        "peak_rss_after_kib": 233184,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": {
+      "value": "",
+      "current_rss_kib": 204560,
+      "peak_rss_kib": 233184,
+      "native_constructors": 1
+    },
+    "version": "baseline",
+    "repeat": 0,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "empty_then_hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_model_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "empty_then_hello",
+    "input": [
+      "",
+      "Hello world!"
+    ],
+    "num_hypotheses": 1,
+    "seconds": 0.5211928950011497,
+    "peak_rss_before_kib": 109612,
+    "current_rss_before_kib": 109832,
+    "current_rss_after_kib": 244188,
+    "peak_rss_after_kib": 243644,
+    "native_constructors": [
+      {
+        "seconds": 0.446442461998231,
+        "peak_rss_before_kib": 118460,
+        "peak_rss_after_kib": 238600,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": {
+      "value": "",
+      "current_rss_kib": 116976,
+      "peak_rss_kib": 118460,
+      "native_constructors": 0
+    },
+    "version": "patched",
+    "repeat": 0,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "empty_then_hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_model_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "empty_then_hello",
+    "input": [
+      "",
+      "Hello world!"
+    ],
+    "num_hypotheses": 1,
+    "seconds": 0.37758653800119646,
+    "peak_rss_before_kib": 109276,
+    "current_rss_before_kib": 109780,
+    "current_rss_after_kib": 244136,
+    "peak_rss_after_kib": 243740,
+    "native_constructors": [
+      {
+        "seconds": 0.29546420800033957,
+        "peak_rss_before_kib": 118228,
+        "peak_rss_after_kib": 238536,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": {
+      "value": "",
+      "current_rss_kib": 116924,
+      "peak_rss_kib": 118228,
+      "native_constructors": 0
+    },
+    "version": "patched",
+    "repeat": 1,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "empty_then_hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "empty_then_hello",
+    "input": [
+      "",
+      "Hello world!"
+    ],
+    "num_hypotheses": 1,
+    "seconds": 0.5526216789985483,
+    "peak_rss_before_kib": 109524,
+    "current_rss_before_kib": 109800,
+    "current_rss_after_kib": 209744,
+    "peak_rss_after_kib": 233592,
+    "native_constructors": [
+      {
+        "seconds": 0.4585082359990338,
+        "peak_rss_before_kib": 109524,
+        "peak_rss_after_kib": 233592,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": {
+      "value": "",
+      "current_rss_kib": 204600,
+      "peak_rss_kib": 233592,
+      "native_constructors": 1
+    },
+    "version": "baseline",
+    "repeat": 1,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "empty_then_hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "empty_then_hello",
+    "input": [
+      "",
+      "Hello world!"
+    ],
+    "num_hypotheses": 1,
+    "seconds": 0.7290183479999541,
+    "peak_rss_before_kib": 109424,
+    "current_rss_before_kib": 109864,
+    "current_rss_after_kib": 209816,
+    "peak_rss_after_kib": 233620,
+    "native_constructors": [
+      {
+        "seconds": 0.6557488170001307,
+        "peak_rss_before_kib": 109424,
+        "peak_rss_after_kib": 233620,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": {
+      "value": "",
+      "current_rss_kib": 204672,
+      "peak_rss_kib": 233620,
+      "native_constructors": 1
+    },
+    "version": "baseline",
+    "repeat": 2,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "empty_then_hello"
+    ],
+    "exit_code": 0
+  },
+  {
+    "source_file": "/workspace/scratch/9f8ae3039038/argos_empty_model_work/argostranslate/translate.py",
+    "ctranslate2": "4.9.1",
+    "case": "empty_then_hello",
+    "input": [
+      "",
+      "Hello world!"
+    ],
+    "num_hypotheses": 1,
+    "seconds": 0.6579016690011485,
+    "peak_rss_before_kib": 109532,
+    "current_rss_before_kib": 109816,
+    "current_rss_after_kib": 244172,
+    "peak_rss_after_kib": 243544,
+    "native_constructors": [
+      {
+        "seconds": 0.5502347330002522,
+        "peak_rss_before_kib": 118380,
+        "peak_rss_after_kib": 238572,
+        "compute_type": "int8_float32",
+        "model_path": "/workspace/scratch/9f8ae3039038/argos_real_probe_packages/en_fr/model"
+      }
+    ],
+    "result": {
+      "value": "Bonjour !"
+    },
+    "error": null,
+    "after_empty": {
+      "value": "",
+      "current_rss_kib": 116960,
+      "peak_rss_kib": 118380,
+      "native_constructors": 0
+    },
+    "version": "patched",
+    "repeat": 2,
+    "command": [
+      "/workspace/scratch/9f8ae3039038/.venv-argos/bin/python",
+      "/workspace/scratch/9f8ae3039038/probe_argos_empty_input.py",
+      "--case",
+      "empty_then_hello"
+    ],
+    "exit_code": 0
+  }
+]

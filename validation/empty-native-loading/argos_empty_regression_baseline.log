@@ -1,0 +1,454 @@
+[1796216349.402223] [eed12b37563d:6    :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+source: /workspace/scratch/9f8ae3039038/argos_empty_probe_work/argostranslate/translate.py
+FFFFF.FFF..F.....                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_empty_public_translation_does_not_load_native_model[1-] _________
+
+empty_input_package = (namespace(from_code='en', to_code='fr', from_name='English', to_name='French', type='translate', package_path=PosixPa... id='139621953248224'>, decode=<Mock id='139621953244000'>)), <Mock id='139621953369920'>, <Mock id='139621953362912'>)
+text = '', count = 1
+
+    @pytest.mark.parametrize("text", ["", "\n\n\n"])
+    @pytest.mark.parametrize("count", [1, 4])
+    def test_empty_public_translation_does_not_load_native_model(
+        empty_input_package, text, count
+    ):
+        pkg, model, constructor = empty_input_package
+        assert translate.translate(text, "en", "fr") == text
+        translation = translate.get_translation_from_codes("en", "fr")
+        result = translation.hypotheses(text, count)
+        assert [(h.value, h.score) for h in result] == [(text, 0)] * count
+        assert len({id(h) for h in result}) == count
+>       constructor.assert_not_called()
+
+../argos_empty_model_work/tests/test_translate.py:466: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='139621953362912'>
+
+    def assert_not_called(self):
+        """assert that the mock was never called.
+        """
+        if self.call_count != 0:
+            msg = ("Expected '%s' to not have been called. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to not have been called. Called 1 times.
+E           Calls: [call(model_path='/workspace/scratch/9f8ae3039038/argos_empty_probe_work/pytest-of-agent/pytest-0/test_empty_public_translation_0/model', device='cpu', inter_threads=1, intra_threads=0)].
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:910: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('get_installed_languages',)
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [''])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[]])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[[]], scores=[0.0])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0.0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0.0)])
+______ test_empty_public_translation_does_not_load_native_model[1-\n\n\n] ______
+
+empty_input_package = (namespace(from_code='en', to_code='fr', from_name='English', to_name='French', type='translate', package_path=PosixPa... id='139621953798992'>, decode=<Mock id='139621953799232'>)), <Mock id='139621953799376'>, <Mock id='139621953799472'>)
+text = '\n\n\n', count = 1
+
+    @pytest.mark.parametrize("text", ["", "\n\n\n"])
+    @pytest.mark.parametrize("count", [1, 4])
+    def test_empty_public_translation_does_not_load_native_model(
+        empty_input_package, text, count
+    ):
+        pkg, model, constructor = empty_input_package
+        assert translate.translate(text, "en", "fr") == text
+        translation = translate.get_translation_from_codes("en", "fr")
+        result = translation.hypotheses(text, count)
+        assert [(h.value, h.score) for h in result] == [(text, 0)] * count
+        assert len({id(h) for h in result}) == count
+>       constructor.assert_not_called()
+
+../argos_empty_model_work/tests/test_translate.py:466: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='139621953799472'>
+
+    def assert_not_called(self):
+        """assert that the mock was never called.
+        """
+        if self.call_count != 0:
+            msg = ("Expected '%s' to not have been called. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to not have been called. Called 1 times.
+E           Calls: [call(model_path='/workspace/scratch/9f8ae3039038/argos_empty_probe_work/pytest-of-agent/pytest-0/test_empty_public_translation_1/model', device='cpu', inter_threads=1, intra_threads=0)].
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:910: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('get_installed_languages',)
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [''])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[]])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[[]], scores=[0.0])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0.0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0.0)])
+_________ test_empty_public_translation_does_not_load_native_model[4-] _________
+
+empty_input_package = (namespace(from_code='en', to_code='fr', from_name='English', to_name='French', type='translate', package_path=PosixPa... id='139621953810656'>, decode=<Mock id='139621953812096'>)), <Mock id='139621953799280'>, <Mock id='139621953808496'>)
+text = '', count = 4
+
+    @pytest.mark.parametrize("text", ["", "\n\n\n"])
+    @pytest.mark.parametrize("count", [1, 4])
+    def test_empty_public_translation_does_not_load_native_model(
+        empty_input_package, text, count
+    ):
+        pkg, model, constructor = empty_input_package
+        assert translate.translate(text, "en", "fr") == text
+        translation = translate.get_translation_from_codes("en", "fr")
+        result = translation.hypotheses(text, count)
+        assert [(h.value, h.score) for h in result] == [(text, 0)] * count
+        assert len({id(h) for h in result}) == count
+>       constructor.assert_not_called()
+
+../argos_empty_model_work/tests/test_translate.py:466: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='139621953808496'>
+
+    def assert_not_called(self):
+        """assert that the mock was never called.
+        """
+        if self.call_count != 0:
+            msg = ("Expected '%s' to not have been called. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to not have been called. Called 1 times.
+E           Calls: [call(model_path='/workspace/scratch/9f8ae3039038/argos_empty_probe_work/pytest-of-agent/pytest-0/test_empty_public_translation_2/model', device='cpu', inter_threads=1, intra_threads=0)].
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:910: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('get_installed_languages',)
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [''])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[]])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[[]], scores=[0.0])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0.0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [''])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[]])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[[], [], [], []], scores=[0.0, 0.0, 0.0, 0.0])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0.0), ('', 0.0), ('', 0.0), ('', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0.0), ('', 0.0), ('', 0.0), ('', 0.0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0.0), ('', 0.0), ('', 0.0), ('', 0.0)])
+______ test_empty_public_translation_does_not_load_native_model[4-\n\n\n] ______
+
+empty_input_package = (namespace(from_code='en', to_code='fr', from_name='English', to_name='French', type='translate', package_path=PosixPa... id='139621953804848'>, decode=<Mock id='139621953805088'>)), <Mock id='139621953804128'>, <Mock id='139621953805040'>)
+text = '\n\n\n', count = 4
+
+    @pytest.mark.parametrize("text", ["", "\n\n\n"])
+    @pytest.mark.parametrize("count", [1, 4])
+    def test_empty_public_translation_does_not_load_native_model(
+        empty_input_package, text, count
+    ):
+        pkg, model, constructor = empty_input_package
+        assert translate.translate(text, "en", "fr") == text
+        translation = translate.get_translation_from_codes("en", "fr")
+        result = translation.hypotheses(text, count)
+        assert [(h.value, h.score) for h in result] == [(text, 0)] * count
+        assert len({id(h) for h in result}) == count
+>       constructor.assert_not_called()
+
+../argos_empty_model_work/tests/test_translate.py:466: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='139621953805040'>
+
+    def assert_not_called(self):
+        """assert that the mock was never called.
+        """
+        if self.call_count != 0:
+            msg = ("Expected '%s' to not have been called. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to not have been called. Called 1 times.
+E           Calls: [call(model_path='/workspace/scratch/9f8ae3039038/argos_empty_probe_work/pytest-of-agent/pytest-0/test_empty_public_translation_3/model', device='cpu', inter_threads=1, intra_threads=0)].
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:910: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('get_installed_languages',)
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [''])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[]])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[[]], scores=[0.0])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0.0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [''])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[]])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[[], [], [], []], scores=[0.0, 0.0, 0.0, 0.0])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0.0), ('', 0.0), ('', 0.0), ('', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0.0), ('', 0.0), ('', 0.0), ('', 0.0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0.0), ('', 0.0), ('', 0.0), ('', 0.0)])
+_______ test_empty_then_mixed_input_loads_once_and_preserves_paragraphs ________
+
+empty_input_package = (namespace(from_code='en', to_code='fr', from_name='English', to_name='French', type='translate', package_path=PosixPa... id='139621953804896'>, decode=<Mock id='139621953808688'>)), <Mock id='139621953811568'>, <Mock id='139621953804464'>)
+
+    def test_empty_then_mixed_input_loads_once_and_preserves_paragraphs(
+        empty_input_package,
+    ):
+        pkg, model, constructor = empty_input_package
+        assert translate.translate("\n\n", "en", "fr") == "\n\n"
+>       constructor.assert_not_called()
+
+../argos_empty_model_work/tests/test_translate.py:476: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='139621953804464'>
+
+    def assert_not_called(self):
+        """assert that the mock was never called.
+        """
+        if self.call_count != 0:
+            msg = ("Expected '%s' to not have been called. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to not have been called. Called 1 times.
+E           Calls: [call(model_path='/workspace/scratch/9f8ae3039038/argos_empty_probe_work/pytest-of-agent/pytest-0/test_empty_then_mixed_input_lo0/model', device='cpu', inter_threads=1, intra_threads=0)].
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:910: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('get_installed_languages',)
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [''])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[]])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[[]], scores=[0.0])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [('', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[('', 0.0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [('', 0.0)])
+__________ test_empty_input_keeps_decoder_and_zero_score[sentences0] ___________
+
+empty_input_package = (namespace(from_code='en', to_code='fr', from_name='English', to_name='French', type='translate', package_path=PosixPa... id='139621954390592'>, decode=<Mock id='139621954402880'>)), <Mock id='139621954400768'>, <Mock id='139621954402016'>)
+sentences = []
+
+    @pytest.mark.parametrize("sentences", [[], [""], ["", ""]])
+    def test_empty_input_keeps_decoder_and_zero_score(empty_input_package, sentences):
+        from unittest.mock import Mock
+    
+        pkg, model, constructor = empty_input_package
+        translation = translate.get_translation_from_codes("en", "fr").underlying
+        translation.sentencizer.split_sentences = Mock(return_value=sentences)
+        pkg.tokenizer.decode.side_effect = lambda tokens: "  decoded"
+        result = translation.hypotheses("", 3)
+        assert [(h.value, h.score) for h in result] == [(" decoded", 0)] * 3
+        assert all(type(h.score) is (float if sentences else int) for h in result)
+        assert pkg.tokenizer.decode.call_count == 3
+        assert all(call.args == ([],) for call in pkg.tokenizer.decode.call_args_list)
+>       constructor.assert_not_called()
+
+../argos_empty_model_work/tests/test_translate.py:518: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='139621954402016'>
+
+    def assert_not_called(self):
+        """assert that the mock was never called.
+        """
+        if self.call_count != 0:
+            msg = ("Expected '%s' to not have been called. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to not have been called. Called 1 times.
+E           Calls: [call(model_path='/workspace/scratch/9f8ae3039038/argos_empty_probe_work/pytest-of-agent/pytest-0/test_empty_input_keeps_decoder0/model', device='cpu', inter_threads=1, intra_threads=0)].
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:910: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('get_installed_languages',)
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [(' decoded', 0), (' decoded', 0), (' decoded', 0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[(' decoded', 0), (' decoded', 0), (' decoded', 0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [(' decoded', 0), (' decoded', 0), (' decoded', 0)])
+__________ test_empty_input_keeps_decoder_and_zero_score[sentences1] ___________
+
+empty_input_package = (namespace(from_code='en', to_code='fr', from_name='English', to_name='French', type='translate', package_path=PosixPa... id='139621954402784'>, decode=<Mock id='139621954403024'>)), <Mock id='139621954403696'>, <Mock id='139621954399088'>)
+sentences = ['']
+
+    @pytest.mark.parametrize("sentences", [[], [""], ["", ""]])
+    def test_empty_input_keeps_decoder_and_zero_score(empty_input_package, sentences):
+        from unittest.mock import Mock
+    
+        pkg, model, constructor = empty_input_package
+        translation = translate.get_translation_from_codes("en", "fr").underlying
+        translation.sentencizer.split_sentences = Mock(return_value=sentences)
+        pkg.tokenizer.decode.side_effect = lambda tokens: "  decoded"
+        result = translation.hypotheses("", 3)
+        assert [(h.value, h.score) for h in result] == [(" decoded", 0)] * 3
+        assert all(type(h.score) is (float if sentences else int) for h in result)
+        assert pkg.tokenizer.decode.call_count == 3
+        assert all(call.args == ([],) for call in pkg.tokenizer.decode.call_args_list)
+>       constructor.assert_not_called()
+
+../argos_empty_model_work/tests/test_translate.py:518: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='139621954399088'>
+
+    def assert_not_called(self):
+        """assert that the mock was never called.
+        """
+        if self.call_count != 0:
+            msg = ("Expected '%s' to not have been called. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to not have been called. Called 1 times.
+E           Calls: [call(model_path='/workspace/scratch/9f8ae3039038/argos_empty_probe_work/pytest-of-agent/pytest-0/test_empty_input_keeps_decoder1/model', device='cpu', inter_threads=1, intra_threads=0)].
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:910: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('get_installed_languages',)
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', [''])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[]])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[[], [], []], scores=[0.0, 0.0, 0.0])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [(' decoded', 0.0), (' decoded', 0.0), (' decoded', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[(' decoded', 0.0), (' decoded', 0.0), (' decoded', 0.0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [(' decoded', 0.0), (' decoded', 0.0), (' decoded', 0.0)])
+__________ test_empty_input_keeps_decoder_and_zero_score[sentences2] ___________
+
+empty_input_package = (namespace(from_code='en', to_code='fr', from_name='English', to_name='French', type='translate', package_path=PosixPa... id='139621953809552'>, decode=<Mock id='139621953811808'>)), <Mock id='139621953801488'>, <Mock id='139621953809600'>)
+sentences = ['', '']
+
+    @pytest.mark.parametrize("sentences", [[], [""], ["", ""]])
+    def test_empty_input_keeps_decoder_and_zero_score(empty_input_package, sentences):
+        from unittest.mock import Mock
+    
+        pkg, model, constructor = empty_input_package
+        translation = translate.get_translation_from_codes("en", "fr").underlying
+        translation.sentencizer.split_sentences = Mock(return_value=sentences)
+        pkg.tokenizer.decode.side_effect = lambda tokens: "  decoded"
+        result = translation.hypotheses("", 3)
+        assert [(h.value, h.score) for h in result] == [(" decoded", 0)] * 3
+        assert all(type(h.score) is (float if sentences else int) for h in result)
+        assert pkg.tokenizer.decode.call_count == 3
+        assert all(call.args == ([],) for call in pkg.tokenizer.decode.call_args_list)
+>       constructor.assert_not_called()
+
+../argos_empty_model_work/tests/test_translate.py:518: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='139621953809600'>
+
+    def assert_not_called(self):
+        """assert that the mock was never called.
+        """
+        if self.call_count != 0:
+            msg = ("Expected '%s' to not have been called. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to not have been called. Called 1 times.
+E           Calls: [call(model_path='/workspace/scratch/9f8ae3039038/argos_empty_probe_work/pytest-of-agent/pytest-0/test_empty_input_keeps_decoder2/model', device='cpu', inter_threads=1, intra_threads=0)].
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:910: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('get_installed_languages',)
+INFO     argostranslate.utils:utils.py:25 ('paragraphs:', [''])
+INFO     argostranslate.utils:utils.py:25 ('apply_packaged_translation', '')
+INFO     argostranslate.utils:utils.py:25 ('sentences', ['', ''])
+INFO     argostranslate.utils:utils.py:25 ('tokenized', [[], []])
+INFO     argostranslate.utils:utils.py:25 ('translated_batches', [namespace(hypotheses=[[], [], []], scores=[0.0, 0.0, 0.0]), namespace(hypotheses=[[], [], []], scores=[0.0, 0.0, 0.0])])
+INFO     argostranslate.utils:utils.py:25 ('value_hypotheses:', [(' decoded', 0.0), (' decoded', 0.0), (' decoded', 0.0)])
+INFO     argostranslate.utils:utils.py:25 ('translated_paragraphs:', [[(' decoded', 0.0), (' decoded', 0.0), (' decoded', 0.0)]])
+INFO     argostranslate.utils:utils.py:25 ('hypotheses_to_return:', [(' decoded', 0.0), (' decoded', 0.0), (' decoded', 0.0)])
+______________ test_empty_input_defers_native_error_until_content ______________
+
+empty_input_package = (namespace(from_code='en', to_code='fr', from_name='English', to_name='French', type='translate', package_path=PosixPa... id='139621953812960'>, decode=<Mock id='139621953813536'>)), <Mock id='139621953801056'>, <Mock id='139621953805376'>)
+
+    def test_empty_input_defers_native_error_until_content(empty_input_package):
+        pkg, model, constructor = empty_input_package
+        constructor.side_effect = RuntimeError("native configuration error")
+>       assert translate.translate("", "en", "fr") == ""
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../argos_empty_model_work/tests/test_translate.py:536: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+argostranslate/translate.py:767: in translate
+    return translation.translate(q)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+argostranslate/translate.py:70: in translate
+    return self.hypotheses(input_text, num_hypotheses=1)[0].value
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+argostranslate/translate.py:350: in hypotheses
+    translated_paragraph = self.underlying.hypotheses(
+argostranslate/translate.py:215: in hypotheses
+    self.translator = ctranslate2.Translator(**params)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:1139: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:1143: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='139621953805376'>, args = ()
+kwargs = {'model_path': '/workspace/scratch/9f8ae3039038/argos_empty_probe_work/pytest-of-agent/pytest-0/test_empty_input_defers_native0/model', 'device': 'cpu', 'inter_threads': 1, 'intra_threads': 0}
+
+    def _execute_mock_call(self, /, *args, **kwargs):
+        # separate from _increment_mock_call so that awaited functions are
+        # executed separately from their call, also AsyncMock overrides this method
+    
+        effect = self.side_effect
+        if effect is not None:
+            if _is_exception(effect):
+>               raise effect
+E               RuntimeError: native configuration error
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py:1198: RuntimeError
+------------------------------ Captured log call -------------------------------
+INFO     argostranslate.utils:utils.py:25 ('get_installed_languages',)
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../argos_empty_model_work/tests/test_translate.py::test_empty_public_translation_does_not_load_native_model[1-]
+FAILED ../argos_empty_model_work/tests/test_translate.py::test_empty_public_translation_does_not_load_native_model[1-\n\n\n]
+FAILED ../argos_empty_model_work/tests/test_translate.py::test_empty_public_translation_does_not_load_native_model[4-]
+FAILED ../argos_empty_model_work/tests/test_translate.py::test_empty_public_translation_does_not_load_native_model[4-\n\n\n]
+FAILED ../argos_empty_model_work/tests/test_translate.py::test_empty_then_mixed_input_loads_once_and_preserves_paragraphs
+FAILED ../argos_empty_model_work/tests/test_translate.py::test_empty_input_keeps_decoder_and_zero_score[sentences0]
+FAILED ../argos_empty_model_work/tests/test_translate.py::test_empty_input_keeps_decoder_and_zero_score[sentences1]
+FAILED ../argos_empty_model_work/tests/test_translate.py::test_empty_input_keeps_decoder_and_zero_score[sentences2]
+FAILED ../argos_empty_model_work/tests/test_translate.py::test_empty_input_defers_native_error_until_content
+9 failed, 8 passed, 43 deselected, 1 warning in 0.72s

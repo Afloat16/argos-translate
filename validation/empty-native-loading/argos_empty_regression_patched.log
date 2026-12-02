@@ -1,0 +1,13 @@
+[1796216352.582105] [eed12b37563d:17   :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+source: /workspace/scratch/9f8ae3039038/argos_empty_model_work/argostranslate/translate.py
+.................                                                        [100%]
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+17 passed, 43 deselected, 1 warning in 0.08s
